@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MOUSSAHAMDI Notebook 1.3.0 Gold — التحميل الرسمي | www.moussahamdi.com</title>
+  <meta name="description" content="حمّل MOUSSAHAMDI Notebook 1.3.0 Gold مجاناً لأنظمة Windows وLinux وmacOS — 13 نوع ملاحظات متخصص، 6 لغات (RTL/LTR)، و12 سمة WCAG." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MOUSSAHAMDI Notebook 1.3.0 Gold — Free Desktop Notebook" />
+  <meta property="og:description" content="13 specialized note types, 6 languages (RTL/LTR), 12 WCAG themes, SQLite WAL engine for 1M+ notes." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/moussahamdi/moussahamdi-notebook/main/notebook_app/assets/icon.png" />
+  <meta property="og:url" content="https://www.moussahamdi.com/notebook/" />
+  <meta name="theme-color" content="#0A4F3D" />
+
+  <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/moussahamdi/moussahamdi-notebook/main/notebook_app/assets/icon.svg" />
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/moussahamdi/moussahamdi-notebook/main/notebook_app/assets/icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f8f7f2; --bg-subtle: #efece3; --surface: #ffffff; --surface-elevated: #fcfbf8; --surface-hover: #f3f5f1;
+      --ink: #0e201a; --ink-secondary: #3f574f; --ink-muted: #5d736b;
+      --emerald: #0c5f4a; --emerald-deep: #084536; --emerald-soft: rgba(12, 95, 74, 0.09); --emerald-ink: #ffffff;
+      --gold: #a97316; --gold-bg: #f7ecd2; --gold-ink: #5a3a05;
+      --border: rgba(14, 32, 26, 0.11); --border-strong: rgba(14, 32, 26, 0.2);
+      --shadow-sm: 0 2px 10px rgba(10, 31, 24, 0.05); --shadow-md: 0 12px 32px rgba(10, 31, 24, 0.08); --shadow-lg: 0 20px 50px rgba(10, 31, 24, 0.12);
+      --font-sans: "IBM Plex Sans Arabic", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --container: 1120px;
+    }
+    [data-theme="dark"] {
+      --bg: #08120f; --bg-subtle: #0e1c17; --surface: #11211c; --surface-elevated: #162923; --surface-hover: #1b322b;
+      --ink: #eef4f1; --ink-secondary: #a8bfb6; --ink-muted: #7c968d;
+      --emerald: #2ec495; --emerald-deep: #22a87e; --emerald-soft: rgba(46, 196, 149, 0.13); --emerald-ink: #041d15;
+      --gold: #ebb74e; --gold-bg: rgba(235, 183, 78, 0.15); --gold-ink: #f6d58b;
+      --border: rgba(238, 244, 241, 0.1); --border-strong: rgba(238, 244, 241, 0.2);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28); --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.36); --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.48);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: 1.7; transition: background-color 0.25s ease, color 0.25s ease; }
+    a { color: inherit; text-decoration: none; }
+    button, select { font-family: inherit; color: inherit; }
+    .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: 22px; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .site-header { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .header-inner { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; box-shadow: var(--shadow-sm); }
+    .brand-title { font-weight: 800; font-size: 0.98rem; display: block; line-height: 1.15; }
+    .brand-sub { font-size: 0.74rem; color: var(--ink-muted); }
+    .nav { display: flex; align-items: center; gap: 6px; }
+    .nav a { padding: 7px 12px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; color: var(--ink-secondary); white-space: nowrap; }
+    .nav a:hover { background: var(--emerald-soft); color: var(--emerald); }
+    .controls { display: flex; align-items: center; gap: 8px; }
+    .lang-wrap { position: relative; display: inline-flex; align-items: center; }
+    .lang-select { appearance: none; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding-block: 7px; padding-inline-start: 11px; padding-inline-end: 28px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .lang-caret { position: absolute; inset-inline-end: 9px; pointer-events: none; color: var(--ink-muted); }
+    .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-secondary); cursor: pointer; }
+    .icon-btn:hover { background: var(--surface-hover); color: var(--ink); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 9px; font-size: 0.93rem; font-weight: 700; border: 1px solid transparent; cursor: pointer; white-space: nowrap; transition: all 0.18s ease; }
+    .btn-primary { background: var(--emerald); color: var(--emerald-ink); box-shadow: 0 4px 14px color-mix(in srgb, var(--emerald) 26%, transparent); }
+    .btn-primary:hover { background: var(--emerald-deep); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+    .btn-secondary:hover { border-color: var(--emerald); color: var(--emerald); background: var(--surface-hover); }
+    .btn-ghost { background: transparent; color: var(--ink-secondary); padding-inline: 12px; }
+    .btn-ghost:hover { background: var(--emerald-soft); color: var(--emerald); }
+    .btn-sm { padding: 8px 14px; font-size: 0.84rem; }
+
+    .badge-gold { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: var(--gold-bg); color: var(--gold-ink); font-size: 0.76rem; font-weight: 700; }
+    .badge-neutral { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: var(--bg-subtle); color: var(--ink-secondary); font-size: 0.76rem; font-weight: 600; }
+
+    .hero {
+      padding-block: 52px 44px;
+      background:
+        radial-gradient(620px 360px at 84% 12%, color-mix(in srgb, var(--emerald) 10%, transparent), transparent 72%),
+        radial-gradient(500px 320px at 14% 86%, color-mix(in srgb, var(--gold) 10%, transparent), transparent 74%);
+    }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: 38px; align-items: center; }
+    .hero-title { margin: 10px 0 14px; font-size: clamp(1.9rem, 3.5vw, 2.75rem); font-weight: 800; line-height: 1.25; }
+    .hero-lead { margin: 0 0 24px; font-size: 1.02rem; color: var(--ink-secondary); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .hero-trust { display: flex; flex-wrap: wrap; gap: 8px 18px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.84rem; color: var(--ink-muted); }
+
+    .app-window { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 18px; box-shadow: var(--shadow-lg); overflow: hidden; }
+    .app-window-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; background: var(--bg-subtle); border-bottom: 1px solid var(--border); font-size: 0.78rem; color: var(--ink-secondary); font-weight: 700; }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--border-strong); }
+    .dot.g { background: var(--emerald); } .dot.y { background: var(--gold); }
+    .app-window-body { display: grid; grid-template-columns: 150px minmax(0, 1fr); min-height: 265px; }
+    .app-window-side { background: var(--surface-elevated); border-inline-end: 1px solid var(--border); padding: 12px 8px; display: flex; flex-direction: column; gap: 5px; }
+    .scene-btn { width: 100%; text-align: start; padding: 8px 10px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--ink-secondary); font-size: 0.83rem; font-weight: 600; cursor: pointer; }
+    .scene-btn.is-active { background: var(--emerald-soft); color: var(--emerald); border-color: color-mix(in srgb, var(--emerald) 26%, transparent); }
+    .app-window-main { padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .scene-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .scene-metric { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; }
+    .scene-metric-k { display: block; font-size: 0.72rem; color: var(--ink-muted); }
+    .scene-metric-v { display: block; font-size: 0.9rem; font-weight: 800; }
+    .scene-metric.tone-good .scene-metric-v { color: var(--emerald); }
+    .scene-metric.tone-gold .scene-metric-v { color: var(--gold); }
+    .scene-note { margin: 0; font-size: 0.84rem; color: var(--ink-secondary); background: var(--bg-subtle); padding: 10px 12px; border-radius: 10px; border-inline-start: 3px solid var(--emerald); }
+    .app-window-foot { display: flex; justify-content: space-between; padding: 8px 14px; border-top: 1px solid var(--border); background: var(--bg-subtle); font-size: 0.75rem; color: var(--ink-muted); }
+
+    .stats-strip { padding-block: 22px; border-block: 1px solid var(--border); background: var(--surface); }
+    .stats-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    .stat-item { display: flex; flex-direction: column; padding-inline: 10px; border-inline-end: 1px solid var(--border); }
+    .stat-item:last-child { border-inline-end: none; }
+    .stat-num { font-size: 1.48rem; font-weight: 800; color: var(--emerald); }
+    .stat-label { font-size: 0.82rem; color: var(--ink-secondary); }
+
+    .section { padding-block: 62px; }
+    .section-alt { background: var(--bg-subtle); border-block: 1px solid var(--border); }
+    .section-head-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+    .section-title { margin: 0 0 8px; font-size: clamp(1.45rem, 2.5vw, 2rem); font-weight: 800; }
+    .section-sub { margin: 0; color: var(--ink-secondary); max-width: 62ch; }
+
+    .filter-bar { display: inline-flex; flex-wrap: wrap; gap: 5px; padding: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 11px; }
+    .filter-tab { padding: 7px 13px; border-radius: 7px; border: none; background: transparent; color: var(--ink-secondary); font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .filter-tab.is-active { background: var(--emerald); color: var(--emerald-ink); }
+
+    .notes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .note-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .note-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .note-num { width: 32px; height: 32px; border-radius: 8px; background: var(--emerald-soft); color: var(--emerald); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; flex-shrink: 0; }
+    .note-card.is-spec .note-num { background: var(--gold-bg); color: var(--gold); }
+    .note-card h3 { margin: 0; font-size: 0.96rem; font-weight: 800; }
+    .note-card p { margin: 0; font-size: 0.86rem; color: var(--ink-secondary); }
+    .tools-strip { margin-top: 22px; padding: 15px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 9px 12px; }
+    .tool-chip { font-size: 0.82rem; font-weight: 600; padding: 4px 11px; border-radius: 999px; background: var(--bg-subtle); color: var(--ink-secondary); border: 1px solid var(--border); }
+
+    .downloads-panel { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 18px; box-shadow: var(--shadow-md); overflow: hidden; }
+    .downloads-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 24px; background: var(--surface-elevated); border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    .os-tabs { display: flex; border-bottom: 1px solid var(--border); background: var(--bg-subtle); overflow-x: auto; }
+    .os-tab { flex: 1; min-width: 120px; padding: 14px 16px; border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--ink-secondary); font-size: 0.93rem; font-weight: 700; cursor: pointer; }
+    .os-tab.is-active { background: var(--surface); color: var(--emerald); border-bottom-color: var(--emerald); }
+    .downloads-list { padding: 20px 24px; display: flex; flex-direction: column; gap: 11px; }
+    .dl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 17px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+    .dl-row.is-rec { border-color: color-mix(in srgb, var(--emerald) 45%, var(--border)); }
+    .dl-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 800; font-size: 0.94rem; }
+    .dl-file { font-size: 0.77rem; color: var(--ink-muted); word-break: break-all; }
+    .dl-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 24px; border-top: 1px solid var(--border); background: var(--surface-elevated); }
+
+    .site-footer { padding-block: 26px; border-top: 1px solid var(--border); background: var(--bg-subtle); font-size: 0.84rem; color: var(--ink-muted); }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-links a:hover { color: var(--emerald); }
+
+    .modal-bg { position: fixed; inset: 0; z-index: 100; background: rgba(6, 15, 12, 0.65); display: none; align-items: center; justify-content: center; padding: 18px; }
+    .modal-bg.is-open { display: flex; }
+    .modal-box { width: 100%; max-width: 700px; max-height: 85vh; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 18px; display: flex; flex-direction: column; overflow: hidden; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+    .modal-body { padding: 16px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .sha-row { padding: 11px 13px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+    .sha-hash { margin: 5px 0 0; font-size: 0.75rem; color: var(--ink-secondary); word-break: break-all; }
+    .modal-foot { padding: 12px 20px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; background: var(--surface-elevated); }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .notes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stat-item { border-inline-end: none; padding-inline: 0; }
+    }
+    @media (max-width: 680px) {
+      .nav { display: none; }
+      .app-window-body { grid-template-columns: 1fr; }
+      .app-window-side { flex-direction: row; overflow-x: auto; border-inline-end: none; border-bottom: 1px solid var(--border); }
+      .scene-btn { width: auto; white-space: nowrap; }
+      .scene-metrics, .notes-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="https://raw.githubusercontent.com/moussahamdi/moussahamdi-notebook/main/notebook_app/assets/icon.svg" alt="MOUSSAHAMDI Notebook" width="38" height="38" />
+        <span>
+          <span class="brand-title">MOUSSAHAMDI Notebook</span>
+          <span class="brand-sub" data-i18n="brandSub">www.moussahamdi.com</span>
+        </span>
+      </a>
+
+      <nav class="nav">
+        <a href="/" data-i18n="navHome">الرئيسية</a>
+        <a href="#features" data-i18n="navFeatures">المزايا (13 نوعاً)</a>
+        <a href="#downloads" data-i18n="navDownloads">التحميل المجاني</a>
+        <a href="https://blog.moussahamdi.com" data-i18n="navBlog">المدونة ↗</a>
+      </nav>
+
+      <div class="controls">
+        <div class="lang-wrap">
+          <select id="lang-select" class="lang-select" aria-label="Language"></select>
+          <svg class="lang-caret" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">
+          <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="icon-sun" style="display:none" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge-gold mono" id="hero-ver-badge">1.3.0 Gold · Freeware</span>
+          <h1 class="hero-title" data-i18n="heroTitle">MOUSSAHAMDI Notebook — دفتر المعرفة الذكي بأسلوب المنتديات</h1>
+          <p class="hero-lead" data-i18n="heroLead">تطبيق سطح مكتب مجاني ومستقل يعمل محلياً بالكامل لأنظمة Windows وLinux وmacOS، يجمع 13 نوع ملاحظات متخصصاً و6 لغات و12 سمة لونية فوق محرك SQLite فائق السرعة.</p>
+          <div class="hero-actions">
+            <a id="hero-dl-btn" class="btn btn-primary" href="#downloads">
+              <span id="hero-dl-text" data-i18n="heroDlFallback">تحميل مجاني الآن</span>
+            </a>
+            <a class="btn btn-secondary" href="#downloads" data-i18n="heroAllOs">كل الأنظمة</a>
+            <a class="btn btn-ghost" href="https://github.com/moussahamdi/moussahamdi-notebook" target="_blank" rel="noopener" data-i18n="heroGithub">GitHub ↗</a>
+          </div>
+          <div class="hero-trust">
+            <span>✓ <span data-i18n="trust1">مجاني 100% بلا إعلانات أو تتبع</span></span>
+            <span>✓ Windows · Linux · macOS</span>
+            <span>✓ <span data-i18n="trust3">حزم رسمية موثّقة بـ SHA-256</span></span>
+          </div>
+        </div>
+
+        <div class="app-window">
+          <div class="app-window-bar">
+            <div class="dots"><span class="dot g"></span><span class="dot y"></span><span class="dot"></span></div>
+            <span>MOUSSAHAMDI Notebook 1.3.0 Gold</span>
+            <span class="mono">Ctrl+K</span>
+          </div>
+          <div class="app-window-body">
+            <div class="app-window-side">
+              <button type="button" class="scene-btn is-active" data-scene="env" data-i18n="tabEnv">البيئة والري</button>
+              <button type="button" class="scene-btn" data-scene="eng" data-i18n="tabEng">كروكي هندسي</button>
+              <button type="button" class="scene-btn" data-scene="compare" data-i18n="tabCompare">مقارنة أسعار</button>
+              <button type="button" class="scene-btn" data-scene="cal" data-i18n="tabCal">تقويم 6 عروض</button>
+            </div>
+            <div class="app-window-main">
+              <div>
+                <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <span id="sc-cat" style="font-size:0.76rem;color:var(--ink-muted);font-weight:600;"></span>
+                  <span id="sc-badge" class="badge-gold"></span>
+                </div>
+                <h2 id="sc-title" style="margin:6px 0 0;font-size:1.02rem;font-weight:800;"></h2>
+              </div>
+              <div id="sc-metrics" class="scene-metrics"></div>
+              <p id="sc-note" class="scene-note"></p>
+            </div>
+          </div>
+          <div class="app-window-foot mono">
+            <span data-i18n="mockStatus">SQLite WAL · 31 فهرساً · &lt; 0.6 ثانية</span>
+            <span>PySide6 · Clean OOP</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip">
+      <div class="container stats-grid">
+        <div class="stat-item"><span class="stat-num mono">13</span><span class="stat-label" data-i18n="s1">نوع ملاحظات متخصص</span></div>
+        <div class="stat-item"><span class="stat-num mono">6</span><span class="stat-label" data-i18n="s2">لغات (RTL &amp; LTR)</span></div>
+        <div class="stat-item"><span class="stat-num mono">12</span><span class="stat-label" data-i18n="s3">سمة متوافقة مع WCAG</span></div>
+        <div class="stat-item"><span class="stat-num mono">&lt; 0.6s</span><span class="stat-label" data-i18n="s4">بحث على مليون ملاحظة</span></div>
+        <div class="stat-item"><span class="stat-num mono">100%</span><span class="stat-label" data-i18n="s5">محلي ومجاني بالكامل</span></div>
+      </div>
+    </section>
+
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <h2 class="section-title" data-i18n="featTitle">13 نوعاً متخصصاً من الملاحظات</h2>
+            <p class="section-sub" data-i18n="featSub">من الملاحظات اليومية والروابط والتقويم، إلى الخرائط وتحاليل المياه والتجارب الحيوية والكروكي الهندسي.</p>
+          </div>
+          <div id="note-filters" class="filter-bar">
+            <button type="button" class="filter-tab is-active" data-filter="all" data-i18n="fAll">الكل (13)</button>
+            <button type="button" class="filter-tab" data-filter="core" data-i18n="fCore">التنظيم والمعرفة (7)</button>
+            <button type="button" class="filter-tab" data-filter="spec" data-i18n="fSpec">الهندسة والعلوم والأسعار (6)</button>
+          </div>
+        </div>
+        <div id="notes-grid" class="notes-grid"></div>
+        <div class="tools-strip">
+          <strong style="font-size:0.86rem;" data-i18n="toolsTitle">أدوات مدمجة:</strong>
+          <span class="tool-chip" data-i18n="t1">لوحة الأوامر Ctrl+K</span>
+          <span class="tool-chip" data-i18n="t2">محرك عملات (مرجع USD)</span>
+          <span class="tool-chip" data-i18n="t3">محوّل وحدات شامل</span>
+          <span class="tool-chip" data-i18n="t4">تصدير JSON / CSV</span>
+          <span class="tool-chip" data-i18n="t5">بحث النص والصور</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads" class="section">
+      <div class="container">
+        <div style="margin-bottom:26px;">
+          <h2 class="section-title" data-i18n="dlTitle">التحميل الرسمي المباشر</h2>
+          <p class="section-sub" data-i18n="dlSub">حزم رسمية مبنية تلقائياً عبر GitHub Actions وتتحدّث روابطها تلقائياً مع كل إصدار جديد.</p>
+        </div>
+        <div class="downloads-panel">
+          <div class="downloads-meta">
+            <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+              <span><strong data-i18n="dlVerLabel">أحدث إصدار:</strong> <span id="dl-ver" class="badge-gold mono">1.3.0 Gold</span></span>
+              <span><strong data-i18n="dlDateLabel">تاريخ النشر:</strong> <span id="dl-date" class="mono">2026-12-09</span></span>
+            </div>
+            <span id="dl-sync" style="color:var(--emerald);font-weight:700;font-size:0.82rem;"></span>
+          </div>
+          <div class="os-tabs">
+            <button type="button" class="os-tab is-active" data-os="windows">Windows (x64)</button>
+            <button type="button" class="os-tab" data-os="linux">Linux</button>
+            <button type="button" class="os-tab" data-os="macos">macOS</button>
+          </div>
+          <div id="dl-list" class="downloads-list"></div>
+          <div class="dl-foot">
+            <button id="open-sha" type="button" class="btn btn-secondary btn-sm" data-i18n="shaBtn">التحقق الأمني SHA-256</button>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/moussahamdi/moussahamdi-notebook/releases" target="_blank" rel="noopener" data-i18n="allRel">كل الإصدارات على GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="copyright">© 2026 موسى حمدي — www.moussahamdi.com</span>
+      <div class="footer-links">
+        <a href="/" data-i18n="navHome">الرئيسية</a>
+        <a href="https://blog.moussahamdi.com" data-i18n="navBlog">المدونة</a>
+        <a href="https://github.com/moussahamdi/moussahamdi-notebook" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/moussahamdi/moussahamdi-notebook/blob/main/LICENSE.txt" target="_blank" rel="noopener" data-i18n="lic">الترخيص المجاني</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="sha-modal" class="modal-bg" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="margin:0;font-size:1.05rem;" data-i18n="shaTitle">بصمات التحقق الأمني (SHA-256)</h3>
+        <button id="close-sha" type="button" class="icon-btn">✕</button>
+      </div>
+      <div id="sha-list" class="modal-body"></div>
+      <div class="modal-foot">
+        <a id="sha-raw" class="btn btn-secondary btn-sm" href="https://github.com/moussahamdi/moussahamdi-notebook/releases/download/v1.3.0-gold/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt ↗</a>
+        <button id="close-sha-2" type="button" class="btn btn-primary btn-sm" data-i18n="close">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LANGS = [
+      { code: "ar", label: "العربية", dir: "rtl" },
+      { code: "en", label: "English", dir: "ltr" },
+      { code: "fr", label: "Français", dir: "ltr" },
+      { code: "es", label: "Español", dir: "ltr" },
+      { code: "de", label: "Deutsch", dir: "ltr" },
+      { code: "it", label: "Italiano", dir: "ltr" },
+    ];
+
+    const FALLBACK = {
+      version: "1.3.0 Gold",
+      date: "2026-12-09",
+      sumsUrl: "https://github.com/moussahamdi/moussahamdi-notebook/releases/download/v1.3.0-gold/SHA256SUMS.txt",
+      assets: {
+        windows: [
+          { k:"winSetup", name:"MOUSSAHAMDI-Notebook-1.3.0-Gold-Setup-Windows-x64.exe", mb:37.5, badge:"EXE", rec:true, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases/download/v1.3.0-gold/MOUSSAHAMDI-Notebook-1.3.0-Gold-Setup-Windows-x64.exe", sha:"bf7a2bbbbe7f0dd028593133c1ad0ee720159254a482d248e65d473f6e783d42" },
+          { k:"winPort", name:"MOUSSAHAMDI-Notebook-1.3.0-Gold-Windows-x64-Portable.zip", mb:50.7, badge:"ZIP", rec:false, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases/download/v1.3.0-gold/MOUSSAHAMDI-Notebook-1.3.0-Gold-Windows-x64-Portable.zip", sha:"21b9d3d91ef4fc6e93a987f08cb854dbe94dafedb8231446f8cd9288b6b191a1" }
+        ],
+        linux: [
+          { k:"linApp", name:"MOUSSAHAMDI-Notebook-1.3.0-Gold-Linux-x86_64.AppImage", mb:87.3, badge:"AppImage", rec:true, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases/download/v1.3.0-gold/MOUSSAHAMDI-Notebook-1.3.0-Gold-Linux-x86_64.AppImage", sha:"2cb7b9ed1ff8a12be15b93ca91fcbc42e0b9889a79e03ec1c6692f567b612b02" },
+          { k:"linDeb", name:"MOUSSAHAMDI-Notebook-1.3.0-Gold-Linux-amd64.deb", mb:67.6, badge:"DEB", rec:false, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases/download/v1.3.0-gold/MOUSSAHAMDI-Notebook-1.3.0-Gold-Linux-amd64.deb", sha:"5cd7baf82acc26f5a85d7d7e3916cbc382b49921ed40c2475affad2838fca00f" },
+          { k:"linRpm", name:"MOUSSAHAMDI-Notebook-1.3.0-Gold-Linux-x86_64.rpm", mb:72.3, badge:"RPM", rec:false, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases/download/v1.3.0-gold/MOUSSAHAMDI-Notebook-1.3.0-Gold-Linux-x86_64.rpm", sha:"05d9ad1472a7b18aa219cb221a3be52aec6da252f03fc4032c7b7fdd82388cf6" },
+          { k:"linTar", name:"MOUSSAHAMDI-Notebook-1.3.0-Gold-Linux-x86_64.tar.gz", mb:86.9, badge:"TAR.GZ", rec:false, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases/download/v1.3.0-gold/MOUSSAHAMDI-Notebook-1.3.0-Gold-Linux-x86_64.tar.gz", sha:"79e043fa99219759ab4fc28be9206b2eb8c9965a43ba1f704fe29e76cb98b087" }
+        ],
+        macos: [
+          { k:"macArm", name:"MOUSSAHAMDI-Notebook-1.3.0-Gold-macOS-arm64.dmg", mb:48.1, badge:"Apple Silicon", rec:true, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases/download/v1.3.0-gold/MOUSSAHAMDI-Notebook-1.3.0-Gold-macOS-arm64.dmg", sha:"a39f0b6e0afe9b74d592733d990f7ce4b503d62758aa9612507ba129c1eb02db" },
+          { k:"macInt", name:"MOUSSAHAMDI-Notebook-1.3.0-Gold-macOS-x86_64.dmg", mb:52.2, badge:"Intel x64", rec:false, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases/download/v1.3.0-gold/MOUSSAHAMDI-Notebook-1.3.0-Gold-macOS-x86_64.dmg", sha:"1dc851120ea40881a15e628bc8d021ae2cf4193933fed76831898ef9ca73dee8" }
+        ]
+      }
+    };
+
+    const NOTES = [
+      { g:"core", t:{ar:"الملاحظات البسيطة",en:"Simple Notes",fr:"Notes simples",es:"Notas simples",de:"Einfache Notizen",it:"Note semplici"}, d:{ar:"موضوعات منظمة بأسلوب المنتديات مع تعليقات ومرفقات صور وبحث فوري.",en:"Forum-style topics with threaded comments, images, and instant search.",fr:"Sujets façon forum avec commentaires, images et recherche rapide.",es:"Temas estilo foro con comentarios, imágenes y búsqueda rápida.",de:"Forenthemen mit Kommentaren, Bildern und Sofortsuche.",it:"Argomenti in stile forum con commenti, immagini e ricerca rapida."} },
+      { g:"core", t:{ar:"جهات الاتصال",en:"Contacts",fr:"Contacts",es:"Contactos",de:"Kontakte",it:"Contatti"}, d:{ar:"هواتف متعددة، عناوين، روابط ومواقع مرتبطة بكل شخص أو جهة.",en:"Multiple phones, addresses, links, and locations per contact.",fr:"Numéros multiples, adresses, liens et lieux par contact.",es:"Múltiples teléfonos, direcciones y ubicaciones por contacto.",de:"Mehrere Nummern, Adressen und Standorte pro Kontakt.",it:"Numeri multipli, indirizzi e posizioni per contatto."} },
+      { g:"core", t:{ar:"المواقع والخرائط التفاعلية",en:"Locations & Maps",fr:"Lieux & Cartes",es:"Ubicaciones y Mapas",de:"Standorte & Karten",it:"Posizioni e Mappe"}, d:{ar:"رسم نقاط ومسارات ومضلعات على الخريطة مع حساب المساحات والمسافات.",en:"Plot points, paths, and polygons with distance and area calculations.",fr:"Tracez points, trajets et polygones avec calcul de surfaces.",es:"Puntos, rutas y polígonos con cálculo de distancias y áreas.",de:"Punkte, Pfade und Polygone mit Flächenberechnung.",it:"Punti, percorsi e poligoni con calcolo di distanze e aree."} },
+      { g:"core", t:{ar:"الروابط المرجعية",en:"Bookmarks",fr:"Signets",es:"Marcadores",de:"Lesezeichen",it:"Segnalibri"}, d:{ar:"أرشفة الروابط المهمة بتصنيفات واضحة وبحث فوري.",en:"Archive web links with clear categories and fast filtering.",fr:"Archivez vos liens clés par catégories.",es:"Archiva enlaces clave con filtros rápidos.",de:"Wichtige Links sauber archivieren.",it:"Archivia risorse web con categorie e filtri."} },
+      { g:"core", t:{ar:"الاقتباسات والمراجع",en:"Citations",fr:"Citations",es:"Citas y Referencias",de:"Zitate & Quellen",it:"Citazioni"}, d:{ar:"توثيق الكتب والأوراق البحثية والمؤلفين وأرقام الصفحات.",en:"Document books, papers, authors, and page numbers.",fr:"Documentez livres, articles, auteurs et pages.",es:"Documenta libros, artículos, autores y páginas.",de:"Bücher, Artikel, Autoren und Seiten dokumentieren.",it:"Documenta libri, articoli, autori e pagine."} },
+      { g:"core", t:{ar:"الإجراءات والخطوات",en:"Procedures",fr:"Procédures",es:"Procedimientos",de:"Abläufe & Schritte",it:"Procedure"}, d:{ar:"خطط تشغيلية بخطوات مرقمة ومكونات ومدد زمنية.",en:"Repeatable workflows with numbered steps, items, and durations.",fr:"Protocoles avec étapes numérotées et durées.",es:"Flujos con pasos numerados, materiales y tiempos.",de:"Arbeitsabläufe mit nummerierten Schritten und Dauer.",it:"Procedure con passaggi numerati e durate."} },
+      { g:"core", t:{ar:"المواعيد وتقويم 6 عروض",en:"6-View Calendar",fr:"Calendrier 6 vues",es:"Calendario 6 vistas",de:"6-Ansichten-Kalender",it:"Calendario 6 viste"}, d:{ar:"جدولة المواعيد بـ 6 طرق عرض ودعم كامل لاتجاه RTL.",en:"Schedule appointments across 6 calendar views with native RTL.",fr:"Planification sur 6 vues calendrier.",es:"6 vistas de calendario con soporte RTL.",de:"6 Kalenderansichten mit nativem RTL.",it:"6 viste calendario con supporto RTL nativo."} },
+      { g:"spec", t:{ar:"العدادات والاستهلاك",en:"Meters",fr:"Compteurs",es:"Medidores",de:"Zähler & Verbrauch",it:"Contatori"}, d:{ar:"قراءات دورية للكهرباء والمياه والوقود وحساب الاستهلاك والتكلفة.",en:"Periodic utility readings with automatic consumption and cost.",fr:"Relevés périodiques avec calcul automatique des coûts.",es:"Lecturas periódicas y cálculo automático de consumo y costo.",de:"Periodische Zählerstände mit Kostenberechnung.",it:"Letture periodiche con calcolo automatico di consumi e costi."} },
+      { g:"spec", t:{ar:"المنتجات وتاريخ الأسعار",en:"Products & Prices",fr:"Produits & Prix",es:"Productos y Precios",de:"Produkte & Preise",it:"Prodotti e Prezzi"}, d:{ar:"تتبع المواصفات والموردين ونسبة تغيّر الأسعار عبر الزمن.",en:"Track specs, suppliers, and historical price % changes.",fr:"Spécifications et évolution historique des prix.",es:"Especificaciones y variación histórica de precios.",de:"Spezifikationen und Preisverlauf in Prozent.",it:"Specifiche e andamento storico dei prezzi."} },
+      { g:"spec", t:{ar:"المقارنات متعددة العملات",en:"Comparisons",fr:"Comparaisons",es:"Comparaciones",de:"Währungsvergleiche",it:"Confronti multivaluta"}, d:{ar:"مقارنة البدائل بعملات متعددة عبر مرجع USD لتحديد الأوفر.",en:"Compare options across currencies via USD reference engine.",fr:"Comparez plusieurs options en devises différentes.",es:"Compara opciones en distintas monedas sobre base USD.",de:"Optionen über Währungen hinweg vergleichen.",it:"Confronta opzioni in valute diverse su base USD."} },
+      { g:"spec", t:{ar:"البيئة والطقس والتربة",en:"Environment",fr:"Environnement",es:"Ambiente y Clima",de:"Umwelt & Wetter",it:"Ambiente e Meteo"}, d:{ar:"جلب الطقس (Open-Meteo)، تحاليل مياه الري، وقياسات التربة.",en:"Open-Meteo weather, irrigation water rating, and soil analysis.",fr:"Météo Open-Meteo, eau d'irrigation et analyses de sol.",es:"Clima Open-Meteo, agua de riego y análisis de suelo.",de:"Open-Meteo-Wetter, Bewässerungs- und Bodenanalysen.",it:"Meteo Open-Meteo, acque irrigue e analisi del suolo."} },
+      { g:"spec", t:{ar:"التجارب الحيوية",en:"Bio Experiments",fr:"Expériences bio",es:"Experimentos bio",de:"Bio-Experimente",it:"Esperimenti bio"}, d:{ar:"قوالب قياس وإحصاءات تلقائية (العدد، المتوسط، الأدنى، الأعلى).",en:"Reusable measurement templates with instant descriptive stats.",fr:"Modèles de mesures avec statistiques automatiques.",es:"Plantillas de medición con estadísticas automáticas.",de:"Messvorlagen mit automatischer Statistik.",it:"Modelli di misura con statistiche automatiche."} },
+      { g:"spec", t:{ar:"الكروكي الهندسي 2D/3D",en:"2D/3D Sketches",fr:"Croquis 2D/3D",es:"Bocetos 2D/3D",de:"2D/3D-Skizzen",it:"Schizzi 2D/3D"}, d:{ar:"لوحة رسم 2D بمقياس رسم وحساب المساحة والحجم للأشكال 3D.",en:"Scaled 2D canvas with automatic area and 3D volume calculators.",fr:"Dessin 2D à l'échelle et calcul de volumes 3D.",es:"Dibujo 2D a escala y cálculo de áreas y volúmenes 3D.",de:"Maßstabsgetreue 2D-Fläche mit 3D-Volumenrechner.",it:"Disegno 2D in scala con calcolo aree e volumi 3D."} }
+    ];
+
+    const SCENES = {
+      env: {
+        ar:{cat:"البيئة والري · بئر 04",b:"بيئة وري",t:"تحليل مياه البئر وتقييم صلاحية الري",m:[{k:"الملوحة (TDS)",v:"640 ppm",c:"good"},{k:"pH",v:"7.2",c:"good"},{k:"Open-Meteo",v:"26°C · 11 km/h",c:"n"}],n:"المياه صالحة لري النخيل والمحاصيل الحقلية، ويُنصح بالري الليلي لتقليل الفاقد بالبخر."},
+        en:{cat:"Environment · Well #04",b:"Environment",t:"Water Analysis & Irrigation Suitability",m:[{k:"Salinity (TDS)",v:"640 ppm",c:"good"},{k:"pH",v:"7.2",c:"good"},{k:"Open-Meteo",v:"26°C · 11 km/h",c:"n"}],n:"Suitable for palms and field crops; nighttime irrigation reduces evaporation loss."}
+      },
+      eng: {
+        ar:{cat:"الهندسة · مقياس 1:200",b:"كروكي 2D/3D",t:"كروكي حوض تخزين مياه استراتيجي",m:[{k:"المساحة",v:"5,000 m²",c:"good"},{k:"العمق",v:"4.0 m",c:"n"},{k:"الحجم الكلي",v:"20,000 m³",c:"gold"}],n:"حساب تلقائي للمساحة والحجم ثلاثي الأبعاد مع ربط الكروكي بملاحظات التكلفة."},
+        en:{cat:"Engineering · Scale 1:200",b:"2D/3D Sketch",t:"Strategic Water Reservoir Sketch",m:[{k:"Area",v:"5,000 m²",c:"good"},{k:"Depth",v:"4.0 m",c:"n"},{k:"Volume",v:"20,000 m³",c:"gold"}],n:"Automatic 2D area & 3D volume computation linked to cost and meter notes."}
+      },
+      compare: {
+        ar:{cat:"المقارنات · مرجع USD",b:"الأوفر قيمة",t:"مقارنة مضخة طاقة شمسية 15 kW",m:[{k:"المورّد أ (EUR)",v:"$3,840",c:"n"},{k:"المورّد ب (EGP)",v:"$3,410 ★",c:"gold"},{k:"الوفورات",v:"-11.2%",c:"good"}],n:"تحويل فوري وفق مرجع الدولار مع تمييز تلقائي للخيار الأرخص والموصى به."},
+        en:{cat:"Comparisons · USD Ref",b:"Best Value",t:"15 kW Solar Pump Comparison",m:[{k:"Supplier A (EUR)",v:"$3,840",c:"n"},{k:"Supplier B (EGP)",v:"$3,410 ★",c:"gold"},{k:"Savings",v:"-11.2%",c:"good"}],n:"Instant currency normalization with automatic cheapest-option tagging."}
+      },
+      cal: {
+        ar:{cat:"التقويم · عرض الأسبوعين",b:"6 طرق عرض",t:"جدول المتابعة الدورية والمواعيد",m:[{k:"الثلاثاء 09:00",v:"قراءات العدادات",c:"n"},{k:"الخميس 14:30",v:"تحديث التطبيق",c:"gold"},{k:"السبت 07:00",v:"التجربة الحيوية",c:"good"}],n:"تقويم متكامل بـ 6 طرق عرض واتجاه RTL أصيل مرتبط مباشرة بالملاحظات."},
+        en:{cat:"Calendar · 2-Week View",b:"6 Views",t:"Maintenance & Project Schedule",m:[{k:"Tue 09:00",v:"Meter readings",c:"n"},{k:"Thu 14:30",v:"App update",c:"gold"},{k:"Sat 07:00",v:"Bio logging",c:"good"}],n:"Full 6-view calendar with native RTL/LTR linked directly to your notes."}
+      }
+    };
+
+    const MSG = {
+      ar: {
+        title:"MOUSSAHAMDI Notebook 1.3.0 Gold — التحميل الرسمي | www.moussahamdi.com",
+        navHome:"الرئيسية", navFeatures:"المزايا (13 نوعاً)", navDownloads:"التحميل المجاني", navBlog:"المدونة ↗",
+        heroTitle:"MOUSSAHAMDI Notebook — دفتر المعرفة الذكي بأسلوب المنتديات",
+        heroLead:"تطبيق سطح مكتب مجاني ومستقل يعمل محلياً بالكامل لأنظمة Windows وLinux وmacOS، يجمع 13 نوع ملاحظات متخصصاً و6 لغات و12 سمة لونية فوق محرك SQLite فائق السرعة.",
+        heroDlOS:"تحميل مجاني لنظام {os}", heroDlFallback:"تحميل مجاني الآن", heroAllOs:"كل الأنظمة", heroGithub:"GitHub ↗",
+        trust1:"مجاني 100% بلا إعلانات أو تتبع", trust3:"حزم رسمية موثّقة بـ SHA-256",
+        tabEnv:"البيئة والري", tabEng:"كروكي هندسي", tabCompare:"مقارنة أسعار", tabCal:"تقويم 6 عروض",
+        mockStatus:"SQLite WAL · 31 فهرساً · < 0.6 ثانية",
+        s1:"نوع ملاحظات متخصص", s2:"لغات (RTL & LTR)", s3:"سمة متوافقة مع WCAG", s4:"بحث على مليون ملاحظة", s5:"محلي ومجاني بالكامل",
+        featTitle:"13 نوعاً متخصصاً من الملاحظات", featSub:"من الملاحظات اليومية والروابط والتقويم، إلى الخرائط وتحاليل المياه والتجارب الحيوية والكروكي الهندسي.",
+        fAll:"الكل (13)", fCore:"التنظيم والمعرفة (7)", fSpec:"الهندسة والعلوم والأسعار (6)",
+        toolsTitle:"أدوات مدمجة:", t1:"لوحة الأوامر Ctrl+K", t2:"محرك عملات (مرجع USD)", t3:"محوّل وحدات شامل", t4:"تصدير JSON / CSV", t5:"بحث النص والصور",
+        dlTitle:"التحميل الرسمي المباشر", dlSub:"حزم رسمية مبنية تلقائياً عبر GitHub Actions وتتحدّث روابطها تلقائياً مع كل إصدار جديد.",
+        dlVerLabel:"أحدث إصدار:", dlDateLabel:"تاريخ النشر:", dlLive:"مرتبط مباشرة بإصدارات GitHub", dlFb:"الإصدار الذهبي الرسمي",
+        rec:"موصى به", dlBtn:"تحميل", shaBtn:"التحقق الأمني SHA-256", allRel:"كل الإصدارات على GitHub ↗",
+        winSetup:"معالج التثبيت الرسمي (Windows x64)", winPort:"النسخة المحمولة بدون تثبيت (Portable)",
+        linApp:"حزمة AppImage الشاملة", linDeb:"حزمة DEB (Ubuntu / Debian)", linRpm:"حزمة RPM (Fedora / openSUSE)", linTar:"أرشيف محمول TAR.GZ",
+        macArm:"Apple Silicon (M1 / M2 / M3 / M4)", macInt:"Intel Mac (x86_64)",
+        shaTitle:"بصمات التحقق الأمني (SHA-256)", copy:"نسخ", copied:"تم النسخ", close:"إغلاق", lic:"الترخيص المجاني",
+        copyright:"© 2026 موسى حمدي — www.moussahamdi.com"
+      },
+      en: {
+        title:"MOUSSAHAMDI Notebook 1.3.0 Gold — Official Download | www.moussahamdi.com",
+        navHome:"Home", navFeatures:"Features (13)", navDownloads:"Free Download", navBlog:"Blog ↗",
+        heroTitle:"MOUSSAHAMDI Notebook — Smart Forum-Style Desktop Notebook",
+        heroLead:"Free, offline-first desktop app for Windows, Linux, and macOS featuring 13 specialized note types, 6 languages, 12 WCAG themes, and a fast indexed SQLite WAL engine.",
+        heroDlOS:"Free Download for {os}", heroDlFallback:"Download Free Now", heroAllOs:"All Platforms", heroGithub:"GitHub ↗",
+        trust1:"100% Free — No ads or telemetry", trust3:"SHA-256 verified official builds",
+        tabEnv:"Environment", tabEng:"2D/3D Sketch", tabCompare:"Comparisons", tabCal:"6-View Calendar",
+        mockStatus:"SQLite WAL · 31 indexes · < 0.6s",
+        s1:"Specialized note types", s2:"Languages (RTL & LTR)", s3:"WCAG-compliant themes", s4:"Query speed on 1M notes", s5:"Offline & free forever",
+        featTitle:"13 Specialized Note Types", featSub:"From daily notes, contacts, and calendars to interactive maps, water quality analysis, bio experiments, and 2D/3D sketches.",
+        fAll:"All (13)", fCore:"Core & Knowledge (7)", fSpec:"Engineering, Science & Pricing (6)",
+        toolsTitle:"Built-in tools:", t1:"Command Palette Ctrl+K", t2:"Currency Engine (USD)", t3:"Universal Unit Converter", t4:"JSON / CSV Export", t5:"Text & Image Search",
+        dlTitle:"Official Direct Downloads", dlSub:"Automated builds via GitHub Actions, kept in sync automatically with the latest GitHub release.",
+        dlVerLabel:"Latest release:", dlDateLabel:"Published:", dlLive:"Synced live with GitHub Releases", dlFb:"Official Gold Edition",
+        rec:"Recommended", dlBtn:"Download", shaBtn:"SHA-256 Checksums", allRel:"All Releases on GitHub ↗",
+        winSetup:"Official Installer (Windows x64)", winPort:"Portable Edition (ZIP)",
+        linApp:"Universal AppImage", linDeb:"DEB Package (Ubuntu / Debian)", linRpm:"RPM Package (Fedora / openSUSE)", linTar:"Portable TAR.GZ Archive",
+        macArm:"Apple Silicon (M1 / M2 / M3 / M4)", macInt:"Intel Mac (x86_64)",
+        shaTitle:"File Integrity Checksums (SHA-256)", copy:"Copy", copied:"Copied", close:"Close", lic:"Freeware License",
+        copyright:"© 2026 Moussa Hamdi — www.moussahamdi.com"
+      },
+      fr: {
+        title:"MOUSSAHAMDI Notebook 1.3.0 Gold — Téléchargement officiel",
+        navHome:"Accueil", navFeatures:"Fonctions (13)", navDownloads:"Télécharger", navBlog:"Blog ↗",
+        heroTitle:"MOUSSAHAMDI Notebook — Carnet intelligent façon forum",
+        heroLead:"Application de bureau gratuite et hors ligne pour Windows, Linux et macOS : 13 types de notes, 6 langues, 12 thèmes WCAG et moteur SQLite WAL.",
+        heroDlOS:"Télécharger gratuitement ({os})", heroDlFallback:"Télécharger", heroAllOs:"Toutes les plateformes", heroGithub:"GitHub ↗",
+        trust1:"100 % Gratuit sans pub ni suivi", trust3:"Paquets vérifiés SHA-256",
+        tabEnv:"Environnement", tabEng:"Croquis 2D/3D", tabCompare:"Comparaisons", tabCal:"Calendrier",
+        mockStatus:"SQLite WAL · 31 index · < 0,6 s",
+        s1:"Types de notes", s2:"Langues (RTL & LTR)", s3:"Thèmes WCAG", s4:"Recherche sur 1M notes", s5:"Hors ligne et gratuit",
+        featTitle:"13 types de notes spécialisés", featSub:"Notes, contacts, calendrier, cartes interactives, environnement, expériences bio et croquis 2D/3D.",
+        fAll:"Tous (13)", fCore:"Organisation (7)", fSpec:"Ingénierie & Sciences (6)",
+        toolsTitle:"Outils intégrés :", t1:"Palette Ctrl+K", t2:"Devises (USD)", t3:"Convertisseur d'unités", t4:"Export JSON / CSV", t5:"Recherche texte/images",
+        dlTitle:"Téléchargements officiels", dlSub:"Compilations automatisées via GitHub Actions pour Windows, Linux et macOS.",
+        dlVerLabel:"Version :", dlDateLabel:"Publié :", dlLive:"Synchronisé avec GitHub Releases", dlFb:"Édition Gold officielle",
+        rec:"Recommandé", dlBtn:"Télécharger", shaBtn:"Vérifier SHA-256", allRel:"Toutes les versions ↗",
+        winSetup:"Installateur officiel (Windows x64)", winPort:"Version portable (ZIP)",
+        linApp:"AppImage universel", linDeb:"Paquet DEB", linRpm:"Paquet RPM", linTar:"Archive TAR.GZ",
+        macArm:"Apple Silicon (M1–M4)", macInt:"Mac Intel (x86_64)",
+        shaTitle:"Vérification SHA-256", copy:"Copier", copied:"Copié", close:"Fermer", lic:"Licence Freeware",
+        copyright:"© 2026 Moussa Hamdi — www.moussahamdi.com"
+      },
+      es: {
+        title:"MOUSSAHAMDI Notebook 1.3.0 Gold — Descarga oficial",
+        navHome:"Inicio", navFeatures:"Funciones (13)", navDownloads:"Descargar", navBlog:"Blog ↗",
+        heroTitle:"MOUSSAHAMDI Notebook — Cuaderno inteligente estilo foro",
+        heroLead:"Aplicación de escritorio gratuita y sin conexión para Windows, Linux y macOS con 13 tipos de notas, 6 idiomas y motor SQLite WAL.",
+        heroDlOS:"Descarga gratuita ({os})", heroDlFallback:"Descargar gratis", heroAllOs:"Todos los sistemas", heroGithub:"GitHub ↗",
+        trust1:"100 % Gratis sin anuncios", trust3:"Paquetes verificados SHA-256",
+        tabEnv:"Ambiente", tabEng:"Boceto 2D/3D", tabCompare:"Comparaciones", tabCal:"Calendario",
+        mockStatus:"SQLite WAL · 31 índices · < 0,6 s",
+        s1:"Tipos de notas", s2:"Idiomas (RTL y LTR)", s3:"Temas WCAG", s4:"Consulta en 1M notas", s5:"Local y gratis",
+        featTitle:"13 tipos de notas especializados", featSub:"Desde notas, contactos y calendario hasta mapas, ambiente, experimentos bio y bocetos 2D/3D.",
+        fAll:"Todos (13)", fCore:"Organización (7)", fSpec:"Ingeniería y Ciencia (6)",
+        toolsTitle:"Herramientas:", t1:"Paleta Ctrl+K", t2:"Divisas (USD)", t3:"Conversor de unidades", t4:"Exportar JSON / CSV", t5:"Búsqueda texto/imágenes",
+        dlTitle:"Descargas oficiales directas", dlSub:"Compilaciones automáticas en GitHub Actions sincronizadas con la última versión.",
+        dlVerLabel:"Versión:", dlDateLabel:"Publicado:", dlLive:"Sincronizado con GitHub Releases", dlFb:"Edición Gold oficial",
+        rec:"Recomendado", dlBtn:"Descargar", shaBtn:"Verificar SHA-256", allRel:"Todas las versiones ↗",
+        winSetup:"Instalador oficial (Windows x64)", winPort:"Edición portátil (ZIP)",
+        linApp:"AppImage universal", linDeb:"Paquete DEB", linRpm:"Paquete RPM", linTar:"Archivo TAR.GZ",
+        macArm:"Apple Silicon (M1–M4)", macInt:"Mac Intel (x86_64)",
+        shaTitle:"Verificación SHA-256", copy:"Copiar", copied:"Copiado", close:"Cerrar", lic:"Licencia Freeware",
+        copyright:"© 2026 Moussa Hamdi — www.moussahamdi.com"
+      },
+      de: {
+        title:"MOUSSAHAMDI Notebook 1.3.0 Gold — Offizieller Download",
+        navHome:"Start", navFeatures:"Funktionen (13)", navDownloads:"Download", navBlog:"Blog ↗",
+        heroTitle:"MOUSSAHAMDI Notebook — Desktop-Notizbuch im Forum-Stil",
+        heroLead:"Kostenlose Offline-Desktop-App für Windows, Linux und macOS mit 13 Notiztypen, 6 Sprachen, 12 WCAG-Themes und SQLite-WAL-Engine.",
+        heroDlOS:"Kostenlos laden ({os})", heroDlFallback:"Kostenlos laden", heroAllOs:"Alle Systeme", heroGithub:"GitHub ↗",
+        trust1:"100 % Kostenlos & werbefrei", trust3:"SHA-256 geprüfte Pakete",
+        tabEnv:"Umwelt", tabEng:"2D/3D-Skizze", tabCompare:"Vergleiche", tabCal:"Kalender",
+        mockStatus:"SQLite WAL · 31 Indizes · < 0,6 s",
+        s1:"Notiztypen", s2:"Sprachen (RTL & LTR)", s3:"WCAG-Themes", s4:"Suche bei 1 Mio. Notizen", s5:"Offline & gratis",
+        featTitle:"13 spezialisierte Notiztypen", featSub:"Von Notizen, Kontakten und Kalender bis zu Karten, Umweltanalysen, Bio-Experimenten und 2D/3D-Skizzen.",
+        fAll:"Alle (13)", fCore:"Organisation (7)", fSpec:"Technik & Wissenschaft (6)",
+        toolsTitle:"Integriert:", t1:"Befehlspalette Strg+K", t2:"Währungen (USD)", t3:"Einheitenumrechner", t4:"JSON / CSV Export", t5:"Text- & Bildsuche",
+        dlTitle:"Offizielle Direkt-Downloads", dlSub:"Automatisiert über GitHub Actions erstellt und synchron mit dem neuesten Release.",
+        dlVerLabel:"Version:", dlDateLabel:"Stand:", dlLive:"Live mit GitHub Releases synchronisiert", dlFb:"Offizielle Gold-Edition",
+        rec:"Empfohlen", dlBtn:"Laden", shaBtn:"SHA-256 prüfen", allRel:"Alle Releases ↗",
+        winSetup:"Offizieller Installer (Windows x64)", winPort:"Portable Version (ZIP)",
+        linApp:"Universelles AppImage", linDeb:"DEB-Paket", linRpm:"RPM-Paket", linTar:"TAR.GZ-Archiv",
+        macArm:"Apple Silicon (M1–M4)", macInt:"Intel Mac (x86_64)",
+        shaTitle:"SHA-256 Prüfsummen", copy:"Kopieren", copied:"Kopiert", close:"Schließen", lic:"Freeware-Lizenz",
+        copyright:"© 2026 Moussa Hamdi — www.moussahamdi.com"
+      },
+      it: {
+        title:"MOUSSAHAMDI Notebook 1.3.0 Gold — Download ufficiale",
+        navHome:"Home", navFeatures:"Funzioni (13)", navDownloads:"Download", navBlog:"Blog ↗",
+        heroTitle:"MOUSSAHAMDI Notebook — Quaderno desktop in stile forum",
+        heroLead:"App desktop gratuita e offline per Windows, Linux e macOS con 13 tipi di note, 6 lingue, 12 temi WCAG e motore SQLite WAL.",
+        heroDlOS:"Download gratuito ({os})", heroDlFallback:"Scarica gratis", heroAllOs:"Tutti i sistemi", heroGithub:"GitHub ↗",
+        trust1:"100% Gratis senza pubblicità", trust3:"Pacchetti verificati SHA-256",
+        tabEnv:"Ambiente", tabEng:"Schizzo 2D/3D", tabCompare:"Confronti", tabCal:"Calendario",
+        mockStatus:"SQLite WAL · 31 indici · < 0,6 s",
+        s1:"Tipi di note", s2:"Lingue (RTL e LTR)", s3:"Temi WCAG", s4:"Ricerca su 1M note", s5:"Offline e gratis",
+        featTitle:"13 tipi di note specializzati", featSub:"Da note, contatti e calendario a mappe, ambiente, esperimenti bio e schizzi 2D/3D.",
+        fAll:"Tutti (13)", fCore:"Organizzazione (7)", fSpec:"Ingegneria e Scienze (6)",
+        toolsTitle:"Strumenti inclusi:", t1:"Palette Ctrl+K", t2:"Valute (USD)", t3:"Convertitore unità", t4:"Export JSON / CSV", t5:"Ricerca testi/immagini",
+        dlTitle:"Download ufficiali diretti", dlSub:"Pacchetti generati automaticamente via GitHub Actions sincronizzati con l'ultima release.",
+        dlVerLabel:"Versione:", dlDateLabel:"Pubblicato:", dlLive:"Sincronizzato con GitHub Releases", dlFb:"Edizione Gold ufficiale",
+        rec:"Consigliato", dlBtn:"Scarica", shaBtn:"Verifica SHA-256", allRel:"Tutte le release ↗",
+        winSetup:"Installer ufficiale (Windows x64)", winPort:"Versione portatile (ZIP)",
+        linApp:"AppImage universale", linDeb:"Pacchetto DEB", linRpm:"Pacchetto RPM", linTar:"Archivio TAR.GZ",
+        macArm:"Apple Silicon (M1–M4)", macInt:"Mac Intel (x86_64)",
+        shaTitle:"Checksum SHA-256", copy:"Copia", copied:"Copiato", close:"Chiudi", lic:"Licenza Freeware",
+        copyright:"© 2026 Moussa Hamdi — www.moussahamdi.com"
+      }
+    };
+
+    const st = {
+      lang: new URLSearchParams(location.search).get("lang") || localStorage.getItem("mh_lang") || "ar",
+      theme: localStorage.getItem("mh_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+      os: /mac/i.test(navigator.userAgent) ? "macos" : (/linux/i.test(navigator.userAgent) && !/android/i.test(navigator.userAgent)) ? "linux" : "windows",
+      scene: "env",
+      filter: "all",
+      rel: structuredClone(FALLBACK),
+      live: false
+    };
+
+    const t = (k) => (MSG[st.lang] && MSG[st.lang][k]) || MSG.en[k] || k;
+    const osLabel = (o) => o === "macos" ? "macOS" : o === "linux" ? "Linux" : "Windows";
+
+    function setTheme(theme) {
+      st.theme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("mh_theme", theme);
+      document.getElementById("icon-sun").style.display = theme === "dark" ? "block" : "none";
+      document.getElementById("icon-moon").style.display = theme === "dark" ? "none" : "block";
+    }
+
+    function renderScene() {
+      const p = SCENES[st.scene] || SCENES.env;
+      const d = p[st.lang] || p.en;
+      document.querySelectorAll(".scene-btn").forEach(b => b.classList.toggle("is-active", b.dataset.scene === st.scene));
+      document.getElementById("sc-cat").textContent = d.cat;
+      document.getElementById("sc-badge").textContent = d.b;
+      document.getElementById("sc-title").textContent = d.t;
+      document.getElementById("sc-note").textContent = d.n;
+      document.getElementById("sc-metrics").innerHTML = d.m.map(x => `<div class="scene-metric tone-${x.c}"><span class="scene-metric-k">${x.k}</span><span class="scene-metric-v mono">${x.v}</span></div>`).join("");
+    }
+
+    function renderNotes() {
+      const list = NOTES.filter(n => st.filter === "all" || n.g === st.filter);
+      document.getElementById("notes-grid").innerHTML = list.map((n, i) => `<article class="note-card ${n.g === "spec" ? "is-spec" : ""}"><div class="note-card-head"><span class="note-num mono">${String(i + 1).padStart(2, "0")}</span><h3>${n.t[st.lang] || n.t.en}</h3></div><p>${n.d[st.lang] || n.d.en}</p></article>`).join("");
+    }
+
+    function renderDownloads() {
+      document.getElementById("dl-ver").textContent = st.rel.version;
+      document.getElementById("dl-date").textContent = st.rel.date;
+      document.getElementById("dl-sync").textContent = st.live ? t("dlLive") : t("dlFb");
+      document.getElementById("hero-ver-badge").textContent = `${st.rel.version} · Freeware`;
+      document.querySelectorAll(".os-tab").forEach(b => b.classList.toggle("is-active", b.dataset.os === st.os));
+
+      const items = st.rel.assets[st.os] || [];
+      const primary = items.find(a => a.rec) || items[0];
+      const hBtn = document.getElementById("hero-dl-btn");
+      const hTxt = document.getElementById("hero-dl-text");
+      if (primary) {
+        hBtn.href = primary.url;
+        hTxt.textContent = t("heroDlOS").replace("{os}", osLabel(st.os));
+      } else {
+        hBtn.href = "#downloads";
+        hTxt.textContent = t("heroDlFallback");
+      }
+
+      document.getElementById("dl-list").innerHTML = items.map(a => `
+        <div class="dl-row ${a.rec ? "is-rec" : ""}">
+          <div>
+            <div class="dl-title">
+              <span>${t(a.k)}</span>
+              <span class="badge-neutral mono">${a.badge}</span>
+              ${a.rec ? `<span class="badge-gold">${t("rec")}</span>` : ""}
+            </div>
+            <div class="dl-file mono">${a.name}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span class="mono" style="font-size:0.82rem;color:var(--ink-muted);">${a.mb.toFixed(1)} MB</span>
+            <a class="btn ${a.rec ? "btn-primary" : "btn-secondary"} btn-sm" href="${a.url}">${t("dlBtn")}</a>
+          </div>
+        </div>`).join("");
+    }
+
+    function renderSha() {
+      document.getElementById("sha-raw").href = st.rel.sumsUrl;
+      const all = [...(st.rel.assets.windows || []), ...(st.rel.assets.linux || []), ...(st.rel.assets.macos || [])].filter(a => a.sha);
+      document.getElementById("sha-list").innerHTML = all.map(a => `
+        <div class="sha-row">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong class="mono" style="font-size:0.81rem;word-break:break-all;">${a.name}</strong>
+            <button type="button" class="btn btn-secondary btn-sm copy-btn" data-h="${a.sha}">${t("copy")}</button>
+          </div>
+          <p class="sha-hash mono">${a.sha}</p>
+        </div>`).join("");
+      document.querySelectorAll(".copy-btn").forEach(btn => btn.addEventListener("click", () => {
+        navigator.clipboard?.writeText(btn.dataset.h || "").catch(() => {});
+        btn.textContent = t("copied");
+        setTimeout(() => btn.textContent = t("copy"), 1500);
+      }));
+    }
+
+    function setLang(code) {
+      const l = LANGS.find(x => x.code === code) || LANGS[0];
+      st.lang = l.code;
+      document.documentElement.lang = l.code;
+      document.documentElement.dir = l.dir;
+      localStorage.setItem("mh_lang", l.code);
+      document.getElementById("lang-select").value = l.code;
+      document.title = t("title");
+      document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+      renderScene(); renderNotes(); renderDownloads(); renderSha();
+    }
+
+    async function syncLiveRelease() {
+      try {
+        const res = await fetch("https://api.github.com/repos/moussahamdi/moussahamdi-notebook/releases/latest");
+        if (!res.ok) return;
+        const d = await res.json();
+        if (!d || !Array.isArray(d.assets) || !d.assets.length) return;
+        const find = (fn) => d.assets.find(a => fn(a.name || ""));
+        const mb = (b) => Math.round(((b || 0) / 1048576) * 10) / 10;
+        const pack = (a, k, badge, rec, os) => {
+          if (!a) return null;
+          const fb = (FALLBACK.assets[os] || []).find(x => x.name === a.name);
+          return { k, name: a.name, mb: mb(a.size), badge, rec, url: a.browser_download_url, sha: fb ? fb.sha : null };
+        };
+        const sums = find(n => n.toUpperCase().includes("SHA256"));
+        st.rel = {
+          version: (d.name || "").replace(/^MOUSSAHAMDI\s+Notebook\s+/i, "") || d.tag_name,
+          date: (d.published_at || FALLBACK.date).slice(0, 10),
+          sumsUrl: sums ? sums.browser_download_url : FALLBACK.sumsUrl,
+          assets: {
+            windows: [pack(find(n => n.endsWith(".exe")), "winSetup", "EXE", true, "windows"), pack(find(n => n.endsWith(".zip")), "winPort", "ZIP", false, "windows")].filter(Boolean),
+            linux: [pack(find(n => n.endsWith(".AppImage")), "linApp", "AppImage", true, "linux"), pack(find(n => n.endsWith(".deb")), "linDeb", "DEB", false, "linux"), pack(find(n => n.endsWith(".rpm")), "linRpm", "RPM", false, "linux"), pack(find(n => n.endsWith(".tar.gz")), "linTar", "TAR.GZ", false, "linux")].filter(Boolean),
+            macos: [pack(find(n => n.includes("arm64") && n.endsWith(".dmg")), "macArm", "Apple Silicon", true, "macos"), pack(find(n => n.includes("x86_64") && n.endsWith(".dmg")), "macInt", "Intel x64", false, "macos")].filter(Boolean)
+          }
+        };
+        st.live = true;
+        renderDownloads(); renderSha();
+      } catch {}
+    }
+
+    const sel = document.getElementById("lang-select");
+    sel.innerHTML = LANGS.map(l => `<option value="${l.code}">${l.label}</option>`).join("");
+    sel.addEventListener("change", e => setLang(e.target.value));
+    document.getElementById("theme-toggle").addEventListener("click", () => setTheme(st.theme === "dark" ? "light" : "dark"));
+    document.querySelectorAll(".scene-btn").forEach(b => b.addEventListener("click", () => { st.scene = b.dataset.scene; renderScene(); }));
+    document.querySelectorAll("#note-filters .filter-tab").forEach(b => b.addEventListener("click", () => {
+      st.filter = b.dataset.filter;
+      document.querySelectorAll("#note-filters .filter-tab").forEach(x => x.classList.toggle("is-active", x === b));
+      renderNotes();
+    }));
+    document.querySelectorAll(".os-tab").forEach(b => b.addEventListener("click", () => { st.os = b.dataset.os; renderDownloads(); }));
+    document.getElementById("open-sha").addEventListener("click", () => document.getElementById("sha-modal").classList.add("is-open"));
+    document.getElementById("close-sha").addEventListener("click", () => document.getElementById("sha-modal").classList.remove("is-open"));
+    document.getElementById("close-sha-2").addEventListener("click", () => document.getElementById("sha-modal").classList.remove("is-open"));
+
+    setTheme(st.theme);
+    setLang(st.lang);
+    syncLiveRelease();
+  </script>
+</body>
+</html>
