@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مستندات MOUSSAHAMDI Notebook 1.5.0 Gold — الدليل الرسمي | www.moussahamdi.com</title>
+  <meta name="description" content="الدليل الرسمي الكامل لبرنامج MOUSSAHAMDI Notebook 1.5.0 Gold: التثبيت، التحقق بـ SHA-256، الصوت النقي والراديو، الأنواع الـ 13 للملاحظات، البحث، خيارات CLI، وسجل التغييرات." />
+  <meta name="theme-color" content="#0A4F3D" />
+  <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/moussahamdi/moussahamdi-notebook/main/notebook_app/assets/icon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f8f7f2;
+      --bg-subtle: #efece3;
+      --surface: #ffffff;
+      --surface-elevated: #fcfbf8;
+      --surface-hover: #f2f5f1;
+      --code-bg: #101e19;
+      --code-ink: #eaf3ef;
+      --ink: #0e201a;
+      --ink-secondary: #3f574f;
+      --ink-muted: #5d736b;
+      --emerald: #0c5f4a;
+      --emerald-deep: #084536;
+      --emerald-soft: rgba(12, 95, 74, 0.09);
+      --emerald-ink: #ffffff;
+      --gold: #a97316;
+      --gold-bg: #f7ecd2;
+      --gold-ink: #5a3a05;
+      --border: rgba(14, 32, 26, 0.11);
+      --border-strong: rgba(14, 32, 26, 0.2);
+      --shadow-sm: 0 2px 10px rgba(10, 31, 24, 0.05);
+      --shadow-md: 0 12px 32px rgba(10, 31, 24, 0.1);
+      --font-sans: "IBM Plex Sans Arabic", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --header-h: 66px;
+      --sidebar-w: 280px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #08120f;
+      --bg-subtle: #0e1c17;
+      --surface: #11211c;
+      --surface-elevated: #162923;
+      --surface-hover: #1b322b;
+      --code-bg: #050c09;
+      --code-ink: #e4f0eb;
+      --ink: #eef4f1;
+      --ink-secondary: #a8bfb6;
+      --ink-muted: #7c968d;
+      --emerald: #2ec495;
+      --emerald-deep: #22a87e;
+      --emerald-soft: rgba(46, 196, 149, 0.13);
+      --emerald-ink: #041d15;
+      --gold: #ebb74e;
+      --gold-bg: rgba(235, 183, 78, 0.15);
+      --gold-ink: #f6d58b;
+      --border: rgba(238, 244, 241, 0.1);
+      --border-strong: rgba(238, 244, 241, 0.22);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; color: inherit; }
+    img { display: block; max-width: 100%; }
+    code { font-family: var(--font-mono); font-size: 0.86em; }
+    :focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
+
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* Sticky Topbar */
+    .docs-header {
+      position: sticky;
+      top: 0;
+      z-index: 70;
+      height: var(--header-h);
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-inline: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.96rem; white-space: nowrap; }
+    .brand img { width: 34px; height: 34px; border-radius: 8px; }
+    .badge-docs { padding: 3px 9px; border-radius: 999px; background: var(--emerald-soft); color: var(--emerald); font-size: 0.74rem; font-weight: 800; }
+    .badge-gold { padding: 3px 9px; border-radius: 999px; background: var(--gold-bg); color: var(--gold-ink); font-size: 0.73rem; font-weight: 800; }
+
+    .search-wrap { flex: 1; max-width: 400px; position: relative; }
+    .search-input {
+      width: 100%;
+      padding-block: 8px;
+      padding-inline-start: 36px;
+      padding-inline-end: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.88rem;
+    }
+    .search-input:focus { outline: none; border-color: var(--emerald); box-shadow: 0 0 0 3px var(--emerald-soft); }
+    .search-icon { position: absolute; inset-inline-start: 11px; top: 50%; transform: translateY(-50%); color: var(--ink-muted); pointer-events: none; }
+
+    .header-right { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 8px 14px; border-radius: 9px; font-size: 0.84rem; font-weight: 700;
+      border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+    }
+    .btn-primary { background: var(--emerald); color: var(--emerald-ink); }
+    .btn-primary:hover { background: var(--emerald-deep); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+    .btn-secondary:hover { border-color: var(--emerald); color: var(--emerald); }
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink-secondary); cursor: pointer;
+    }
+    .icon-btn:hover { background: var(--surface-hover); color: var(--ink); }
+    .sidebar-toggle { display: none; }
+
+    /* Docs Shell Layout */
+    .docs-shell {
+      max-width: 1320px;
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      min-height: calc(100vh - var(--header-h));
+    }
+
+    /* Sidebar */
+    .docs-sidebar {
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100vh - var(--header-h));
+      overflow-y: auto;
+      padding: 24px 16px 32px;
+      border-inline-end: 1px solid var(--border);
+      background: var(--surface-elevated);
+    }
+
+    .side-group-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      padding: 6px 12px 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    [dir="rtl"] .side-group-title { text-transform: none; letter-spacing: 0; font-size: 0.8rem; }
+
+    .side-nav { display: flex; flex-direction: column; gap: 3px; }
+    .side-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .side-link:hover { background: var(--surface-hover); color: var(--ink); }
+    .side-link.is-active { background: var(--emerald-soft); color: var(--emerald); font-weight: 700; }
+    .side-num { font-size: 0.74rem; color: var(--ink-muted); font-family: var(--font-mono); }
+    .side-link.is-active .side-num { color: var(--emerald); }
+
+    .side-divider { height: 1px; background: var(--border); margin: 18px 8px; }
+
+    /* Main Documentation Content */
+    .docs-main {
+      padding: 36px 46px 76px;
+      max-width: 920px;
+      width: 100%;
+    }
+
+    .search-status {
+      display: none;
+      margin-bottom: 20px;
+      padding: 11px 16px;
+      border-radius: 11px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .search-status.is-visible { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+    .doc-chapter {
+      padding-bottom: 44px;
+      margin-bottom: 44px;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-chapter:last-of-type { border-bottom: none; margin-bottom: 0; }
+    .doc-chapter.is-hidden { display: none; }
+
+    .chapter-kicker {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--emerald);
+      margin-bottom: 6px;
+    }
+
+    .doc-chapter h1 { margin: 0 0 12px; font-size: clamp(1.8rem, 3.2vw, 2.4rem); font-weight: 800; line-height: 1.25; }
+    .doc-chapter h2 { margin: 0 0 12px; font-size: clamp(1.4rem, 2.4vw, 1.85rem); font-weight: 800; line-height: 1.3; }
+    .doc-chapter h3 { margin: 24px 0 10px; font-size: 1.12rem; font-weight: 800; color: var(--ink); }
+    .doc-chapter p { margin: 0 0 14px; color: var(--ink-secondary); font-size: 0.97rem; }
+    .doc-chapter ul { margin: 0 0 16px; padding-inline-start: 22px; color: var(--ink-secondary); }
+    .doc-chapter li { margin-bottom: 7px; font-size: 0.95rem; }
+
+    .inline-code {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--emerald);
+      font-size: 0.84em;
+      font-weight: 600;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      padding: 16px 20px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--emerald);
+      background: var(--surface);
+      margin: 18px 0;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+    .callout.is-gold { border-inline-start-color: var(--gold); background: color-mix(in srgb, var(--gold-bg) 42%, var(--surface)); }
+    .callout strong { color: var(--ink); }
+
+    /* Code Block with One-Click Copy */
+    .code-block {
+      margin: 16px 0 20px;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--code-bg);
+      color: var(--code-ink);
+      direction: ltr;
+      text-align: left;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 0.76rem;
+      color: #9cb8ae;
+      font-family: var(--font-mono);
+    }
+    .copy-code-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.07);
+      color: #eaf3ef;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-code-btn:hover { background: var(--emerald); color: var(--emerald-ink); border-color: var(--emerald); }
+    .code-block pre {
+      margin: 0;
+      padding: 15px 16px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 16px 0 22px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 12px 15px; text-align: start; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    th { background: var(--bg-subtle); font-weight: 800; color: var(--ink); white-space: nowrap; }
+    td { color: var(--ink-secondary); }
+
+    /* Embedded Screenshots */
+    .doc-figure {
+      margin: 20px 0 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: zoom-in;
+    }
+    .doc-figure img { width: 100%; height: auto; background: #0c1914; }
+    .doc-figure figcaption {
+      padding: 11px 16px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .fig-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 22px; }
+    .fig-grid .doc-figure { margin: 0; }
+
+    /* Lightbox */
+    .lb-bg { position: fixed; inset: 0; z-index: 120; background: rgba(5, 13, 10, 0.88); display: none; align-items: center; justify-content: center; padding: 18px; }
+    .lb-bg.is-open { display: flex; }
+    .lb-bg img { max-width: 94vw; max-height: 88vh; border-radius: 12px; box-shadow: var(--shadow-md); }
+
+    @media (max-width: 960px) {
+      .docs-shell { grid-template-columns: 1fr; }
+      .sidebar-toggle { display: inline-flex; }
+      .docs-sidebar {
+        position: fixed;
+        top: var(--header-h);
+        inset-inline-start: 0;
+        width: 280px;
+        z-index: 65;
+        transform: translateX(110%);
+        transition: transform 0.22s ease;
+        box-shadow: var(--shadow-md);
+      }
+      [dir="ltr"] .docs-sidebar { transform: translateX(-110%); }
+      .docs-sidebar.is-open { transform: translateX(0) !important; }
+      .docs-main { padding: 26px 20px 60px; }
+      .fig-grid { grid-template-columns: 1fr; }
+      .search-wrap { max-width: 210px; }
+      .hide-mobile { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="docs-header">
+    <div class="header-left">
+      <button id="sidebar-toggle" class="icon-btn sidebar-toggle" type="button" aria-label="Menu">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a class="brand" href="/notebook/">
+        <img src="https://raw.githubusercontent.com/moussahamdi/moussahamdi-notebook/main/notebook_app/assets/icon.svg" alt="MOUSSAHAMDI Notebook" width="34" height="34" />
+        <span class="hide-mobile">MOUSSAHAMDI Notebook</span>
+      </a>
+      <span class="badge-docs" id="hdr-docs-badge">المستندات</span>
+      <span class="badge-gold mono">1.5.0 Gold</span>
+    </div>
+
+    <div class="search-wrap">
+      <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="docs-search" class="search-input" type="search" placeholder="ابحث في المستندات (مثال: راديو، CLI، SHA-256)..." />
+    </div>
+
+    <div class="header-right">
+      <button id="lang-switch" class="btn btn-secondary" type="button">English</button>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">
+        <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="icon-sun" style="display:none" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+      </button>
+      <a class="btn btn-primary hide-mobile" href="/notebook/#downloads" id="hdr-dl-btn">التحميل</a>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    <aside id="docs-sidebar" class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="side-group-title" id="side-title">دليل الاستخدام — 1.5.0 Gold</div>
+      <nav id="side-nav" class="side-nav"></nav>
+      <div class="side-divider"></div>
+      <nav class="side-nav">
+        <a class="side-link" href="/notebook/" id="side-back-app">← صفحة البرنامج والتحميل</a>
+        <a class="side-link" href="/" id="side-back-home">← البورتفوليو الرئيسي</a>
+        <a class="side-link" href="https://github.com/moussahamdi/moussahamdi-notebook" target="_blank" rel="noopener">GitHub Repository ↗</a>
+      </nav>
+    </aside>
+
+    <main class="docs-main">
+      <div id="search-status" class="search-status">
+        <span id="search-status-text"></span>
+        <button id="clear-search" type="button" class="btn btn-secondary" style="padding:4px 10px;font-size:0.78rem;">✕</button>
+      </div>
+      <div id="docs-content"></div>
+    </main>
+  </div>
+
+  <div id="lb-bg" class="lb-bg" aria-hidden="true">
+    <img id="lb-img" src="" alt="" />
+  </div>
+
+  <script>
+    const RAW = "https://raw.githubusercontent.com/moussahamdi/moussahamdi-notebook/main/docs/screenshots";
+
+    const DOCS_DATA = {
+      ar: {
+        pageTitle: "مستندات MOUSSAHAMDI Notebook 1.5.0 Gold — الدليل الرسمي",
+        hdrBadge: "المستندات",
+        hdrDl: "التحميل",
+        searchPlaceholder: "ابحث في المستندات (مثال: راديو، CLI، SHA-256، تقويم)...",
+        sideTitle: "فصول الدليل — 1.5.0 Gold",
+        sideBackApp: "← صفحة البرنامج والتحميل",
+        sideBackHome: "← البورتفوليو الرئيسي",
+        copyBtn: "نسخ",
+        copiedBtn: "تم النسخ ✓",
+        zoomHint: "اضغط للتكبير ⤢",
+        searchMatches: (n, q) => `تم العثور على ${n} فصل مطابق للبحث: «${q}»`,
+        searchEmpty: (q) => `لا توجد نتائج مطابقة لـ «${q}». جرّب كلمات مثل: التثبيت، الراديو، CLI، التقويم، SHA-256.`,
+        chapters: [
+          {
+            id: "overview",
+            num: "01",
+            nav: "نظرة عامة والبدء السريع",
+            kicker: "الفصل 01 · المقدمة",
+            title: "دليل MOUSSAHAMDI Notebook 1.5.0 Gold",
+            body: `
+              <p><strong>MOUSSAHAMDI Notebook 1.5.0 Gold</strong> هو تطبيق سطح مكتب مجاني ومستقل لتنظيم المعرفة والملاحظات بأسلوب المنتديات والأقسام، مبني بـ <code class="inline-code">Python + PySide6 + SQLAlchemy + SQLite WAL</code> بهيكلة <strong>Clean Code & OOP</strong>.</p>
+              <div class="callout">
+                <strong>الخصوصية والأداء أولاً:</strong> جميع بياناتك وصورك وتسجيلاتك الصوتية تُحفظ محلياً بالكامل على جهازك داخل ملف قاعدة بيانات SQLite واحد (بدون سحابة إلزامية، بدون اشتراكات، وبدون إعلانات أو تتبع).
+              </div>
+              <h3>أبرز قدرات الإصدار 1.5.0 Gold</h3>
+              <ul>
+                <li><strong>13 نوع ملاحظات متخصصاً:</strong> من الملاحظات البسيطة وجهات الاتصال والخرائط والتقويم إلى العدادات والمنتجات والمقارنات والبيئة والتجارب الحيوية والكروكي الهندسي 2D/3D.</li>
+                <li><strong>صوت نقي PCM ومشغّل راديو متسلسل:</strong> تسجيل صوتي مباشر بتقنية PCM مع تنقية تلقائية من الشوشرة ومشغّل راديو يستعرض تسجيلاتك بمرونة.</li>
+                <li><strong>تبويبات جانبية دائمة وأقسام قابلة للطي المتعدد:</strong> تُحفظ جلسة تبويباتك تلقائياً وتُستعاد فور إعادة الفتح.</li>
+                <li><strong>6 لغات و12 سمة WCAG:</strong> دعم أصيل للغة العربية (RTL) والإنجليزية والفرنسية والإسبانية والألمانية والإيطالية.</li>
+                <li><strong>سرعة فائقة للبيانات الضخمة:</strong> 31 فهرساً + وضع WAL لزمن استجابة أقل من <code class="inline-code">0.6s</code> على 200,000 إلى مليون ملاحظة.</li>
+              </ul>
+              <figure class="doc-figure"><img src="${RAW}/01_splash_screen.jpg" alt="شاشة الترحيب 1.5.0 Gold" /><figcaption><span>شاشة الترحيب الرسمية — MOUSSAHAMDI Notebook 1.5.0 Gold</span><span>اضغط للتكبير ⤢</span></figcaption></figure>
+            `
+          },
+          {
+            id: "install",
+            num: "02",
+            nav: "التثبيت والتحقق الأمني",
+            kicker: "الفصل 02 · التثبيت",
+            title: "التثبيت على Windows وLinux وmacOS والتحقق بـ SHA-256",
+            body: `
+              <p>تُبنى الحزم الرسمية تلقائياً عبر <strong>GitHub Actions</strong> لكل نظام تشغيل وتُرفق مع ملف البصمات <code class="inline-code">SHA256SUMS.txt</code> في <a href="https://github.com/moussahamdi/moussahamdi-notebook/releases" target="_blank" rel="noopener" style="color:var(--emerald);text-decoration:underline;">صفحة الإصدارات الرسمية</a>.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>النظام</th><th>الحزمة الموصى بها</th><th>البدائل المتاحة</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Windows (x64)</strong></td><td>معالج التثبيت <code class="inline-code">.exe</code></td><td>النسخة المحمولة <code class="inline-code">Portable.zip</code> (تعمل مباشرة دون تثبيت)</td></tr>
+                    <tr><td><strong>Linux</strong></td><td><code class="inline-code">.AppImage</code> الشامل</td><td><code class="inline-code">.deb</code> (Ubuntu/Debian/Mint) · <code class="inline-code">.rpm</code> (Fedora/openSUSE) · <code class="inline-code">.tar.gz</code></td></tr>
+                    <tr><td><strong>macOS</strong></td><td><code class="inline-code">arm64.dmg</code> (Apple Silicon M1–M4)</td><td><code class="inline-code">x86_64.dmg</code> (معالجات Intel)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h3>تشغيل AppImage على Linux</h3>
+              <div class="code-block"><div class="code-head"><span>bash</span><button type="button" class="copy-code-btn">نسخ</button></div><pre>chmod +x MOUSSAHAMDI-Notebook-*.AppImage
+./MOUSSAHAMDI-Notebook-*.AppImage</pre></div>
+              <h3>التحقق الأمني من سلامة الملف (SHA-256)</h3>
+              <p>قارن بصمة الملف المحمّل بالبصمة الرسمية المنشورة في <code class="inline-code">SHA256SUMS.txt</code>:</p>
+              <div class="code-block"><div class="code-head"><span>Windows (PowerShell) / Linux / macOS</span><button type="button" class="copy-code-btn">نسخ</button></div><pre># Windows PowerShell:
+Get-FileHash .\MOUSSAHAMDI-Notebook-*.exe -Algorithm SHA256
+
+# Linux:
+sha256sum -c SHA256SUMS.txt --ignore-missing
+
+# macOS:
+shasum -a 256 MOUSSAHAMDI-Notebook-*.dmg</pre></div>
+            `
+          },
+          {
+            id: "workspace",
+            num: "03",
+            nav: "الواجهة والتبويبات والمفضلة",
+            kicker: "الفصل 03 · التنظيم اليومي",
+            title: "الواجهة الرئيسية، التبويبات الدائمة، والمفضلة المتداخلة",
+            body: `
+              <p>يعتمد البرنامج على بنية هرمية واضحة بأسلوب المنتديات: <strong>تصنيفات رئيسية ← منتديات/أقسام ← ملاحظات ← تعليقات نصية وصوتية</strong>.</p>
+              <ul>
+                <li><strong>طيّ الأقسام المتعدد:</strong> يمكنك طيّ أو توسيع أي تصنيف أو عدة تصنيفات في آنٍ واحد مع حفظ الحالة تلقائياً.</li>
+                <li><strong>التبويبات الجانبية الدائمة (<code class="inline-code">open_tabs_session</code>):</strong> افتح عدة أقسام وملاحظات في تبويبات جانبية بأسلوب المتصفح؛ يحفظ البرنامج جميع التبويبات المفتوحة والتبويب النشط وفلاتر كل قسم ويستعيدها فور إعادة التشغيل.</li>
+                <li><strong>شريط العنوان الزمردي:</strong> يضم مربع البحث الفوري مع الإكمال التلقائي في المنتصف، وأزرار الوصول السريع للراديو، التقويم، ملاحظة جديدة، وقائمة <strong>المفضلة المتداخلة</strong> (<code class="inline-code">+ مجلد مفضلة جديد</code> / <code class="inline-code">+ صفحة مفضلة جديدة</code>).</li>
+                <li><strong>شريط المهام السفلي والإحصائيات الإنشائية:</strong> وصول مباشر لزر «🏠 الرئيسية»، المظهر، الوضع الليلي، اللغة، التصدير، وزر «الإحصائيات» الذي يولّد تقريراً إنشائياً منسّقاً لمحتوى قاعدتك.</li>
+              </ul>
+              <div class="fig-grid">
+                <figure class="doc-figure"><img src="${RAW}/02_home_collapsible_sections.png" alt="الواجهة الرئيسية والتبويبات الجانبية" /><figcaption><span>الواجهة الرئيسية، طيّ الأقسام، والتبويبات الجانبية</span><span>⤢</span></figcaption></figure>
+                <figure class="doc-figure"><img src="${RAW}/03_titlebar_favorites_tabs.png" alt="شريط العنوان والمفضلة المتداخلة" /><figcaption><span>شريط العنوان الزمردي وقائمة مجلدات المفضلة</span><span>⤢</span></figcaption></figure>
+              </div>
+            `
+          },
+          {
+            id: "voice-radio",
+            num: "04",
+            nav: "الصوت النقي والراديو (1.5.0)",
+            kicker: "الفصل 04 · الجديد في 1.5.0 Gold",
+            title: "الملاحظات الصوتية النقية (PCM) ومشغّل الراديو المتسلسل",
+            body: `
+              <p>يقدّم الإصدار <strong>1.5.0 Gold</strong> ترقية هندسية جذرية لنظام الصوت (<code class="inline-code">services/audio_service.py</code>) ليتيح لك تسجيل ملاحظات وتعليقات صوتية عالية النقاء والاستماع إليها كراديو متسلسل.</p>
+              <h3>1. كيف يعمل التسجيل الصوتي النقي؟</h3>
+              <ul>
+                <li><strong>التقاط PCM مباشر عبر <code class="inline-code">QAudioSource</code>:</strong> يسجّل بالتردد الأصلي لميكروفون جهازك مع مخزن مؤقت مضاد للتقطيع (<code class="inline-code">250ms</code>) ومستوى كسب آمن.</li>
+                <li><strong>معالجة تنقية مدمجة تلقائياً بعد التسجيل:</strong> إزالة إزاحة التيار المستمر (DC Offset)، مرشح تمرير عالٍ عند <code class="inline-code">85Hz</code> للتخلص من طنين الكهرباء والمراوح والرياح المنخفضة، كبح تكيّفي ناعم للضوضاء الخلفية أثناء لحظات الصمت، وتطبيع صوتي آمن مع تدرج ناعم (Fade-in/out).</li>
+              </ul>
+              <h3>2. مشغّل الراديو الصوتي المتسلسل</h3>
+              <ul>
+                <li>شريط راديو متجاوب من سطرين يستعرض التسجيلات الصوتية تلقائياً من <strong>الأحدث إلى الأقدم</strong>.</li>
+                <li><strong>قائمة تشغيل سريعة (<code class="inline-code">📋</code>):</strong> للقفز مباشرةً إلى أي تسجيل صوتي مع مزامنة فورية للقائمة.</li>
+                <li><strong>شريط تقديم/ترجيع ذكي وتحكم بالصوت:</strong> يدعم النقر المباشر للتقديم أو الترجيع وكتم الصوت.</li>
+                <li><strong>إيقاف تلقائي عند بدء الكتابة:</strong> يتوقف الصوت تلقائياً (اختيارياً) بمجرد بدئك بالكتابة حتى لا يشتتك.</li>
+                <li><strong>موثوقية عالية على Linux:</strong> تخطي تلقائي للملفات التالفة، تشغيل صامت بدون رسائل FFmpeg المزعجة، ومتابعة فورية لتغيّر جهاز الصوت في <strong>PipeWire</strong>.</li>
+              </ul>
+            `
+          },
+          {
+            id: "note-types",
+            num: "05",
+            nav: "دليل الأنواع الـ 13 والتقويم",
+            kicker: "الفصل 05 · الأنواع المتخصصة",
+            title: "دليل أنواع الملاحظات الـ 13 وتقويم الـ 6 عروض",
+            body: `
+              <p>بدلاً من تكديس كل شيء كنص عادي، يمنحك البرنامج <strong>13 نوعاً هيكلياً متخصصاً</strong> داخل نفس القاعدة، مع أزرار تصفية سريعة في أعلى كل قسم:</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>#</th><th>النوع</th><th>الفئة</th><th>الاستخدام العملي</th></tr></thead>
+                  <tbody>
+                    <tr><td class="mono">01</td><td><strong>الملاحظة البسيطة</strong></td><td>أساسي</td><td>تدوين منظم بتعليقات نصية وصوتية وصور ووسوم <code class="inline-code">#</code></td></tr>
+                    <tr><td class="mono">02</td><td><strong>جهات الاتصال</strong></td><td>مركّب</td><td>هواتف متعددة، عناوين، روابط، ومواقع لكل شخص أو مورد</td></tr>
+                    <tr><td class="mono">03</td><td><strong>المواقع والخرائط</strong></td><td>مركّب</td><td>رسم نقاط/مسارات/مضلعات على خريطة تفاعلية وحساب المساحة والمسافة</td></tr>
+                    <tr><td class="mono">04</td><td><strong>الروابط المرجعية</strong></td><td>مركّب</td><td>أرشفة وتصنيف روابط الويب المهمة مع وصفها</td></tr>
+                    <tr><td class="mono">05</td><td><strong>الاقتباسات والمراجع</strong></td><td>مركّب</td><td>توثيق الكتب، الأوراق العلمية، المؤلفين وأرقام الصفحات</td></tr>
+                    <tr><td class="mono">06</td><td><strong>الإجراءات والخطوات</strong></td><td>مركّب</td><td>بروتوكولات عمل بخطوات مرقمة، مكونات، ومدد زمنية</td></tr>
+                    <tr><td class="mono">07</td><td><strong>المواعيد والتقويم</strong></td><td>مركّب</td><td>مواعيد مرتبطة بتقويم بـ 6 طرق عرض (سنة، شهر، أسبوعين، أسبوع، يوم، ساعات)</td></tr>
+                    <tr><td class="mono">08</td><td><strong>العدادات</strong></td><td>متخصص</td><td>تسجيل قراءات دورية (كهرباء/مياه/وقود) وحساب الاستهلاك والتكلفة</td></tr>
+                    <tr><td class="mono">09</td><td><strong>المنتجات والأسعار</strong></td><td>متخصص</td><td>مواصفات، موردون، وتاريخ تغيّر الأسعار بالنسبة المئوية</td></tr>
+                    <tr><td class="mono">10</td><td><strong>المقارنات متعددة العملات</strong></td><td>متخصص</td><td>مقارنة عروض بعملات مختلفة عبر مرجع <code class="inline-code">USD</code> لتحديد الأرخص والموصى به</td></tr>
+                    <tr><td class="mono">11</td><td><strong>البيئة (طقس/مياه/تربة)</strong></td><td>متخصص</td><td>جلب طقس <code class="inline-code">Open-Meteo</code>، تقييم صلاحية مياه الري، وتحاليل التربة</td></tr>
+                    <tr><td class="mono">12</td><td><strong>التجارب الحيوية</strong></td><td>متخصص</td><td>قوالب قياس قابلة للحفظ مع إحصاءات فورية (العدد، المتوسط، الأدنى، الأعلى)</td></tr>
+                    <tr><td class="mono">13</td><td><strong>الكروكي الهندسي 2D/3D</strong></td><td>متخصص</td><td>لوحة رسم 2D بمقياس رسم + حاسبة مساحات وأحجام الأشكال 3D</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h3>تقويم الـ 6 عروض (مع دعم RTL الكامل)</h3>
+              <div class="fig-grid">
+                <figure class="doc-figure"><img src="${RAW}/05_calendar_month_view.png" alt="التقويم الشهري" /><figcaption><span>العرض الشهري مع عدّاد المواعيد</span><span>⤢</span></figcaption></figure>
+                <figure class="doc-figure"><img src="${RAW}/06_calendar_twoweek_view.png" alt="عرض الأسبوعين" /><figcaption><span>عرض الأسبوعين المفصّل</span><span>⤢</span></figcaption></figure>
+              </div>
+              <figure class="doc-figure"><img src="${RAW}/07_calendar_day_view.png" alt="العرض اليومي" /><figcaption><span>العرض اليومي مع زر «فتح الملاحظة» المباشر</span><span>اضغط للتكبير ⤢</span></figcaption></figure>
+            `
+          },
+          {
+            id: "search-tools",
+            num: "06",
+            nav: "البحث وCtrl+K والأدوات",
+            kicker: "الفصل 06 · الإنتاجية",
+            title: "محرك البحث الفوري، لوحة الأوامر Ctrl+K، والأدوات المدمجة",
+            body: `
+              <ul>
+                <li><strong>محرك البحث النصي وبحث الصور:</strong> يستعلم مباشرةً داخل SQLite المفهرس لإظهار النتائج خلال أجزاء من الثانية حتى مع أكثر من 200,000 ملاحظة، مع تبديل فوري إلى تبويب «بحث الصور».</li>
+                <li><strong>لوحة الأوامر السريعة (<code class="inline-code">Ctrl+K</code>):</strong> افتح أي أداة أو قسم أو إعداد أو أمر تصدير من لوحة المفاتيح فوراً.</li>
+                <li><strong>النقر على الهاشتاج والنسخ المتعدد:</strong> انقر أي وسم <code class="inline-code">#وسم</code> لتصفية الملاحظات فوراً، وحدّد عدة تعليقات متتالية لنسخها دفعة واحدة.</li>
+                <li><strong>محرك العملات ومحوّل الوحدات:</strong> تحويل فوري للعملات على مرجع USD (مع تحديث عبر الإنترنت)، ومحوّل وحدات شامل (الزمن، الكتلة، الحجم، المساحة، الطول، الحرارة).</li>
+                <li><strong>التصدير المتدفق (<code class="inline-code">JSON / CSV</code>):</strong> تصدير قواعد البيانات الضخمة بتدفق منخفض الذاكرة لاستخدامها في Excel أو أنظمة التحليل.</li>
+              </ul>
+              <figure class="doc-figure"><img src="${RAW}/04_search_engine_200k.png" alt="محرك البحث عبر 200 ألف ملاحظة" /><figcaption><span>محرك البحث الفوري — 15,384 نتيجة ضمن 200,000+ ملاحظة في أقل من ثانية</span><span>اضغط للتكبير ⤢</span></figcaption></figure>
+            `
+          },
+          {
+            id: "performance",
+            num: "07",
+            nav: "الأداء وسطر الأوامر والنسخ الاحتياطي",
+            kicker: "الفصل 07 · التشغيل المتقدم",
+            title: "خيارات سطر الأوامر (CLI)، الأداء، والنسخ الاحتياطي",
+            body: `
+              <h3>خيارات سطر الأوامر (CLI Flags)</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>الخيار</th><th>الوظيفة</th><th>مثال</th></tr></thead>
+                  <tbody>
+                    <tr><td><code class="inline-code">--demo</code></td><td>تشغيل ببيانات تجريبية مؤقتة لكل الأنواع الـ 13 دون مساس بقاعدتك الحقيقية</td><td><code class="inline-code">python main.py --demo</code></td></tr>
+                    <tr><td><code class="inline-code">--lang</code></td><td>تحديد لغة الواجهة (<code class="inline-code">ar, en, fr, es, de, it</code>)</td><td><code class="inline-code">--lang ar</code></td></tr>
+                    <tr><td><code class="inline-code">--theme</code></td><td>الوضع الفاتح أو الداكن (<code class="inline-code">light | dark</code>)</td><td><code class="inline-code">--theme dark</code></td></tr>
+                    <tr><td><code class="inline-code">--scheme</code></td><td>اختيار السمة اللونية من السمات الـ 12 (مثل <code class="inline-code">emerald</code>)</td><td><code class="inline-code">--scheme emerald</code></td></tr>
+                    <tr><td><code class="inline-code">--db</code></td><td>فتح أو إنشاء ملف قاعدة بيانات مخصص في مسار محدد</td><td><code class="inline-code">--db "/path/my.db"</code></td></tr>
+                    <tr><td><code class="inline-code">--no-splash</code></td><td>تجاوز شاشة الترحيب للإقلاع الفوري</td><td><code class="inline-code">--no-splash</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h3>التشغيل من المصدر واختبارات الأداء</h3>
+              <div class="code-block"><div class="code-head"><span>bash</span><button type="button" class="copy-code-btn">نسخ</button></div><pre>pip install -r requirements.txt
+
+# تشغيل عادي أو ببيانات تجريبية آمنة
+python main.py --demo
+
+# تشغيل بلغة وسمة وقاعدة بيانات مخصصة
+python main.py --lang ar --theme dark --scheme emerald --db "./field_notes.db"
+
+# اختبار الحمل على مليون ملاحظة
+python notebook_app/scripts/benchmark_10m.py --notes 1000000 --reset
+
+# تشغيل الاختبارات الآلية (26 اختباراً)
+pytest -q</pre></div>
+              <div class="callout is-gold">
+                <strong>النسخ الاحتياطي الآمن لبياناتك:</strong> أغلق البرنامج ثم انسخ ملف قاعدة البيانات <code class="inline-code">.db</code> (ومجلد المرفقات/الصوتيات المجاور له إن وُجد) إلى قرص خارجي أو تخزين مشفر. يمكنك فتح النسخة الاحتياطية في أي وقت باستخدام <code class="inline-code">--db</code>.
+              </div>
+            `
+          },
+          {
+            id: "changelog",
+            num: "08",
+            nav: "سجل التغييرات والأسئلة والترخيص",
+            kicker: "الفصل 08 · الإصدارات والترخيص",
+            title: "سجل التغييرات (Changelog)، الأسئلة الشائعة، والترخيص",
+            body: `
+              <h3>أبرز محطات الإصدارات</h3>
+              <ul>
+                <li><strong>1.5.0 Gold (2026-12-13):</strong> تسجيل صوتي نقي PCM + تنقية تلقائية (85Hz HPF)، راديو صوتي بسطرين وقائمة تشغيل سريعة <code class="inline-code">📋</code> ودعم PipeWire، حفظ التبويبات المفتوحة تلقائياً (<code class="inline-code">open_tabs_session</code>)، طيّ متعدد للأقسام، وتبسيط شريط أنواع الملاحظات.</li>
+                <li><strong>1.4.0 Gold (2026-12-10):</strong> التعليقات الصوتية ومشغّل الراديو، البحث الفوري في شريط العنوان، قوائم المفضلة العلوية المتداخلة، أزرار شريط المهام السفلي، الإحصائيات الإنشائية، التحديد المتعدد والنسخ السريع، والنقر المباشر على الهاشتاج <code class="inline-code">#</code>.</li>
+                <li><strong>1.3.0 Gold (2026-12-09):</strong> المعمارية النظيفة Clean Code & OOP، الأنواع المتخصصة الـ 13، محرك الفهارس الـ 31 + SQLite WAL (<code class="inline-code">&lt; 0.6s</code> على 200K–1M ملاحظة)، لوحة الأوامر <code class="inline-code">Ctrl+K</code>، وتقويم الـ 6 عروض.</li>
+              </ul>
+              <h3>الأسئلة الشائعة (FAQ)</h3>
+              <ul>
+                <li><strong>هل البرنامج مجاني حقاً للاستخدام الشخصي والتجاري؟</strong> نعم، الإصدار الذهبي مجاني بالكامل للاستخدام الشخصي والتجاري وفق شروط <a href="https://github.com/moussahamdi/moussahamdi-notebook/blob/main/LICENSE.txt" target="_blank" rel="noopener" style="color:var(--emerald);text-decoration:underline;">Gold Freeware License</a>، مع عدم السماح ببيعه أو إعادة تغليفه ببرامج ضارة.</li>
+                <li><strong>هل يحتاج البرنامج إلى إنترنت ليعمل؟</strong> لا؛ يعمل 100% دون إنترنت. يُستخدم الإنترنت فقط عند اختيارك تحديث أسعار الصرف أو جلب الطقس (Open-Meteo) أو عرض بلاطات الخريطة.</li>
+                <li><strong>هل يمكنني تشغيله من فلاشة USB؟</strong> نعم، اختر نسخة <strong>Windows Portable (.zip)</strong> أو <strong>Linux AppImage / TAR.GZ</strong>.</li>
+              </ul>
+            `
+          }
+        ]
+      },
+
+      en: {
+        pageTitle: "MOUSSAHAMDI Notebook 1.5.0 Gold — Official Documentation",
+        hdrBadge: "Docs",
+        hdrDl: "Download",
+        searchPlaceholder: "Search docs (e.g. radio, CLI, SHA-256, calendar)...",
+        sideTitle: "Documentation — 1.5.0 Gold",
+        sideBackApp: "← App Page & Downloads",
+        sideBackHome: "← Main Portfolio",
+        copyBtn: "Copy",
+        copiedBtn: "Copied ✓",
+        zoomHint: "Click to enlarge ⤢",
+        searchMatches: (n, q) => `Found ${n} matching section(s) for "${q}"`,
+        searchEmpty: (q) => `No sections matched "${q}". Try: install, radio, CLI, calendar, SHA-256.`,
+        chapters: [
+          {
+            id: "overview",
+            num: "01",
+            nav: "Overview & Quick Start",
+            kicker: "Chapter 01 · Introduction",
+            title: "MOUSSAHAMDI Notebook 1.5.0 Gold Guide",
+            body: `
+              <p><strong>MOUSSAHAMDI Notebook 1.5.0 Gold</strong> is a free, offline-first desktop knowledge workspace organized in a forum-style hierarchy, built with <code class="inline-code">Python + PySide6 + SQLAlchemy + SQLite WAL</code> using <strong>Clean Code & OOP</strong> architecture.</p>
+              <div class="callout">
+                <strong>Privacy & Speed First:</strong> All notes, attachments, and voice recordings stay 100% local on your machine inside a single indexed SQLite database — zero forced cloud, zero subscriptions, and zero ads.
+              </div>
+              <h3>Key Capabilities in 1.5.0 Gold</h3>
+              <ul>
+                <li><strong>13 Specialized Note Types:</strong> Simple notes, Contacts, Interactive Maps, Bookmarks, Citations, Procedures, 6-View Calendar, Meters, Products & Price History, Multi-Currency Comparisons, Environment (Weather/Water/Soil), Bio Experiments, and 2D/3D Engineering Sketches.</li>
+                <li><strong>Clean PCM Voice & Sequential Radio:</strong> Native-rate PCM capture with built-in denoising plus a responsive sequential radio bar.</li>
+                <li><strong>Persistent Vertical Tabs & Multi-Collapsible Sections:</strong> Automatically saves and restores open tabs, active tab, and filters.</li>
+                <li><strong>6 Languages & 12 WCAG Themes:</strong> Native Arabic (RTL) plus English, French, Spanish, German, and Italian (LTR).</li>
+                <li><strong>Large-Dataset Performance:</strong> 31 indexes + WAL mode delivering <code class="inline-code">&lt; 0.6s</code> queries on 200K–1M+ notes.</li>
+              </ul>
+              <figure class="doc-figure"><img src="${RAW}/01_splash_screen.jpg" alt="1.5.0 Gold Splash Screen" /><figcaption><span>Official Splash Screen — MOUSSAHAMDI Notebook 1.5.0 Gold</span><span>Click to enlarge ⤢</span></figcaption></figure>
+            `
+          },
+          {
+            id: "install",
+            num: "02",
+            nav: "Installation & SHA-256",
+            kicker: "Chapter 02 · Setup",
+            title: "Installing on Windows, Linux & macOS + SHA-256 Verification",
+            body: `
+              <p>Official installers are built automatically via <strong>GitHub Actions</strong> and published alongside <code class="inline-code">SHA256SUMS.txt</code> on the <a href="https://github.com/moussahamdi/moussahamdi-notebook/releases" target="_blank" rel="noopener" style="color:var(--emerald);text-decoration:underline;">GitHub Releases page</a>.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Platform</th><th>Recommended Package</th><th>Alternatives</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Windows (x64)</strong></td><td>Setup Installer <code class="inline-code">.exe</code></td><td><code class="inline-code">Portable.zip</code> (no installation needed)</td></tr>
+                    <tr><td><strong>Linux</strong></td><td>Universal <code class="inline-code">.AppImage</code></td><td><code class="inline-code">.deb</code> (Ubuntu/Debian) · <code class="inline-code">.rpm</code> (Fedora/openSUSE) · <code class="inline-code">.tar.gz</code></td></tr>
+                    <tr><td><strong>macOS</strong></td><td><code class="inline-code">arm64.dmg</code> (Apple Silicon M1–M4)</td><td><code class="inline-code">x86_64.dmg</code> (Intel Mac)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h3>Running AppImage on Linux</h3>
+              <div class="code-block"><div class="code-head"><span>bash</span><button type="button" class="copy-code-btn">Copy</button></div><pre>chmod +x MOUSSAHAMDI-Notebook-*.AppImage
+./MOUSSAHAMDI-Notebook-*.AppImage</pre></div>
+              <h3>Verifying Integrity with SHA-256</h3>
+              <div class="code-block"><div class="code-head"><span>Windows (PowerShell) / Linux / macOS</span><button type="button" class="copy-code-btn">Copy</button></div><pre># Windows PowerShell:
+Get-FileHash .\MOUSSAHAMDI-Notebook-*.exe -Algorithm SHA256
+
+# Linux:
+sha256sum -c SHA256SUMS.txt --ignore-missing
+
+# macOS:
+shasum -a 256 MOUSSAHAMDI-Notebook-*.dmg</pre></div>
+            `
+          },
+          {
+            id: "workspace",
+            num: "03",
+            nav: "Workspace, Tabs & Favorites",
+            kicker: "Chapter 03 · Daily Workflow",
+            title: "Home View, Persistent Vertical Tabs & Nested Favorites",
+            body: `
+              <p>Knowledge is structured clearly as <strong>Categories → Forums/Sections → Notes → Text & Voice Comments</strong>.</p>
+              <ul>
+                <li><strong>Multi-Collapsible Categories:</strong> Collapse or expand multiple categories independently with automatic state persistence.</li>
+                <li><strong>Persistent Browser-Style Tabs (<code class="inline-code">open_tabs_session</code>):</strong> Every open tab, active tab, and per-section filter is stored in SQLite and restored on next launch.</li>
+                <li><strong>Branded Title Bar & Nested Favorites:</strong> Centered instant autocomplete search plus quick buttons for Radio, Calendar, New Note, and nested Favorite Folders/Pages.</li>
+                <li><strong>Bottom Taskbar & Narrative Stats:</strong> Direct toggles for theme, dark mode, language, export, home breadcrumb, and a narrative Statistics report dialog.</li>
+              </ul>
+              <div class="fig-grid">
+                <figure class="doc-figure"><img src="${RAW}/02_home_collapsible_sections.png" alt="Home & Persistent Tabs" /><figcaption><span>Home view, multi-collapsible sections & vertical tabs</span><span>⤢</span></figcaption></figure>
+                <figure class="doc-figure"><img src="${RAW}/03_titlebar_favorites_tabs.png" alt="Titlebar & Favorites" /><figcaption><span>Branded title bar & nested favorites dropdown</span><span>⤢</span></figcaption></figure>
+              </div>
+            `
+          },
+          {
+            id: "voice-radio",
+            num: "04",
+            nav: "PCM Voice & Audio Radio (1.5.0)",
+            kicker: "Chapter 04 · New in 1.5.0 Gold",
+            title: "Clean PCM Voice Recording & Sequential Audio Radio",
+            body: `
+              <p>Release <strong>1.5.0 Gold</strong> introduces a rebuilt audio pipeline (<code class="inline-code">services/audio_service.py</code>) engineered for clear field & desk voice notes.</p>
+              <h3>1. Noise-Free PCM Capture Pipeline</h3>
+              <ul>
+                <li><strong>Direct <code class="inline-code">QAudioSource</code> PCM Capture:</strong> Records at native microphone sample rate with a <code class="inline-code">250ms</code> anti-stutter buffer and safe gain.</li>
+                <li><strong>Automatic Post-Record Cleanup:</strong> DC offset removal, <code class="inline-code">85Hz</code> high-pass filter eliminating electrical hum and fan rumble, soft adaptive background noise suppression during pauses, and smooth fade-in/out normalization.</li>
+              </ul>
+              <h3>2. Sequential Audio Radio Player</h3>
+              <ul>
+                <li>Responsive two-row radio bar playing voice notes and comments from <strong>newest to oldest</strong>.</li>
+                <li><strong>Quick Playlist (<code class="inline-code">📋</code>):</strong> Jump directly to any voice clip with live playlist sync.</li>
+                <li><strong>Interactive Seek Bar & Volume/Mute:</strong> Click anywhere on the progress bar to seek immediately.</li>
+                <li><strong>Auto-Pause on Typing & Linux Reliability:</strong> Automatically pauses when you start typing (optional), skips corrupt files gracefully, silences FFmpeg startup chatter, and follows PipeWire device switches.</li>
+              </ul>
+            `
+          },
+          {
+            id: "note-types",
+            num: "05",
+            nav: "13 Note Types & Calendar",
+            kicker: "Chapter 05 · Specialized Notes",
+            title: "All 13 Specialized Note Types & 6-View Calendar",
+            body: `
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>#</th><th>Note Type</th><th>Group</th><th>What It Does</th></tr></thead>
+                  <tbody>
+                    <tr><td class="mono">01</td><td><strong>Simple Note</strong></td><td>Core</td><td>Forum-style topic with text & voice comments, images, and #hashtags</td></tr>
+                    <tr><td class="mono">02</td><td><strong>Contacts</strong></td><td>Compound</td><td>Multiple phones, addresses, links, and locations per person/entity</td></tr>
+                    <tr><td class="mono">03</td><td><strong>Locations & Maps</strong></td><td>Compound</td><td>Interactive map picker for points, paths, polygons + distance/area calc</td></tr>
+                    <tr><td class="mono">04</td><td><strong>Bookmarks</strong></td><td>Compound</td><td>Categorized web references with notes and fast filtering</td></tr>
+                    <tr><td class="mono">05</td><td><strong>Citations</strong></td><td>Compound</td><td>Books, papers, authors, quotes, and page references</td></tr>
+                    <tr><td class="mono">06</td><td><strong>Procedures</strong></td><td>Compound</td><td>Repeatable workflows with numbered steps, ingredients, and durations</td></tr>
+                    <tr><td class="mono">07</td><td><strong>Appointments</strong></td><td>Compound</td><td>Scheduled events integrated with the 6-View Calendar</td></tr>
+                    <tr><td class="mono">08</td><td><strong>Meters</strong></td><td>Specialized</td><td>Periodic utility readings with automatic consumption & cost calculation</td></tr>
+                    <tr><td class="mono">09</td><td><strong>Products</strong></td><td>Specialized</td><td>Specs, suppliers, and price history with percentage change tracking</td></tr>
+                    <tr><td class="mono">10</td><td><strong>Comparisons</strong></td><td>Specialized</td><td>Multi-option matrices across currencies via USD reference engine</td></tr>
+                    <tr><td class="mono">11</td><td><strong>Environment</strong></td><td>Specialized</td><td>Open-Meteo weather, irrigation water suitability rating, soil metrics</td></tr>
+                    <tr><td class="mono">12</td><td><strong>Bio Experiments</strong></td><td>Specialized</td><td>Reusable measurement templates with count, mean, min, max statistics</td></tr>
+                    <tr><td class="mono">13</td><td><strong>Engineering 2D/3D</strong></td><td>Specialized</td><td>Scaled 2D drafting canvas + 2D area & 3D volume calculators</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h3>6-View Calendar Screenshots</h3>
+              <div class="fig-grid">
+                <figure class="doc-figure"><img src="${RAW}/05_calendar_month_view.png" alt="Month View" /><figcaption><span>Month View with daily counters</span><span>⤢</span></figcaption></figure>
+                <figure class="doc-figure"><img src="${RAW}/06_calendar_twoweek_view.png" alt="Two-Week View" /><figcaption><span>Two-Week schedule view</span><span>⤢</span></figcaption></figure>
+              </div>
+              <figure class="doc-figure"><img src="${RAW}/07_calendar_day_view.png" alt="Day View" /><figcaption><span>Day View with direct Open Note button</span><span>Click to enlarge ⤢</span></figcaption></figure>
+            `
+          },
+          {
+            id: "search-tools",
+            num: "06",
+            nav: "Search, Ctrl+K & Utilities",
+            kicker: "Chapter 06 · Productivity",
+            title: "Instant SQL Search, Command Palette & Built-in Utilities",
+            body: `
+              <ul>
+                <li><strong>Fast Text & Image Search:</strong> Queries SQLite indexes directly to surface thousands of hits across 200K+ notes in sub-second time, with a dedicated Image Search tab.</li>
+                <li><strong>Command Palette (<code class="inline-code">Ctrl+K</code>):</strong> Jump to any tool, section, converter, or export command from the keyboard.</li>
+                <li><strong>#Hashtags & Multi-Comment Copy:</strong> Click any <code class="inline-code">#tag</code> to filter instantly, and multi-select consecutive comments to copy them together.</li>
+                <li><strong>Currency & Unit Converters:</strong> Built-in USD-reference currency exchange engine and universal converter (Time, Mass, Volume, Area, Length, Temperature).</li>
+                <li><strong>Streaming <code class="inline-code">JSON / CSV</code> Export:</strong> Memory-efficient export for huge knowledge bases.</li>
+              </ul>
+              <figure class="doc-figure"><img src="${RAW}/04_search_engine_200k.png" alt="Instant Search across 200K notes" /><figcaption><span>15,384 matches returned instantaneously across 200,000+ notes</span><span>Click to enlarge ⤢</span></figcaption></figure>
+            `
+          },
+          {
+            id: "performance",
+            num: "07",
+            nav: "Performance, CLI & Backup",
+            kicker: "Chapter 07 · Power Users",
+            title: "CLI Flags, 31-Index SQLite Performance & Safe Backups",
+            body: `
+              <h3>Command-Line Interface (CLI) Options</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Flag</th><th>Purpose</th><th>Example</th></tr></thead>
+                  <tbody>
+                    <tr><td><code class="inline-code">--demo</code></td><td>Launch with temporary demo data across all 13 types (untouched user DB)</td><td><code class="inline-code">python main.py --demo</code></td></tr>
+                    <tr><td><code class="inline-code">--lang</code></td><td>Select UI language (<code class="inline-code">ar, en, fr, es, de, it</code>)</td><td><code class="inline-code">--lang en</code></td></tr>
+                    <tr><td><code class="inline-code">--theme</code></td><td>Force <code class="inline-code">light</code> or <code class="inline-code">dark</code> mode</td><td><code class="inline-code">--theme dark</code></td></tr>
+                    <tr><td><code class="inline-code">--scheme</code></td><td>Choose one of 12 WCAG color schemes (e.g. <code class="inline-code">emerald</code>)</td><td><code class="inline-code">--scheme emerald</code></td></tr>
+                    <tr><td><code class="inline-code">--db</code></td><td>Open or create a custom SQLite database file path</td><td><code class="inline-code">--db "./work.db"</code></td></tr>
+                    <tr><td><code class="inline-code">--no-splash</code></td><td>Skip the splash screen for immediate startup</td><td><code class="inline-code">--no-splash</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h3>Running from Source & Benchmarks</h3>
+              <div class="code-block"><div class="code-head"><span>bash</span><button type="button" class="copy-code-btn">Copy</button></div><pre>pip install -r requirements.txt
+python main.py --demo
+python notebook_app/scripts/benchmark_10m.py --notes 1000000 --reset
+pytest -q</pre></div>
+              <div class="callout is-gold">
+                <strong>Backing Up Your Data:</strong> Close the app and copy your <code class="inline-code">.db</code> SQLite database file (plus its adjacent media/audio folder if present) to an external drive or encrypted backup. Reopen any backup anytime via <code class="inline-code">--db</code>.
+              </div>
+            `
+          },
+          {
+            id: "changelog",
+            num: "08",
+            nav: "Changelog, FAQ & License",
+            kicker: "Chapter 08 · Releases & License",
+            title: "Release History, FAQ & Gold Freeware License",
+            body: `
+              <h3>Release Highlights</h3>
+              <ul>
+                <li><strong>1.5.0 Gold (2026-12-13):</strong> Direct PCM voice recording + 85Hz HPF adaptive denoising, redesigned 2-row Audio Radio with quick playlist (<code class="inline-code">📋</code>) and PipeWire support, automatic tab session restore (<code class="inline-code">open_tabs_session</code>), multi-collapsible sections, and cleaner top note-type filter bar.</li>
+                <li><strong>1.4.0 Gold (2026-12-10):</strong> Voice comments & sequential radio, titlebar autocomplete search, nested Favorites lists, bottom taskbar controls, narrative Statistics report, multi-comment copy, and clickable <code class="inline-code">#hashtags</code>.</li>
+                <li><strong>1.3.0 Gold (2026-12-09):</strong> Full Clean Code & OOP architecture, 13 specialized note types, 31-index SQLite WAL engine (<code class="inline-code">&lt; 0.6s</code> on 200K–1M notes), <code class="inline-code">Ctrl+K</code> Command Palette, and 6-View Calendar.</li>
+              </ul>
+              <h3>FAQ & License</h3>
+              <ul>
+                <li><strong>Is it free for personal and commercial use?</strong> Yes — distributed free of charge under the <a href="https://github.com/moussahamdi/moussahamdi-notebook/blob/main/LICENSE.txt" target="_blank" rel="noopener" style="color:var(--emerald);text-decoration:underline;">Gold Freeware License</a> (no selling, rebranding, or repackaging with malware/adware).</li>
+                <li><strong>Does it require internet access?</strong> No. It runs 100% offline; internet is only used on demand for currency exchange rates, Open-Meteo weather, or map tiles.</li>
+              </ul>
+            `
+          }
+        ]
+      }
+    };
+
+    const st = {
+      lang: (new URLSearchParams(location.search).get("lang") || localStorage.getItem("mh_lang") || "ar") === "ar" ? "ar" : "en",
+      theme: localStorage.getItem("mh_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+      query: ""
+    };
+
+    function setTheme(theme) {
+      st.theme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("mh_theme", theme);
+      document.getElementById("icon-sun").style.display = theme === "dark" ? "block" : "none";
+      document.getElementById("icon-moon").style.display = theme === "dark" ? "none" : "block";
+    }
+
+    function renderDocs() {
+      const pack = DOCS_DATA[st.lang] || DOCS_DATA.ar;
+      document.documentElement.lang = st.lang;
+      document.documentElement.dir = st.lang === "ar" ? "rtl" : "ltr";
+      document.title = pack.pageTitle;
+      document.getElementById("hdr-docs-badge").textContent = pack.hdrBadge;
+      document.getElementById("hdr-dl-btn").textContent = pack.hdrDl;
+      document.getElementById("docs-search").placeholder = pack.searchPlaceholder;
+      document.getElementById("side-title").textContent = pack.sideTitle;
+      document.getElementById("side-back-app").textContent = pack.sideBackApp;
+      document.getElementById("side-back-home").textContent = pack.sideBackHome;
+      document.getElementById("lang-switch").textContent = st.lang === "ar" ? "English" : "العربية";
+
+      document.getElementById("side-nav").innerHTML = pack.chapters.map((c, i) => `
+        <a class="side-link ${i === 0 ? "is-active" : ""}" href="#${c.id}" data-sec="${c.id}">
+          <span class="side-num">${c.num}</span>
+          <span>${c.nav}</span>
+        </a>`).join("");
+
+      document.getElementById("docs-content").innerHTML = pack.chapters.map((c, i) => `
+        <article class="doc-chapter" id="${c.id}">
+          <span class="chapter-kicker">${c.kicker}</span>
+          ${i === 0 ? `<h1>${c.title}</h1>` : `<h2>${c.title}</h2>`}
+          ${c.body}
+        </article>`).join("");
+
+      // Bind copy buttons
+      document.querySelectorAll(".copy-code-btn").forEach(btn => {
+        btn.textContent = pack.copyBtn;
+        btn.addEventListener("click", () => {
+          const code = btn.closest(".code-block")?.querySelector("pre")?.textContent || "";
+          navigator.clipboard?.writeText(code).catch(() => {});
+          btn.textContent = pack.copiedBtn;
+          setTimeout(() => btn.textContent = pack.copyBtn, 1500);
+        });
+      });
+
+      // Bind lightbox on figures
+      document.querySelectorAll(".doc-figure img").forEach(img => {
+        img.addEventListener("click", () => {
+          document.getElementById("lb-img").src = img.src;
+          document.getElementById("lb-bg").classList.add("is-open");
+        });
+      });
+
+      // Close mobile sidebar on link click
+      document.querySelectorAll(".side-link").forEach(a => a.addEventListener("click", () => {
+        document.getElementById("docs-sidebar").classList.remove("is-open");
+      }));
+
+      applySearch();
+    }
+
+    function applySearch() {
+      const q = st.query.trim().toLowerCase();
+      const pack = DOCS_DATA[st.lang] || DOCS_DATA.ar;
+      const status = document.getElementById("search-status");
+      const statusText = document.getElementById("search-status-text");
+      let shown = 0;
+
+      document.querySelectorAll(".doc-chapter").forEach(sec => {
+        const match = !q || sec.textContent.toLowerCase().includes(q);
+        sec.classList.toggle("is-hidden", !match);
+        if (match) shown++;
+      });
+
+      if (q) {
+        status.classList.add("is-visible");
+        statusText.textContent = shown > 0 ? pack.searchMatches(shown, st.query.trim()) : pack.searchEmpty(st.query.trim());
+      } else {
+        status.classList.remove("is-visible");
+      }
+    }
+
+    // Scroll-spy active link
+    window.addEventListener("scroll", () => {
+      const chapters = Array.from(document.querySelectorAll(".doc-chapter:not(.is-hidden)"));
+      let activeId = chapters[0]?.id;
+      for (const ch of chapters) {
+        if (ch.getBoundingClientRect().top <= 120) activeId = ch.id;
+      }
+      if (activeId) {
+        document.querySelectorAll("#side-nav .side-link").forEach(a => {
+          a.classList.toggle("is-active", a.dataset.sec === activeId);
+        });
+      }
+    }, { passive: true });
+
+    document.getElementById("docs-search").addEventListener("input", e => { st.query = e.target.value; applySearch(); });
+    document.getElementById("clear-search").addEventListener("click", () => { st.query = ""; document.getElementById("docs-search").value = ""; applySearch(); });
+    document.getElementById("lang-switch").addEventListener("click", () => {
+      st.lang = st.lang === "ar" ? "en" : "ar";
+      localStorage.setItem("mh_lang", st.lang);
+      renderDocs();
+    });
+    document.getElementById("theme-toggle").addEventListener("click", () => setTheme(st.theme === "dark" ? "light" : "dark"));
+    document.getElementById("sidebar-toggle").addEventListener("click", () => document.getElementById("docs-sidebar").classList.toggle("is-open"));
+    document.getElementById("lb-bg").addEventListener("click", () => document.getElementById("lb-bg").classList.remove("is-open"));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("lb-bg").classList.remove("is-open"); });
+
+    setTheme(st.theme);
+    renderDocs();
+  </script>
+</body>
+</html>
