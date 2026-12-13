@@ -3,416 +3,139 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>موسى حمدي | MOUSSAHAMDI — المدونة والبرامج</title>
-  <meta name="description" content="الموقع الرسمي لموسى حمدي: اختر بين زيارة المدونة أو استكشاف وتحميل برنامج MOUSSAHAMDI Notebook المجاني." />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="موسى حمدي | MOUSSAHAMDI" />
-  <meta property="og:description" content="المدونة الرسمية وبرنامج MOUSSAHAMDI Notebook — والمزيد من البرامج قريباً." />
-  <meta property="og:image" content="https://raw.githubusercontent.com/moussahamdi/moussahamdi-notebook/main/notebook_app/assets/icon.png" />
+  <title>موسى حمدي | Moussa Hamdi — الموقع الشخصي والمدونة والبرامج</title>
+  <meta name="description" content="الموقع الشخصي لموسى حمدي: اختر بين زيارة المدونة الرسمية أو استكشاف وتحميل برنامج MOUSSAHAMDI Notebook المجاني، وتابع الحسابات الرسمية على TikTok وGitHub." />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="موسى حمدي | Moussa Hamdi" />
+  <meta property="og:description" content="الموقع الشخصي لموسى حمدي — المدونة الرسمية وبرامج سطح المكتب المستقلة." />
+  <meta property="og:image" content="https://www.moussahamdi.com/profile.jpg" />
   <meta property="og:url" content="https://www.moussahamdi.com/" />
   <meta name="theme-color" content="#0A4F3D" />
-
-  <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/moussahamdi/moussahamdi-notebook/main/notebook_app/assets/icon.svg" />
-  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/moussahamdi/moussahamdi-notebook/main/notebook_app/assets/icon.png" />
-
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A4F3D'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F6F0DA' font-family='sans-serif' font-weight='800' font-size='26'%3EMH%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-
   <style>
     :root {
-      --bg: #f8f7f2;
-      --bg-subtle: #efece3;
-      --surface: #ffffff;
-      --surface-hover: #f3f6f2;
-      --ink: #0e201a;
-      --ink-secondary: #415a52;
-      --ink-muted: #647b73;
-      --emerald: #0c5f4a;
-      --emerald-deep: #084536;
-      --emerald-soft: rgba(12, 95, 74, 0.09);
-      --emerald-ink: #ffffff;
-      --gold: #a97316;
-      --gold-bg: #f7ecd2;
-      --gold-ink: #5a3a05;
-      --border: rgba(14, 32, 26, 0.11);
-      --border-strong: rgba(14, 32, 26, 0.22);
-      --shadow-sm: 0 2px 10px rgba(10, 31, 24, 0.05);
-      --shadow-md: 0 14px 36px rgba(10, 31, 24, 0.09), 0 2px 8px rgba(10, 31, 24, 0.04);
+      --bg: #f8f7f2; --bg-subtle: #efece3; --surface: #ffffff; --surface-hover: #f3f6f2;
+      --ink: #0e201a; --ink-secondary: #415a52; --ink-muted: #647b73;
+      --emerald: #0c5f4a; --emerald-deep: #084536; --emerald-soft: rgba(12, 95, 74, 0.09); --emerald-ink: #ffffff;
+      --gold: #a97316; --gold-bg: #f7ecd2; --gold-ink: #5a3a05;
+      --border: rgba(14, 32, 26, 0.11); --border-strong: rgba(14, 32, 26, 0.22);
+      --shadow-sm: 0 2px 10px rgba(10, 31, 24, 0.05); --shadow-md: 0 14px 36px rgba(10, 31, 24, 0.09), 0 2px 8px rgba(10, 31, 24, 0.04);
       --font-sans: "IBM Plex Sans Arabic", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
-
     [data-theme="dark"] {
-      --bg: #08120f;
-      --bg-subtle: #0e1c17;
-      --surface: #11211c;
-      --surface-hover: #172e27;
-      --ink: #eef4f1;
-      --ink-secondary: #a8bfb6;
-      --ink-muted: #79948b;
-      --emerald: #2ec495;
-      --emerald-deep: #22a87e;
-      --emerald-soft: rgba(46, 196, 149, 0.13);
-      --emerald-ink: #041d15;
-      --gold: #ebb74e;
-      --gold-bg: rgba(235, 183, 78, 0.15);
-      --gold-ink: #f6d58b;
-      --border: rgba(238, 244, 241, 0.1);
-      --border-strong: rgba(238, 244, 241, 0.22);
-      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
-      --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.44);
+      --bg: #08120f; --bg-subtle: #0e1c17; --surface: #11211c; --surface-hover: #172e27;
+      --ink: #eef4f1; --ink-secondary: #a8bfb6; --ink-muted: #79948b;
+      --emerald: #2ec495; --emerald-deep: #22a87e; --emerald-soft: rgba(46, 196, 149, 0.13); --emerald-ink: #041d15;
+      --gold: #ebb74e; --gold-bg: rgba(235, 183, 78, 0.15); --gold-ink: #f6d58b;
+      --border: rgba(238, 244, 241, 0.1); --border-strong: rgba(238, 244, 241, 0.22);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28); --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.44);
     }
-
     *, *::before, *::after { box-sizing: border-box; }
     html, body { height: 100%; margin: 0; }
     body {
-      min-height: 100vh;
-      background-color: var(--bg);
+      min-height: 100vh; background-color: var(--bg);
       background-image:
         radial-gradient(660px 400px at 84% 12%, color-mix(in srgb, var(--emerald) 10%, transparent), transparent 72%),
         radial-gradient(540px 340px at 16% 88%, color-mix(in srgb, var(--gold) 10%, transparent), transparent 74%);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      line-height: 1.7;
-      display: flex;
-      flex-direction: column;
-      -webkit-font-smoothing: antialiased;
+      color: var(--ink); font-family: var(--font-sans); line-height: 1.7;
+      display: flex; flex-direction: column; -webkit-font-smoothing: antialiased;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
-
     a { color: inherit; text-decoration: none; }
     button, select { font-family: inherit; color: inherit; }
     :focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
-
-    .topbar {
-      width: 100%;
-      max-width: 980px;
-      margin-inline: auto;
-      padding: 20px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .topbar-domain {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
-
+    .topbar { width: 100%; max-width: 980px; margin-inline: auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .topbar-domain { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600; color: var(--ink-muted); }
     .controls { display: flex; align-items: center; gap: 8px; }
     .lang-wrap { position: relative; display: inline-flex; align-items: center; }
-    .lang-select {
-      appearance: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding-block: 7px;
-      padding-inline-start: 12px;
-      padding-inline-end: 30px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .lang-select { appearance: none; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding-block: 7px; padding-inline-start: 12px; padding-inline-end: 30px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
     .lang-select:hover { border-color: var(--border-strong); background: var(--surface-hover); }
     .lang-caret { position: absolute; inset-inline-end: 10px; pointer-events: none; color: var(--ink-muted); }
-
-    .theme-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 37px;
-      height: 37px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink-secondary);
-      cursor: pointer;
-    }
+    .theme-btn { display: inline-flex; align-items: center; justify-content: center; width: 37px; height: 37px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-secondary); cursor: pointer; }
     .theme-btn:hover { border-color: var(--border-strong); background: var(--surface-hover); color: var(--ink); }
-
-    .stage {
-      flex: 1;
-      width: 100%;
-      max-width: 920px;
-      margin-inline: auto;
-      padding: 16px 24px 44px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .hero-head {
-      text-align: center;
-      max-width: 620px;
-      margin: 0 auto 36px;
-    }
-
-    .emblem {
-      width: 78px;
-      height: 78px;
-      margin: 0 auto 16px;
-      border-radius: 19px;
-      box-shadow: 0 10px 28px rgba(10, 79, 61, 0.22);
-      display: block;
-    }
-
-    .brand-eyebrow {
-      margin: 0 0 8px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--emerald);
-    }
-
-    .headline {
-      margin: 0 0 10px;
-      font-size: clamp(1.75rem, 3.6vw, 2.45rem);
-      font-weight: 800;
-      line-height: 1.28;
-      color: var(--ink);
-    }
-
-    .lead {
-      margin: 0;
-      font-size: 1rem;
-      color: var(--ink-secondary);
-    }
-
-    /* Two Primary Destination Cards */
-    .choices-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .choice-card {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--emerald);
-      border-radius: 20px;
-      padding: 30px 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 22px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .choice-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: color-mix(in srgb, var(--emerald) 45%, var(--border));
-    }
-
-    .choice-card.card-blog {
-      border-top-color: var(--gold);
-    }
-
-    .choice-card.card-blog:hover {
-      border-color: color-mix(in srgb, var(--gold) 45%, var(--border));
-    }
-
-    .choice-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .choice-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 13px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      flex-shrink: 0;
-    }
-
-    .card-blog .choice-icon {
-      background: var(--gold-bg);
-      color: var(--gold);
-    }
-
-    .badge-emerald {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      font-size: 0.77rem;
-      font-weight: 700;
-    }
-
-    .badge-gold {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--gold-bg);
-      color: var(--gold-ink);
-      font-size: 0.77rem;
-      font-weight: 700;
-    }
-
-    .choice-title {
-      margin: 0 0 8px;
-      font-size: 1.32rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .choice-desc {
-      margin: 0;
-      font-size: 0.94rem;
-      color: var(--ink-secondary);
-    }
-
-    .choice-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-
-    .choice-url {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .choice-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 9px 16px;
-      border-radius: 9px;
-      background: var(--emerald);
-      color: var(--emerald-ink);
-      font-size: 0.88rem;
-      font-weight: 700;
-      white-space: nowrap;
-      transition: background-color 0.18s ease;
-    }
-
+    .stage { flex: 1; width: 100%; max-width: 920px; margin-inline: auto; padding: 12px 24px 44px; display: flex; flex-direction: column; justify-content: center; }
+    .profile-hero { text-align: center; max-width: 640px; margin: 0 auto 34px; }
+    .avatar-ring { width: 132px; height: 132px; margin: 0 auto 18px; padding: 4px; border-radius: 50%; background: linear-gradient(145deg, var(--emerald), var(--gold)); box-shadow: 0 14px 36px rgba(10, 79, 61, 0.22); display: flex; align-items: center; justify-content: center; }
+    .avatar-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 54% 22%; border: 3px solid var(--bg); background: var(--surface); display: block; }
+    .avatar-fallback { width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--bg); background: var(--emerald); color: var(--emerald-ink); display: none; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; letter-spacing: 0.04em; }
+    .profile-name { margin: 0 0 6px; font-size: clamp(1.85rem, 3.8vw, 2.5rem); font-weight: 800; line-height: 1.25; color: var(--ink); }
+    .profile-role { margin: 0 0 18px; font-size: 1rem; color: var(--ink-secondary); }
+    .social-row { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+    .social-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border-strong); font-size: 0.85rem; font-weight: 700; color: var(--ink); box-shadow: var(--shadow-sm); transition: transform 0.16s ease, border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease; }
+    .social-pill:hover { transform: translateY(-2px); border-color: var(--emerald); color: var(--emerald); background: var(--surface-hover); }
+    .social-pill .handle { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); font-weight: 500; }
+    .choices-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .choice-card { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--emerald); border-radius: 20px; padding: 28px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; box-shadow: var(--shadow-sm); transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+    .choice-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: color-mix(in srgb, var(--emerald) 45%, var(--border)); }
+    .choice-card.card-blog { border-top-color: var(--gold); }
+    .choice-card.card-blog:hover { border-color: color-mix(in srgb, var(--gold) 45%, var(--border)); }
+    .choice-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .choice-icon { width: 48px; height: 48px; border-radius: 13px; display: inline-flex; align-items: center; justify-content: center; background: var(--emerald-soft); color: var(--emerald); flex-shrink: 0; }
+    .card-blog .choice-icon { background: var(--gold-bg); color: var(--gold); }
+    .badge-emerald { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; background: var(--emerald-soft); color: var(--emerald); font-size: 0.77rem; font-weight: 700; }
+    .badge-gold { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; background: var(--gold-bg); color: var(--gold-ink); font-size: 0.77rem; font-weight: 700; }
+    .choice-title { margin: 0 0 8px; font-size: 1.28rem; font-weight: 800; color: var(--ink); }
+    .choice-desc { margin: 0; font-size: 0.94rem; color: var(--ink-secondary); }
+    .choice-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .choice-url { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .choice-cta { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 9px; background: var(--emerald); color: var(--emerald-ink); font-size: 0.88rem; font-weight: 700; white-space: nowrap; transition: background-color 0.18s ease; }
     .choice-card:hover .choice-cta { background: var(--emerald-deep); }
-
-    .card-blog .choice-cta {
-      background: var(--bg-subtle);
-      color: var(--ink);
-      border: 1px solid var(--border-strong);
-    }
-
-    .card-blog:hover .choice-cta {
-      background: var(--gold-bg);
-      color: var(--gold-ink);
-      border-color: color-mix(in srgb, var(--gold) 45%, var(--border));
-    }
-
-    .upcoming-note {
-      margin: 26px auto 0;
-      text-align: center;
-      font-size: 0.9rem;
-      color: var(--ink-muted);
-      padding: 11px 18px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      max-width: 100%;
-    }
-
-    .footer {
-      width: 100%;
-      max-width: 980px;
-      margin-inline: auto;
-      padding: 18px 24px 26px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.83rem;
-      color: var(--ink-muted);
-      border-top: 1px solid var(--border);
-    }
-
-    .footer-github {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-    }
-    .footer-github:hover { color: var(--emerald); }
-
-    @media (max-width: 740px) {
-      .choices-grid { grid-template-columns: 1fr; }
-      .choice-card { padding: 24px 22px; }
-      .upcoming-note { border-radius: 14px; }
-      .footer { justify-content: center; text-align: center; }
-    }
+    .card-blog .choice-cta { background: var(--bg-subtle); color: var(--ink); border: 1px solid var(--border-strong); }
+    .card-blog:hover .choice-cta { background: var(--gold-bg); color: var(--gold-ink); border-color: color-mix(in srgb, var(--gold) 45%, var(--border)); }
+    .upcoming-note { margin: 26px auto 0; text-align: center; font-size: 0.9rem; color: var(--ink-muted); padding: 11px 18px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); max-width: 100%; }
+    .footer { width: 100%; max-width: 980px; margin-inline: auto; padding: 18px 24px 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.83rem; color: var(--ink-muted); border-top: 1px solid var(--border); }
+    .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .footer-links a:hover { color: var(--emerald); }
+    @media (max-width: 740px) { .choices-grid { grid-template-columns: 1fr; } .choice-card { padding: 24px 22px; } .avatar-ring { width: 116px; height: 116px; } .upcoming-note { border-radius: 14px; } .footer { justify-content: center; text-align: center; } }
   </style>
 </head>
 <body>
   <header class="topbar">
     <span class="topbar-domain">www.moussahamdi.com</span>
-
     <div class="controls">
       <div class="lang-wrap">
         <select id="lang-select" class="lang-select" aria-label="Language"></select>
-        <svg class="lang-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-          <polyline points="6 9 12 15 18 9" />
-        </svg>
+        <svg class="lang-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
       </div>
-
       <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle theme">
-        <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        </svg>
-        <svg id="icon-sun" style="display:none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" />
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-          <line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" />
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-        </svg>
+        <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+        <svg id="icon-sun" style="display:none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>
       </button>
     </div>
   </header>
 
   <main class="stage">
-    <div class="hero-head">
-      <img class="emblem" src="https://raw.githubusercontent.com/moussahamdi/moussahamdi-notebook/main/notebook_app/assets/icon.svg" alt="MOUSSAHAMDI Logo" width="78" height="78" />
-      <p class="brand-eyebrow" data-i18n="brandName">موسى حمدي · MOUSSAHAMDI</p>
-      <h1 class="headline" data-i18n="headline">مرحباً بك — اختر وجهتك</h1>
-      <p class="lead" data-i18n="lead">يمكنك الانتقال مباشرة إلى المدونة أو إلى صفحة برنامج الملاحظات المجاني.</p>
-    </div>
+    <section class="profile-hero">
+      <div class="avatar-ring">
+        <img id="profile-photo" class="avatar-img" src="profile.jpg" alt="موسى حمدي — Moussa Hamdi" width="124" height="124" onerror="this.style.display='none';document.getElementById('avatar-fallback').style.display='flex';" />
+        <div id="avatar-fallback" class="avatar-fallback" aria-hidden="true">MH</div>
+      </div>
+      <h1 class="profile-name" data-i18n="profileName">موسى حمدي</h1>
+      <p class="profile-role" data-i18n="profileRole">مطوّر برامج مستقلة وكاتب — اختر وجهتك</p>
+      <div class="social-row">
+        <a class="social-pill" href="https://www.tiktok.com/@moussa.h.elsheikh" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" /></svg>
+          <span>TikTok</span>
+          <span class="handle">@moussa.h.elsheikh</span>
+        </a>
+        <a class="social-pill" href="https://github.com/moussahamdi" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" /></svg>
+          <span>GitHub</span>
+          <span class="handle">@moussahamdi</span>
+        </a>
+      </div>
+    </section>
 
     <div class="choices-grid">
-      <!-- Choice 1: MOUSSAHAMDI Notebook -->
       <a class="choice-card" href="/notebook/">
         <div>
           <div class="choice-top">
             <div class="choice-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-                <line x1="9" y1="7" x2="16" y2="7" />
-                <line x1="9" y1="11" x2="14" y2="11" />
-              </svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /><line x1="9" y1="7" x2="16" y2="7" /><line x1="9" y1="11" x2="14" y2="11" /></svg>
             </div>
             <span class="badge-emerald" data-i18n="nbBadge">مجاني · 1.3.0 Gold</span>
           </div>
@@ -425,15 +148,11 @@
         </div>
       </a>
 
-      <!-- Choice 2: Blog (blog.moussahamdi.com) -->
       <a class="choice-card card-blog" href="https://blog.moussahamdi.com">
         <div>
           <div class="choice-top">
             <div class="choice-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 20h9" />
-                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
-              </svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /></svg>
             </div>
             <span class="badge-gold" data-i18n="blogBadge">المقالات والمبادرات</span>
           </div>
@@ -452,12 +171,11 @@
 
   <footer class="footer">
     <span data-i18n="copyright">© 2026 موسى حمدي — www.moussahamdi.com</span>
-    <a class="footer-github" href="https://github.com/moussahamdi" target="_blank" rel="noopener">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
-      </svg>
-      <span>github.com/moussahamdi</span>
-    </a>
+    <div class="footer-links">
+      <a href="https://www.tiktok.com/@moussa.h.elsheikh" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://github.com/moussahamdi" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://blog.moussahamdi.com" data-i18n="footerBlog">المدونة</a>
+    </div>
   </footer>
 
   <script>
@@ -469,108 +187,15 @@
       { code: "de", label: "Deutsch", dir: "ltr" },
       { code: "it", label: "Italiano", dir: "ltr" },
     ];
-
     const MSG = {
-      ar: {
-        title: "موسى حمدي | MOUSSAHAMDI — المدونة والبرامج",
-        brandName: "موسى حمدي · MOUSSAHAMDI",
-        headline: "مرحباً بك — اختر وجهتك",
-        lead: "يمكنك الانتقال مباشرة إلى المدونة أو إلى صفحة برنامج الملاحظات المجاني.",
-        nbBadge: "مجاني · 1.3.0 Gold",
-        nbTitle: "برنامج الملاحظات (Notebook)",
-        nbDesc: "تطبيق سطح مكتب ذكي ومجاني بـ 13 نوع ملاحظات و6 لغات لأنظمة Windows وLinux وmacOS.",
-        nbCta: "فتح الصفحة",
-        blogBadge: "المقالات والمبادرات",
-        blogTitle: "مدونة موسى حمدي",
-        blogDesc: "مقالات ومقترحات تنموية وهندسية وزراعية وتقنية منشورة على المدونة الرسمية.",
-        blogCta: "الذهاب للمدونة",
-        upcomingNote: "برامج وتطبيقات جديدة أخرى قيد التطوير وستُضاف إلى الموقع قريباً.",
-        copyright: "© 2026 موسى حمدي — www.moussahamdi.com",
-      },
-      en: {
-        title: "Moussa Hamdi | MOUSSAHAMDI — Blog & Software",
-        brandName: "MOUSSAHAMDI",
-        headline: "Welcome — Choose your destination",
-        lead: "Visit the official blog or explore and download MOUSSAHAMDI Notebook for free.",
-        nbBadge: "Free · 1.3.0 Gold",
-        nbTitle: "MOUSSAHAMDI Notebook",
-        nbDesc: "Free smart desktop notebook with 13 specialized note types and 6 languages for Windows, Linux & macOS.",
-        nbCta: "Open App Page",
-        blogBadge: "Articles & Initiatives",
-        blogTitle: "Moussa Hamdi's Blog",
-        blogDesc: "Articles and strategic proposals covering agriculture, engineering, and technology.",
-        blogCta: "Visit Blog",
-        upcomingNote: "More desktop applications are currently in development and coming soon.",
-        copyright: "© 2026 Moussa Hamdi — www.moussahamdi.com",
-      },
-      fr: {
-        title: "Moussa Hamdi | MOUSSAHAMDI — Blog & Logiciels",
-        brandName: "MOUSSAHAMDI",
-        headline: "Bienvenue — Choisissez votre destination",
-        lead: "Accédez au blog officiel ou découvrez le logiciel gratuit MOUSSAHAMDI Notebook.",
-        nbBadge: "Gratuit · 1.3.0 Gold",
-        nbTitle: "MOUSSAHAMDI Notebook",
-        nbDesc: "Carnet de bureau gratuit avec 13 types de notes et 6 langues pour Windows, Linux et macOS.",
-        nbCta: "Ouvrir la page",
-        blogBadge: "Articles & Projets",
-        blogTitle: "Blog de Moussa Hamdi",
-        blogDesc: "Articles et propositions dans les domaines de l'ingénierie, de l'agriculture et de la technologie.",
-        blogCta: "Aller au blog",
-        upcomingNote: "D'autres logiciels de bureau sont en cours de développement et arrivent bientôt.",
-        copyright: "© 2026 Moussa Hamdi — www.moussahamdi.com",
-      },
-      es: {
-        title: "Moussa Hamdi | MOUSSAHAMDI — Blog y Programas",
-        brandName: "MOUSSAHAMDI",
-        headline: "Bienvenido — Elige tu destino",
-        lead: "Visita el blog oficial o explora y descarga gratis MOUSSAHAMDI Notebook.",
-        nbBadge: "Gratis · 1.3.0 Gold",
-        nbTitle: "MOUSSAHAMDI Notebook",
-        nbDesc: "Cuaderno de escritorio gratuito con 13 tipos de notas y 6 idiomas para Windows, Linux y macOS.",
-        nbCta: "Abrir página",
-        blogBadge: "Artículos e Iniciativas",
-        blogTitle: "Blog de Moussa Hamdi",
-        blogDesc: "Artículos y propuestas sobre ingeniería, agricultura sostenible y tecnología.",
-        blogCta: "Ir al blog",
-        upcomingNote: "Más programas de escritorio están en desarrollo y llegarán muy pronto.",
-        copyright: "© 2026 Moussa Hamdi — www.moussahamdi.com",
-      },
-      de: {
-        title: "Moussa Hamdi | MOUSSAHAMDI — Blog & Software",
-        brandName: "MOUSSAHAMDI",
-        headline: "Willkommen — Wählen Sie Ihr Ziel",
-        lead: "Besuchen Sie den offiziellen Blog oder laden Sie MOUSSAHAMDI Notebook kostenlos herunter.",
-        nbBadge: "Gratis · 1.3.0 Gold",
-        nbTitle: "MOUSSAHAMDI Notebook",
-        nbDesc: "Kostenloses Desktop-Notizbuch mit 13 Notiztypen und 6 Sprachen für Windows, Linux & macOS.",
-        nbCta: "App-Seite öffnen",
-        blogBadge: "Artikel & Initiativen",
-        blogTitle: "Blog von Moussa Hamdi",
-        blogDesc: "Artikel und Konzepte aus Ingenieurwesen, Landwirtschaft und Technologie.",
-        blogCta: "Zum Blog",
-        upcomingNote: "Weitere Desktop-Programme befinden sich in Entwicklung und folgen in Kürze.",
-        copyright: "© 2026 Moussa Hamdi — www.moussahamdi.com",
-      },
-      it: {
-        title: "Moussa Hamdi | MOUSSAHAMDI — Blog e Software",
-        brandName: "MOUSSAHAMDI",
-        headline: "Benvenuto — Scegli la tua destinazione",
-        lead: "Visita il blog ufficiale oppure scopri e scarica gratis MOUSSAHAMDI Notebook.",
-        nbBadge: "Gratis · 1.3.0 Gold",
-        nbTitle: "MOUSSAHAMDI Notebook",
-        nbDesc: "Quaderno desktop gratuito con 13 tipi di note e 6 lingue per Windows, Linux e macOS.",
-        nbCta: "Apri pagina",
-        blogBadge: "Articoli e Progetti",
-        blogTitle: "Blog di Moussa Hamdi",
-        blogDesc: "Articoli e proposte su ingegneria, agricoltura sostenibile e tecnologia.",
-        blogCta: "Vai al blog",
-        upcomingNote: "Altri programmi desktop sono in fase di sviluppo e arriveranno presto.",
-        copyright: "© 2026 Moussa Hamdi — www.moussahamdi.com",
-      },
+      ar: { title: "موسى حمدي | Moussa Hamdi — الموقع الشخصي والمدونة والبرامج", profileName: "موسى حمدي", profileRole: "مطوّر برامج مستقلة وكاتب — اختر وجهتك", nbBadge: "مجاني · 1.3.0 Gold", nbTitle: "برنامج الملاحظات (Notebook)", nbDesc: "تطبيق سطح مكتب ذكي ومجاني بـ 13 نوع ملاحظات و6 لغات لأنظمة Windows وLinux وmacOS.", nbCta: "فتح الصفحة", blogBadge: "المقالات والمبادرات", blogTitle: "مدونة موسى حمدي", blogDesc: "مقالات ومقترحات تنموية وهندسية وزراعية وتقنية منشورة على المدونة الرسمية.", blogCta: "الذهاب للمدونة", upcomingNote: "برامج وتطبيقات جديدة أخرى قيد التطوير وستُضاف إلى الموقع قريباً.", footerBlog: "المدونة", copyright: "© 2026 موسى حمدي — www.moussahamdi.com" },
+      en: { title: "Moussa Hamdi — Portfolio, Blog & Software", profileName: "Moussa Hamdi", profileRole: "Independent Software Developer & Writer — Choose your destination", nbBadge: "Free · 1.3.0 Gold", nbTitle: "MOUSSAHAMDI Notebook", nbDesc: "Free smart desktop notebook with 13 specialized note types and 6 languages for Windows, Linux & macOS.", nbCta: "Open App Page", blogBadge: "Articles & Initiatives", blogTitle: "Moussa Hamdi's Blog", blogDesc: "Articles and strategic proposals covering agriculture, engineering, and technology.", blogCta: "Visit Blog", upcomingNote: "More desktop applications are currently in development and coming soon.", footerBlog: "Blog", copyright: "© 2026 Moussa Hamdi — www.moussahamdi.com" },
+      fr: { title: "Moussa Hamdi — Portfolio, Blog & Logiciels", profileName: "Moussa Hamdi", profileRole: "Développeur indépendant & auteur — Choisissez votre destination", nbBadge: "Gratuit · 1.3.0 Gold", nbTitle: "MOUSSAHAMDI Notebook", nbDesc: "Carnet de bureau gratuit avec 13 types de notes et 6 langues pour Windows, Linux et macOS.", nbCta: "Ouvrir la page", blogBadge: "Articles & Projets", blogTitle: "Blog de Moussa Hamdi", blogDesc: "Articles et propositions dans les domaines de l'ingénierie, de l'agriculture et de la technologie.", blogCta: "Aller au blog", upcomingNote: "D'autres logiciels de bureau sont en cours de développement et arrivent bientôt.", footerBlog: "Blog", copyright: "© 2026 Moussa Hamdi — www.moussahamdi.com" },
+      es: { title: "Moussa Hamdi — Portafolio, Blog y Programas", profileName: "Moussa Hamdi", profileRole: "Desarrollador independiente y escritor — Elige tu destino", nbBadge: "Gratis · 1.3.0 Gold", nbTitle: "MOUSSAHAMDI Notebook", nbDesc: "Cuaderno de escritorio gratuito con 13 tipos de notas y 6 idiomas para Windows, Linux y macOS.", nbCta: "Abrir página", blogBadge: "Artículos e Iniciativas", blogTitle: "Blog de Moussa Hamdi", blogDesc: "Artículos y propuestas sobre ingeniería, agricultura sostenible y tecnología.", blogCta: "Ir al blog", upcomingNote: "Más programas de escritorio están en desarrollo y llegarán muy pronto.", footerBlog: "Blog", copyright: "© 2026 Moussa Hamdi — www.moussahamdi.com" },
+      de: { title: "Moussa Hamdi — Portfolio, Blog & Software", profileName: "Moussa Hamdi", profileRole: "Unabhängiger Entwickler & Autor — Wählen Sie Ihr Ziel", nbBadge: "Gratis · 1.3.0 Gold", nbTitle: "MOUSSAHAMDI Notebook", nbDesc: "Kostenloses Desktop-Notizbuch mit 13 Notiztypen und 6 Sprachen für Windows, Linux & macOS.", nbCta: "App-Seite öffnen", blogBadge: "Artikel & Initiativen", blogTitle: "Blog von Moussa Hamdi", blogDesc: "Artikel und Konzepte aus Ingenieurwesen, Landwirtschaft und Technologie.", blogCta: "Zum Blog", upcomingNote: "Weitere Desktop-Programme befinden sich in Entwicklung und folgen in Kürze.", footerBlog: "Blog", copyright: "© 2026 Moussa Hamdi — www.moussahamdi.com" },
+      it: { title: "Moussa Hamdi — Portfolio, Blog e Software", profileName: "Moussa Hamdi", profileRole: "Sviluppatore indipendente e autore — Scegli la tua destinazione", nbBadge: "Gratis · 1.3.0 Gold", nbTitle: "MOUSSAHAMDI Notebook", nbDesc: "Quaderno desktop gratuito con 13 tipi di note e 6 lingue per Windows, Linux e macOS.", nbCta: "Apri pagina", blogBadge: "Articoli e Progetti", blogTitle: "Blog di Moussa Hamdi", blogDesc: "Articoli e proposte su ingegneria, agricoltura sostenibile e tecnologia.", blogCta: "Vai al blog", upcomingNote: "Altri programmi desktop sono in fase di sviluppo e arriveranno presto.", footerBlog: "Blog", copyright: "© 2026 Moussa Hamdi — www.moussahamdi.com" },
     };
-
     let theme = localStorage.getItem("mh_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-
     function setTheme(t) {
       theme = t;
       document.documentElement.setAttribute("data-theme", t);
@@ -578,7 +203,6 @@
       document.getElementById("icon-sun").style.display = t === "dark" ? "block" : "none";
       document.getElementById("icon-moon").style.display = t === "dark" ? "none" : "block";
     }
-
     function setLang(code) {
       const l = LANGS.find((x) => x.code === code) || LANGS[0];
       document.documentElement.lang = l.code;
@@ -587,16 +211,12 @@
       document.getElementById("lang-select").value = l.code;
       const d = MSG[l.code] || MSG.ar;
       document.title = d.title;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n];
-      });
+      document.querySelectorAll("[data-i18n]").forEach((el) => { if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n]; });
     }
-
     const sel = document.getElementById("lang-select");
     sel.innerHTML = LANGS.map((l) => `<option value="${l.code}">${l.label}</option>`).join("");
     sel.addEventListener("change", (e) => setLang(e.target.value));
     document.getElementById("theme-toggle").addEventListener("click", () => setTheme(theme === "dark" ? "light" : "dark"));
-
     setTheme(theme);
     setLang(new URLSearchParams(location.search).get("lang") || localStorage.getItem("mh_lang") || "ar");
   </script>
