@@ -336,25 +336,56 @@
     .lb-bg.is-open { display: flex; }
     .lb-bg img { max-width: 94vw; max-height: 88vh; border-radius: 12px; box-shadow: var(--shadow-md); }
 
+        html, body { overflow-x: clip; }
+    .docs-main, .doc-chapter { min-width: 0; max-width: 100%; }
+    .inline-code { overflow-wrap: anywhere; word-break: break-word; }
+    .table-wrap { max-width: 100%; -webkit-overflow-scrolling: touch; }
+    .table-wrap td:first-child .inline-code { white-space: nowrap; word-break: normal; overflow-wrap: normal; }
+    .code-block { max-width: 100%; }
+
     @media (max-width: 960px) {
-      .docs-shell { grid-template-columns: 1fr; }
+      .docs-shell { grid-template-columns: minmax(0, 1fr); }
       .sidebar-toggle { display: inline-flex; }
       .docs-sidebar {
         position: fixed;
         top: var(--header-h);
         inset-inline-start: 0;
-        width: 280px;
+        width: min(84vw, 290px);
+        height: calc(100dvh - var(--header-h));
         z-index: 65;
-        transform: translateX(110%);
-        transition: transform 0.22s ease;
+        transform: translateX(105%);
+        visibility: hidden;
+        pointer-events: none;
+        transition: transform 0.22s ease, visibility 0.22s ease;
         box-shadow: var(--shadow-md);
       }
-      [dir="ltr"] .docs-sidebar { transform: translateX(-110%); }
-      .docs-sidebar.is-open { transform: translateX(0) !important; }
-      .docs-main { padding: 26px 20px 60px; }
-      .fig-grid { grid-template-columns: 1fr; }
-      .search-wrap { max-width: 210px; }
+      [dir="ltr"] .docs-sidebar { transform: translateX(-105%); }
+      .docs-sidebar.is-open { transform: translateX(0) !important; visibility: visible; pointer-events: auto; }
+      .docs-main { padding: 24px 18px 60px; }
+      .fig-grid { grid-template-columns: minmax(0, 1fr); }
       .hide-mobile { display: none; }
+    }
+
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 126px; }
+      .docs-header { height: auto; flex-wrap: wrap; padding: 10px 14px; gap: 10px 8px; }
+      .header-left { order: 1; gap: 8px; }
+      .header-right { order: 2; gap: 6px; }
+      .search-wrap { order: 3; flex: 1 1 100%; max-width: 100%; }
+      .search-input { min-height: 40px; }
+      .docs-sidebar { top: 0; height: 100dvh; z-index: 95; padding-top: 20px; }
+      .docs-main { padding: 20px 15px 56px; }
+      .doc-chapter h1 { font-size: 1.55rem; }
+      .doc-chapter h2 { font-size: 1.3rem; }
+      .code-block pre { padding: 12px; font-size: 0.78rem; }
+      table { font-size: 0.84rem; }
+      th, td { padding: 9px 10px; }
+      th { white-space: normal; }
+    }
+
+    @media (max-width: 420px) {
+      #hdr-docs-badge { display: none; }
+      .brand img { width: 30px; height: 30px; }
     }
   </style>
 </head>
