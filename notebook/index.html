@@ -1,79 +1,139 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light">
+<html lang="ar" dir="rtl" data-theme="white">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MOUSSAHAMDI Notebook 1.5.0 Gold — التحميل الرسمي والمستندات | www.moussahamdi.com</title>
-  <meta name="description" content="حمّل MOUSSAHAMDI Notebook 1.5.0 Gold مجاناً لأنظمة Windows وLinux وmacOS: 13 نوع ملاحظات، تسجيل صوتي نقي PCM ومشغّل راديو، تبويبات جانبية دائمة، بحث فوري على مليون ملاحظة، 6 لغات و12 سمة." />
+  <title>MOUSSAHAMDI Notebook 1.8.5 Gold &amp; Mobile 1.2.0 — التحميل الرسمي والمستندات | www.moussahamdi.com</title>
+  <meta name="description" content="حمّل MOUSSAHAMDI Notebook 1.8.5 Gold لسطح المكتب (Windows / Linux / macOS) وMobile 1.2.0 (Android / Huawei AppGallery): ريلز 8 ثوانٍ، ألبوم صور وماسح مستندات، 13 نوع ملاحظات، راديو بعلامات ثوانٍ، 10 لغات و4 تنسيقات لراحة العين." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="MOUSSAHAMDI Notebook 1.5.0 Gold — Smart Forum-Style Desktop Notebook" />
-  <meta property="og:description" content="Clean PCM voice notes & audio radio, persistent vertical tabs, 13 specialized note types, 6 languages (RTL/LTR), 12 WCAG themes, and 31-index SQLite WAL engine." />
-  <meta property="og:image" content="https://raw.githubusercontent.com/moussahamdi/moussahamdi-notebook/main/docs/screenshots/01_splash_screen.jpg" />
+  <meta property="og:title" content="MOUSSAHAMDI Notebook 1.8.5 Gold &amp; Mobile 1.2.0 — Offline Knowledge &amp; Media Ecosystem" />
+  <meta property="og:description" content="8s video note reels, student document scanner, 13 specialized written note types, radio with second-by-second markers, 10 languages, 4 eye-comfort themes, and offline USB/Wi-Fi sync." />
+  <meta property="og:image" content="https://www.moussahamdi.com/notebook/assets/splash_cover.png" />
   <meta property="og:url" content="https://www.moussahamdi.com/notebook/" />
-  <meta name="theme-color" content="#0A4F3D" />
+  <meta name="theme-color" content="#FFFFFF" />
 
-  <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/moussahamdi/moussahamdi-notebook/main/notebook_app/assets/icon.svg" />
-  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/moussahamdi/moussahamdi-notebook/main/notebook_app/assets/icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/notebook/assets/icon.svg" />
+  <link rel="apple-touch-icon" href="/notebook/assets/icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
-    :root {
-      --bg: #f8f7f2;
-      --bg-subtle: #efece3;
+    /* =====================================================================
+       4 Official Eye-Comfort Themes: White, Warm Red, Antique Brown, Black
+       + 7-Spectrum Brand Identity Ribbon
+       ===================================================================== */
+    :root, [data-theme="white"] {
+      --bg: #ffffff;
+      --bg-subtle: #f5f7fb;
       --surface: #ffffff;
-      --surface-elevated: #fcfbf8;
-      --surface-hover: #f3f5f1;
-      --ink: #0e201a;
-      --ink-secondary: #3f574f;
-      --ink-muted: #5d736b;
+      --surface-elevated: #f8f9fc;
+      --surface-hover: #eef2f8;
+      --ink: #111827;
+      --ink-secondary: #374151;
+      --ink-muted: #556275;
 
-      --emerald: #0c5f4a;
-      --emerald-deep: #084536;
-      --emerald-soft: rgba(12, 95, 74, 0.09);
+      --emerald: #1d4ed8;
+      --emerald-deep: #1e40af;
+      --emerald-soft: #e0ecff;
       --emerald-ink: #ffffff;
 
-      --gold: #a97316;
-      --gold-bg: #f7ecd2;
-      --gold-ink: #5a3a05;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --gold-ink: #78350f;
 
-      --border: rgba(14, 32, 26, 0.11);
-      --border-strong: rgba(14, 32, 26, 0.2);
-      --shadow-sm: 0 2px 10px rgba(10, 31, 24, 0.05);
-      --shadow-md: 0 12px 32px rgba(10, 31, 24, 0.08);
-      --shadow-lg: 0 24px 60px rgba(10, 31, 24, 0.14);
+      --border: rgba(17, 24, 39, 0.12);
+      --border-strong: rgba(17, 24, 39, 0.22);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.12);
+      --spectrum: linear-gradient(90deg, #E53935, #FB8C00, #F9A825, #43A047, #039BE5, #3949AB, #8E24AA);
 
       --font-sans: "IBM Plex Sans Arabic", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       --container: 1180px;
     }
 
-    [data-theme="dark"] {
-      --bg: #08120f;
-      --bg-subtle: #0e1c17;
-      --surface: #11211c;
-      --surface-elevated: #162923;
-      --surface-hover: #1b322b;
-      --ink: #eef4f1;
-      --ink-secondary: #a8bfb6;
-      --ink-muted: #7c968d;
+    /* Warm Eye-Comfort Red (terracotta / soft warm rose — never harsh neon red) */
+    [data-theme="red"] {
+      --bg: #fcf6f4;
+      --bg-subtle: #f6e9e5;
+      --surface: #fffbfa;
+      --surface-elevated: #faf0ed;
+      --surface-hover: #f2e2dc;
+      --ink: #2c1715;
+      --ink-secondary: #5c3631;
+      --ink-muted: #7a4e47;
 
-      --emerald: #2ec495;
-      --emerald-deep: #22a87e;
-      --emerald-soft: rgba(46, 196, 149, 0.13);
-      --emerald-ink: #041d15;
+      --emerald: #9e352b;
+      --emerald-deep: #7f271f;
+      --emerald-soft: #f5ddd9;
+      --emerald-ink: #ffffff;
 
-      --gold: #ebb74e;
-      --gold-bg: rgba(235, 183, 78, 0.15);
-      --gold-ink: #f6d58b;
+      --gold: #9a5b13;
+      --gold-bg: #f8e5cc;
+      --gold-ink: #5f3407;
 
-      --border: rgba(238, 244, 241, 0.1);
-      --border-strong: rgba(238, 244, 241, 0.22);
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
-      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
-      --shadow-lg: 0 26px 66px rgba(0, 0, 0, 0.56);
+      --border: rgba(92, 42, 36, 0.14);
+      --border-strong: rgba(92, 42, 36, 0.24);
+      --shadow-sm: 0 2px 10px rgba(64, 24, 20, 0.06);
+      --shadow-md: 0 12px 32px rgba(64, 24, 20, 0.09);
+      --shadow-lg: 0 24px 60px rgba(64, 24, 20, 0.13);
+    }
+
+    /* Antique Aged Paper Brown (warm parchment — never muddy soil) */
+    [data-theme="brown"] {
+      --bg: #f6eedc;
+      --bg-subtle: #ede1c7;
+      --surface: #fbf6e9;
+      --surface-elevated: #f2e7cf;
+      --surface-hover: #e7d8b9;
+      --ink: #2b2116;
+      --ink-secondary: #544230;
+      --ink-muted: #6f5b44;
+
+      --emerald: #7c4a1e;
+      --emerald-deep: #5e3614;
+      --emerald-soft: #ead7b7;
+      --emerald-ink: #ffffff;
+
+      --gold: #8a5612;
+      --gold-bg: #f1dfb5;
+      --gold-ink: #4f2f05;
+
+      --border: rgba(74, 52, 28, 0.16);
+      --border-strong: rgba(74, 52, 28, 0.28);
+      --shadow-sm: 0 2px 10px rgba(56, 38, 18, 0.06);
+      --shadow-md: 0 12px 32px rgba(56, 38, 18, 0.10);
+      --shadow-lg: 0 24px 60px rgba(56, 38, 18, 0.14);
+    }
+
+    /* Black (deep dark eye-comfort mode) */
+    [data-theme="black"] {
+      --bg: #0b0d12;
+      --bg-subtle: #12151d;
+      --surface: #151923;
+      --surface-elevated: #1b202d;
+      --surface-hover: #22293a;
+      --ink: #f1f5f9;
+      --ink-secondary: #cbd5e1;
+      --ink-muted: #94a3b8;
+
+      --emerald: #60a5fa;
+      --emerald-deep: #3b82f6;
+      --emerald-soft: rgba(96, 165, 250, 0.16);
+      --emerald-ink: #081221;
+
+      --gold: #fbbf24;
+      --gold-bg: rgba(251, 191, 36, 0.16);
+      --gold-ink: #fde68a;
+
+      --border: rgba(241, 245, 249, 0.11);
+      --border-strong: rgba(241, 245, 249, 0.22);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 26px 66px rgba(0, 0, 0, 0.62);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -97,12 +157,19 @@
     .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: 24px; }
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
+    /* 7-Spectrum Top Accent Ribbon */
+    .spectrum-bar {
+      height: 4px;
+      width: 100%;
+      background: var(--spectrum);
+    }
+
     /* Header */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 70;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -113,18 +180,22 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 0; }
-    .brand img { width: 40px; height: 40px; border-radius: 10px; box-shadow: var(--shadow-sm); flex-shrink: 0; }
-    .brand-title { font-weight: 800; font-size: 0.98rem; display: flex; align-items: center; gap: 7px; line-height: 1.15; }
+    .brand img {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: #ffffff; border: 1px solid var(--border);
+      padding: 2px; box-shadow: var(--shadow-sm); flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 0.96rem; display: flex; align-items: center; gap: 7px; line-height: 1.15; }
     .brand-ver { font-size: 0.7rem; padding: 2px 7px; border-radius: 999px; background: var(--gold-bg); color: var(--gold-ink); font-weight: 800; }
-    .brand-sub { font-size: 0.74rem; color: var(--ink-muted); font-family: var(--font-mono); }
+    .brand-sub { font-size: 0.73rem; color: var(--ink-muted); font-family: var(--font-mono); }
 
-    .nav { display: flex; align-items: center; gap: 4px; }
+    .nav { display: flex; align-items: center; gap: 3px; }
     .nav a {
-      padding: 7px 11px; border-radius: 8px; font-size: 0.87rem; font-weight: 600;
+      padding: 7px 10px; border-radius: 8px; font-size: 0.85rem; font-weight: 600;
       color: var(--ink-secondary); white-space: nowrap; transition: background-color 0.16s ease, color 0.16s ease;
     }
     .nav a:hover { background: var(--emerald-soft); color: var(--emerald); }
@@ -135,10 +206,41 @@
     .lang-wrap { position: relative; display: inline-flex; align-items: center; }
     .lang-select {
       appearance: none; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 8px; padding-block: 7px; padding-inline-start: 11px; padding-inline-end: 28px;
-      font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      border-radius: 8px; padding-block: 7px; padding-inline-start: 10px; padding-inline-end: 26px;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
     }
-    .lang-caret { position: absolute; inset-inline-end: 9px; pointer-events: none; color: var(--ink-muted); }
+    .lang-caret { position: absolute; inset-inline-end: 8px; pointer-events: none; color: var(--ink-muted); }
+
+    /* 4-Theme Swatch Switcher */
+    .theme-swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .swatch-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .swatch-btn:hover { transform: scale(1.12); }
+    .swatch-btn.is-active {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 2px var(--emerald-soft);
+      transform: scale(1.1);
+    }
+    .swatch-white { background: #ffffff; }
+    .swatch-red { background: #b4463a; }
+    .swatch-brown { background: #c9a875; }
+    .swatch-black { background: #14171f; }
+
     .icon-btn {
       display: inline-flex; align-items: center; justify-content: center;
       width: 37px; height: 37px; border-radius: 8px;
@@ -158,7 +260,7 @@
       padding: 12px 22px; border-radius: 10px; font-size: 0.94rem; font-weight: 700;
       border: 1px solid transparent; cursor: pointer; white-space: nowrap; transition: all 0.18s ease;
     }
-    .btn-primary { background: var(--emerald); color: var(--emerald-ink); box-shadow: 0 4px 16px color-mix(in srgb, var(--emerald) 28%, transparent); }
+    .btn-primary { background: var(--emerald); color: var(--emerald-ink); box-shadow: 0 4px 16px color-mix(in srgb, var(--emerald) 26%, transparent); }
     .btn-primary:hover { background: var(--emerald-deep); }
     .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
     .btn-secondary:hover { border-color: var(--emerald); color: var(--emerald); background: var(--surface-hover); }
@@ -171,23 +273,41 @@
     .badge-emerald { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; background: var(--emerald-soft); color: var(--emerald); font-size: 0.77rem; font-weight: 700; }
     .badge-neutral { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: var(--bg-subtle); color: var(--ink-secondary); font-size: 0.76rem; font-weight: 600; }
 
-    /* Hero Section with Real Live App Showcase */
+    /* Hero Section */
     .hero {
-      padding-block: 54px 56px;
+      padding-block: 52px 56px;
       background:
-        radial-gradient(680px 420px at 84% 10%, color-mix(in srgb, var(--emerald) 11%, transparent), transparent 72%),
-        radial-gradient(540px 340px at 14% 88%, color-mix(in srgb, var(--gold) 11%, transparent), transparent 74%);
+        radial-gradient(640px 380px at 86% 8%, color-mix(in srgb, var(--emerald) 9%, transparent), transparent 72%),
+        radial-gradient(520px 320px at 14% 90%, color-mix(in srgb, var(--gold) 10%, transparent), transparent 74%);
     }
 
     .hero-top {
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto 38px;
       text-align: center;
     }
 
+    .hero-logo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px 6px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 10px;
+    }
+    .hero-logo-pill img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #ffffff;
+    }
+
     .hero-title {
-      margin: 14px 0 16px;
-      font-size: clamp(2rem, 4vw, 3.15rem);
+      margin: 12px 0 16px;
+      font-size: clamp(1.95rem, 3.8vw, 3.05rem);
       font-weight: 800;
       line-height: 1.24;
       color: var(--ink);
@@ -195,8 +315,8 @@
 
     .hero-lead {
       margin: 0 auto 26px;
-      max-width: 64ch;
-      font-size: 1.06rem;
+      max-width: 68ch;
+      font-size: 1.04rem;
       color: var(--ink-secondary);
     }
 
@@ -220,7 +340,7 @@
       font-weight: 500;
     }
 
-    /* Hero Real Screenshot Stage */
+    /* Interactive Screenshot Stage */
     .stage-shell {
       max-width: 1020px;
       margin: 0 auto;
@@ -243,16 +363,13 @@
     }
 
     .stage-dots { display: flex; align-items: center; gap: 6px; }
-    .stage-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong); }
-    .stage-dot.g { background: var(--emerald); }
-    .stage-dot.y { background: var(--gold); }
+    .stage-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .stage-dot.r { background: #E53935; }
+    .stage-dot.y { background: #F9A825; }
+    .stage-dot.g { background: #43A047; }
+    .stage-dot.b { background: #039BE5; }
 
-    .stage-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
+    .stage-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
     .stage-tab {
       padding: 6px 12px;
       border-radius: 8px;
@@ -269,21 +386,21 @@
 
     .stage-viewport {
       position: relative;
-      background: #0a1712;
+      background: #101520;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      min-height: 430px;
+      min-height: 410px;
       cursor: zoom-in;
     }
 
     .stage-viewport img {
-      max-height: 540px;
+      max-height: 520px;
       width: auto;
       max-width: 100%;
       border-radius: 10px;
-      box-shadow: 0 12px 38px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 38px rgba(0, 0, 0, 0.42);
     }
 
     .stage-caption-bar {
@@ -304,19 +421,19 @@
     .stats-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
     .stat-item { display: flex; flex-direction: column; padding-inline: 12px; border-inline-end: 1px solid var(--border); }
     .stat-item:last-child { border-inline-end: none; }
-    .stat-num { font-size: 1.52rem; font-weight: 800; color: var(--emerald); line-height: 1.2; }
+    .stat-num { font-size: 1.44rem; font-weight: 800; color: var(--emerald); line-height: 1.2; }
     .stat-label { font-size: 0.83rem; color: var(--ink-secondary); font-weight: 500; }
 
     /* Sections */
-    .section { padding-block: 72px; }
+    .section { padding-block: 70px; }
     .section-alt { background: var(--bg-subtle); border-block: 1px solid var(--border); }
-    .section-head { max-width: 720px; margin-bottom: 34px; }
+    .section-head { max-width: 760px; margin-bottom: 34px; }
     .section-head-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 34px; }
     .section-head-row .section-head { margin-bottom: 0; }
     .section-title { margin: 0 0 10px; font-size: clamp(1.5rem, 2.7vw, 2.15rem); font-weight: 800; line-height: 1.26; }
     .section-sub { margin: 0; font-size: 0.98rem; color: var(--ink-secondary); }
 
-    /* What's New in 1.5.0 Grid */
+    /* Feature Highlights Grid */
     .new-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .new-card {
       background: var(--surface);
@@ -327,13 +444,43 @@
       box-shadow: var(--shadow-sm);
     }
     .new-card.is-gold { border-top-color: var(--gold); }
+    .new-card.is-spectrum {
+      border-top: 3px solid transparent;
+      border-image: var(--spectrum) 1 0 0 0;
+    }
     .new-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .new-card h3 { margin: 0 0 8px; font-size: 1.15rem; font-weight: 800; }
     .new-card p { margin: 0 0 14px; font-size: 0.92rem; color: var(--ink-secondary); }
     .new-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .new-pill { font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 7px; background: var(--bg-subtle); color: var(--ink-secondary); }
+    .new-pill { font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 7px; background: var(--bg-subtle); color: var(--ink-secondary); border: 1px solid var(--border); }
 
-    /* Real Screenshot Gallery Grid */
+    /* Platform Pillars Comparison Strip */
+    .platforms-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .platform-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .platform-box h3 { margin: 8px 0 8px; font-size: 1.08rem; font-weight: 800; }
+    .platform-box p { margin: 0 0 12px; font-size: 0.9rem; color: var(--ink-secondary); }
+    .hub-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 700; }
+    .hub-step {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .hub-step.is-primary { background: var(--emerald-soft); color: var(--emerald); border-color: color-mix(in srgb, var(--emerald) 35%, transparent); }
+
+    /* Screenshot Gallery Grid */
     .shots-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .shot-card {
       background: var(--surface);
@@ -347,7 +494,7 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .shot-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--emerald); }
-    .shot-thumb { background: #0c1914; height: 210px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .shot-thumb { background: #101520; height: 210px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .shot-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.35s ease; }
     .shot-card:hover .shot-thumb img { transform: scale(1.03); }
     .shot-info { padding: 16px 18px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
@@ -391,7 +538,7 @@
     .downloads-panel { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 20px; box-shadow: var(--shadow-md); overflow: hidden; }
     .downloads-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 26px; background: var(--surface-elevated); border-bottom: 1px solid var(--border); font-size: 0.9rem; }
     .os-tabs { display: flex; border-bottom: 1px solid var(--border); background: var(--bg-subtle); overflow-x: auto; }
-    .os-tab { flex: 1; min-width: 130px; padding: 15px 16px; border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--ink-secondary); font-size: 0.94rem; font-weight: 700; cursor: pointer; }
+    .os-tab { flex: 1; min-width: 140px; padding: 15px 14px; border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--ink-secondary); font-size: 0.9rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .os-tab.is-active { background: var(--surface); color: var(--emerald); border-bottom-color: var(--emerald); }
     .downloads-list { padding: 22px 26px; display: flex; flex-direction: column; gap: 12px; }
     .dl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 18px; border: 1px solid var(--border); border-radius: 13px; background: var(--bg); }
@@ -423,8 +570,8 @@
     .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
     .footer-links a:hover { color: var(--emerald); }
 
-    /* Modals (SHA-256 & Lightbox) */
-    .modal-bg { position: fixed; inset: 0; z-index: 120; background: rgba(5, 13, 10, 0.86); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 18px; }
+    /* Modals */
+    .modal-bg { position: fixed; inset: 0; z-index: 120; background: rgba(5, 10, 18, 0.86); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 18px; }
     .modal-bg.is-open { display: flex; }
     .modal-box { width: 100%; max-width: 720px; max-height: 88vh; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 18px; display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-lg); }
     .modal-box.is-wide { max-width: 1020px; }
@@ -433,11 +580,11 @@
     .sha-row { padding: 11px 13px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
     .sha-hash { margin: 5px 0 0; font-size: 0.75rem; color: var(--ink-secondary); word-break: break-all; }
     .modal-foot { padding: 12px 20px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; background: var(--surface-elevated); }
-    .lb-media { background: #07110d; display: flex; align-items: center; justify-content: center; max-height: 68vh; padding: 12px; }
+    .lb-media { background: #0c1018; display: flex; align-items: center; justify-content: center; max-height: 68vh; padding: 12px; }
     .lb-media img { max-height: 65vh; width: auto; max-width: 100%; border-radius: 8px; object-fit: contain; }
 
     @media (max-width: 980px) {
-      .new-grid, .perf-box { grid-template-columns: 1fr; }
+      .new-grid, .perf-box, .platforms-grid { grid-template-columns: 1fr; }
       .shots-grid, .notes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .stat-item { border-inline-end: none; padding-inline: 0; }
@@ -450,23 +597,26 @@
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .stage-viewport { min-height: 240px; padding: 10px; }
       .downloads-meta, .downloads-list, .dl-foot { padding-inline: 16px; }
+      .theme-swatches { padding: 3px 5px; gap: 4px; }
+      .swatch-btn { width: 19px; height: 19px; }
     }
   </style>
 </head>
 <body>
+  <div class="spectrum-bar" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top">
-        <img src="https://raw.githubusercontent.com/moussahamdi/moussahamdi-notebook/main/notebook_app/assets/icon.svg" alt="MOUSSAHAMDI Notebook" width="40" height="40" />
+        <img src="/notebook/assets/icon.svg" alt="MOUSSAHAMDI Notebook" width="40" height="40" />
         <span>
-          <span class="brand-title">MOUSSAHAMDI Notebook <span class="brand-ver mono">1.5.0</span></span>
-          <span class="brand-sub">www.moussahamdi.com/notebook</span>
+          <span class="brand-title">MOUSSAHAMDI Notebook <span class="brand-ver mono">1.8.5</span></span>
+          <span class="brand-sub">Desktop 1.8.5 · Mobile 1.2.0</span>
         </span>
       </a>
 
       <nav class="nav" aria-label="Main Navigation">
         <a href="/" data-i18n="navHome">الرئيسية</a>
-        <a href="#whats-new" data-i18n="navNew">الجديد في 1.5.0</a>
+        <a href="#whats-new" data-i18n="navNew">الجديد في 1.8.5</a>
         <a href="#screenshots" data-i18n="navShots">لقطات الشاشة</a>
         <a href="#features" data-i18n="navFeatures">الأنواع الـ 13</a>
         <a href="#downloads" data-i18n="navDownloads">التحميل</a>
@@ -478,10 +628,12 @@
           <select id="lang-select" class="lang-select" aria-label="Language"></select>
           <svg class="lang-caret" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">
-          <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg id="icon-sun" style="display:none" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
-        </button>
+        <div class="theme-swatches" role="group" aria-label="Eye-comfort themes">
+          <button type="button" class="swatch-btn swatch-white" data-set-theme="white" title="أبيض / White"></button>
+          <button type="button" class="swatch-btn swatch-red" data-set-theme="red" title="أحمر دافئ / Warm Red"></button>
+          <button type="button" class="swatch-btn swatch-brown" data-set-theme="brown" title="بني ورق قديم / Antique Brown"></button>
+          <button type="button" class="swatch-btn swatch-black" data-set-theme="black" title="أسود / Black"></button>
+        </div>
         <button id="mobile-btn" class="icon-btn mobile-btn" type="button" aria-label="Menu">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -489,11 +641,12 @@
     </div>
     <div id="mobile-drawer" class="mobile-drawer">
       <a href="/" data-i18n="navHome">الرئيسية</a>
-      <a href="#whats-new" data-i18n="navNew">الجديد في 1.5.0</a>
+      <a href="#whats-new" data-i18n="navNew">الجديد في 1.8.5</a>
       <a href="#screenshots" data-i18n="navShots">لقطات الشاشة</a>
       <a href="#features" data-i18n="navFeatures">الأنواع الـ 13</a>
       <a href="#downloads" data-i18n="navDownloads">التحميل</a>
       <a href="/notebook/docs/" data-i18n="navDocs">المستندات</a>
+      <a href="/privacy-policy.html" data-i18n="navPrivacy">سياسة الخصوصية</a>
     </div>
   </header>
 
@@ -502,31 +655,39 @@
     <section class="hero">
       <div class="container">
         <div class="hero-top">
-          <span class="badge-gold mono" id="hero-ver-badge">v1.5.0 Gold · Windows · Linux · macOS</span>
-          <h1 class="hero-title" data-i18n="heroTitle">مفكرتك الذكية بأسلوب المنتديات — الآن بالصوت النقي والراديو والتبويبات الدائمة</h1>
-          <p class="hero-lead" data-i18n="heroLead">الإصدار الذهبي 1.5.0 يجمع 13 نوع ملاحظات متخصصاً، تسجيل صوتي نقي PCM مع مشغّل راديو متسلسل، تبويبات جانبية تُحفظ تلقائياً، وبحث فوري على مئات الآلاف وملايين الملاحظات — مجاني ومحلي 100%.</p>
+          <div class="hero-logo-pill">
+            <img src="/notebook/assets/icon.svg" alt="Logo" width="28" height="28" />
+            <span class="mono" style="font-size:0.78rem;font-weight:800;" id="hero-ver-badge">Desktop 1.8.5 Gold · Mobile 1.2.0 · Huawei AppGallery</span>
+          </div>
+          <h1 class="hero-title" data-i18n="heroTitle">منظومة ملاحظات شاملة لسطح المكتب والموبايل — ريلز 8 ثوانٍ، ماسح مستندات، وراديو بعلامات ثوانٍ</h1>
+          <p class="hero-lead" data-i18n="heroLead">الإصدار 1.8.5 Gold لسطح المكتب و1.2.0 للموبايل (Android وHuawei AppGallery): هوية بصرية جديدة بخلفية بيضاء وألوان الطيف السبعة، 4 تنسيقات مريحة للعين، 10 لغات، 13 نوع ملاحظات، ومزامنة محلية عبر USB وWi-Fi — مجاني ومحلي 100%.</p>
           <div class="hero-actions">
             <a id="hero-dl-btn" class="btn btn-primary" href="#downloads">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span id="hero-dl-text" data-i18n="heroDlFallback">تحميل 1.5.0 Gold مجاناً</span>
+              <span id="hero-dl-text" data-i18n="heroDlFallback">تحميل مجاني الآن</span>
             </a>
             <a class="btn btn-secondary" href="/notebook/docs/" data-i18n="heroDocsBtn">دليل الاستخدام والمستندات</a>
             <a class="btn btn-ghost" href="https://github.com/moussahamdi/moussahamdi-notebook" target="_blank" rel="noopener" data-i18n="heroGithub">المصدر على GitHub ↗</a>
           </div>
           <div class="hero-trust">
-            <span>✓ <span data-i18n="trust1">مجاني 100% — بلا اشتراكات أو إعلانات</span></span>
-            <span>✓ <span data-i18n="trust2">يعمل محلياً بالكامل (SQLite WAL)</span></span>
-            <span>✓ <span data-i18n="trust3">حزم موثّقة ببصمة SHA-256</span></span>
+            <span>✓ <span data-i18n="trust1">مجاني 100% — بلا إعلانات أو اشتراكات</span></span>
+            <span>✓ <span data-i18n="trust2">محلي بالكامل (SQLite WAL + Zero GMS)</span></span>
+            <span>✓ <span data-i18n="trust3">مزامنة USB وWi-Fi بين الهاتف والحاسوب</span></span>
           </div>
         </div>
 
-        <!-- Real App Interactive Screenshot Stage -->
+        <!-- Interactive Screenshot & Brand Stage -->
         <div class="stage-shell">
           <div class="stage-bar">
-            <div class="stage-dots"><span class="stage-dot g"></span><span class="stage-dot y"></span><span class="stage-dot"></span></div>
+            <div class="stage-dots">
+              <span class="stage-dot r"></span>
+              <span class="stage-dot y"></span>
+              <span class="stage-dot g"></span>
+              <span class="stage-dot b"></span>
+            </div>
             <div id="stage-tabs" class="stage-tabs">
-              <button type="button" class="stage-tab is-active" data-shot="1" data-i18n="stHome">الواجهة والتبويبات</button>
-              <button type="button" class="stage-tab" data-shot="0" data-i18n="stSplash">شاشة الترحيب 1.5.0</button>
+              <button type="button" class="stage-tab is-active" data-shot="0" data-i18n="stSplash">الهوية الجديدة 1.8.5</button>
+              <button type="button" class="stage-tab" data-shot="1" data-i18n="stHome">الواجهة والتبويبات</button>
               <button type="button" class="stage-tab" data-shot="2" data-i18n="stFav">المفضلة والشريط</button>
               <button type="button" class="stage-tab" data-shot="3" data-i18n="stSearch">بحث 200K+ ملاحظة</button>
               <button type="button" class="stage-tab" data-shot="4" data-i18n="stCal">التقويم (6 عروض)</button>
@@ -534,11 +695,11 @@
             <button id="stage-zoom-btn" type="button" class="btn btn-secondary btn-sm" data-i18n="zoomBtn">تكبير ⤢</button>
           </div>
           <div id="stage-viewport" class="stage-viewport">
-            <img id="stage-img" src="https://raw.githubusercontent.com/moussahamdi/moussahamdi-notebook/main/docs/screenshots/02_home_collapsible_sections.png" alt="MOUSSAHAMDI Notebook 1.5.0 Gold" />
+            <img id="stage-img" src="/notebook/assets/splash_cover.png" alt="MOUSSAHAMDI Notebook 1.8.5 Gold" />
           </div>
           <div class="stage-caption-bar">
             <span id="stage-caption"></span>
-            <span class="mono" style="font-size:0.78rem;color:var(--emerald);font-weight:700;">PySide6 · SQLite WAL · 31 Indexes</span>
+            <span class="mono" style="font-size:0.78rem;color:var(--emerald);font-weight:700;">Desktop 1.8.5 · Mobile 1.2.0 · 4 Themes · 10 Languages</span>
           </div>
         </div>
       </div>
@@ -547,90 +708,125 @@
     <!-- Verified Metrics Bar -->
     <section class="stats-strip">
       <div class="container stats-grid">
-        <div class="stat-item"><span class="stat-num mono">1.5.0</span><span class="stat-label" data-i18n="s0">الإصدار الذهبي الأحدث</span></div>
+        <div class="stat-item"><span class="stat-num mono">1.8.5 / 1.2.0</span><span class="stat-label" data-i18n="s0">سطح المكتب والموبايل</span></div>
         <div class="stat-item"><span class="stat-num mono">13</span><span class="stat-label" data-i18n="s1">نوع ملاحظات متخصص</span></div>
         <div class="stat-item"><span class="stat-num mono">&lt; 0.6s</span><span class="stat-label" data-i18n="s4">بحث على 200K–1M ملاحظة</span></div>
-        <div class="stat-item"><span class="stat-num mono">6</span><span class="stat-label" data-i18n="s2">لغات بدعم RTL/LTR</span></div>
-        <div class="stat-item"><span class="stat-num mono">12</span><span class="stat-label" data-i18n="s3">سمة متوافقة مع WCAG</span></div>
+        <div class="stat-item"><span class="stat-num mono">10</span><span class="stat-label" data-i18n="s2">لغات بدعم RTL/LTR</span></div>
+        <div class="stat-item"><span class="stat-num mono">4</span><span class="stat-label" data-i18n="s3">تنسيقات مريحة للعين</span></div>
       </div>
     </section>
 
-    <!-- What's New in 1.5.0 & 1.4.0 Gold -->
+    <!-- What's New in Desktop 1.8.5 Gold & Mobile 1.2.0 -->
     <section id="whats-new" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow" data-i18n="newEyebrow">قفزة نوعية في 1.5.0 Gold</span>
-          <h2 class="section-title" data-i18n="newTitle">ما الجديد في الإصدار 1.5.0 Gold؟</h2>
-          <p class="section-sub" data-i18n="newSub">ترقية هندسية شاملة تركّز على نقاء الصوت الميداني، مشغّل الراديو الموثوق، حفظ جلسات التبويبات، ومساحة عمل أوسع وأكثر هدوءاً.</p>
+          <span class="eyebrow" data-i18n="newEyebrow">تطوير شامل · Desktop 1.8.5 Gold &amp; Mobile 1.2.0</span>
+          <h2 class="section-title" data-i18n="newTitle">ما الجديد في 1.8.5 Gold وMobile 1.2.0؟</h2>
+          <p class="section-sub" data-i18n="newSub">تحوّل متكامل يجمع الملاحظات الكتابية ومقاطع الريلز (8 ثوانٍ) وألبوم الصور وماسح المستندات والراديو الصوتي بعلامات الثواني في قاعدة SQLite واحدة متزامنة وهوية بصرية ناصعة بألوان الطيف السبعة.</p>
         </div>
 
         <div class="new-grid">
-          <article class="new-card">
+          <article class="new-card is-spectrum">
             <div class="new-card-head">
-              <span class="badge-emerald">1.5.0 Gold</span>
-              <span class="mono" style="font-size:0.78rem;color:var(--ink-muted);">QAudioSource PCM</span>
+              <span class="badge-emerald">Mobile 1.2.0 &amp; Desktop 1.8.5</span>
+              <span class="mono" style="font-size:0.78rem;color:var(--ink-muted);">8s Video Reels</span>
             </div>
-            <h3 data-i18n="n1Title">تسجيل صوتي نقي خالٍ من الشوشرة</h3>
-            <p data-i18n="n1Desc">التقاط PCM مباشر بالتردد الأصلي للجهاز مع مخزن مؤقت مضاد للتقطيع (250ms) ومعالجة تنقية مدمجة: إزالة DC، مرشح 85Hz لإزالة طنين المراوح والكهرباء، كبح تكيّفي ناعم للضوضاء، وتطبيع صوتي متوازن.</p>
+            <h3 data-i18n="n1Title">مقاطع ريلز 8 ثوانٍ كملاحظات فيديو ذكية</h3>
+            <p data-i18n="n1Desc">تُفتح أولاً في تطبيق الموبايل بتجربة تمرير عمودي تشبه تيك توك، وتتوفر في تبويب الفيديوهات بسطح المكتب: إعجاب تراكمي بحد أقصى مرة واحدة يومياً، احتساب المشاهدة حتى 5 مرات في اليوم، خصائص بصرية (لون الحائط أو السجادة)، وربط جهات الاتصال.</p>
             <div class="new-pills">
-              <span class="new-pill">85Hz HPF</span>
-              <span class="new-pill">250ms Buffer</span>
-              <span class="new-pill">Adaptive Denoise</span>
+              <span class="new-pill">8s Reels</span>
+              <span class="new-pill">Max 1 Like / Day</span>
+              <span class="new-pill">Max 5 Views / Day</span>
             </div>
           </article>
 
           <article class="new-card is-gold">
             <div class="new-card-head">
-              <span class="badge-gold">1.5.0 Gold</span>
-              <span class="mono" style="font-size:0.78rem;color:var(--ink-muted);">Audio Radio</span>
+              <span class="badge-gold">Document Scanner</span>
+              <span class="mono" style="font-size:0.78rem;color:var(--ink-muted);">Photos &amp; Memories</span>
             </div>
-            <h3 data-i18n="n2Title">مشغّل الراديو الصوتي المتسلسل</h3>
-            <p data-i18n="n2Desc">شريط راديو متجاوب من سطرين يستعرض ملاحظاتك الصوتية من الأحدث للأقدم، مع قائمة تشغيل سريعة (📋)، شريط تقديم/ترجيع، إيقاف تلقائي عند بدء الكتابة، وتخطي تلقائي للملفات التالفة ودعم PipeWire.</p>
+            <h3 data-i18n="n2Title">ألبوم الصور وماسح المستندات والملاحظات اليدوية</h3>
+            <p data-i18n="n2Desc">حوّل صور الكاميرا إلى مستندات واضحة تفيد الطلاب أو وثّق ملاحظاتك المكتوبة باليد وصنّفها لسهولة الاسترجاع. كل صورة هي ملاحظة كاملة تدعم كتابة خصائص بصرية دقيقة (مثل لون الزهرة في النبات) وربط الأشخاص كذكريات.</p>
             <div class="new-pills">
-              <span class="new-pill">Quick Playlist 📋</span>
-              <span class="new-pill">Auto-Pause on Type</span>
-              <span class="new-pill">Silent Startup</span>
+              <span class="new-pill">Offline Doc Scan</span>
+              <span class="new-pill">Handwritten Notes</span>
+              <span class="new-pill">Visual Properties</span>
             </div>
           </article>
 
           <article class="new-card">
             <div class="new-card-head">
-              <span class="badge-emerald">1.5.0 Gold</span>
-              <span class="mono" style="font-size:0.78rem;color:var(--ink-muted);">open_tabs_session</span>
+              <span class="badge-emerald">Radio &amp; Markers</span>
+              <span class="mono" style="font-size:0.78rem;color:var(--ink-muted);">Timestamped Audio</span>
             </div>
-            <h3 data-i18n="n3Title">تبويبات جانبية دائمة وطيّ متعدد للأقسام</h3>
-            <p data-i18n="n3Desc">يُحفظ كل تبويب مفتوح والتبويب النشط وفلاتر كل قسم تلقائياً في قاعدة البيانات وتُستعاد فور إعادة الفتح. كما يمكنك طيّ أو توسيع عدة أقسام بحرية مع مساحة عمل أوسع ومسار سفلي نظيف.</p>
+            <h3 data-i18n="n3Title">الراديو الصوتي مع علامات الثواني والتعليق الدقيق</h3>
+            <p data-i18n="n3Desc">سجّل ملاحظاتك الصوتية بنقاء PCM واستمع إليها كراديو متسلسل، مع إمكانية وضع علامات زمنية داخل ثواني المقطع الصوتي وكتابة تعليق لكل ثانية والقفز إليها بنقرة واحدة في الموبايل وسطح المكتب.</p>
             <div class="new-pills">
-              <span class="new-pill">Session Restore</span>
-              <span class="new-pill">Multi-Collapsible</span>
-              <span class="new-pill">Wider Canvas</span>
+              <span class="new-pill">Second-by-Second Markers</span>
+              <span class="new-pill">Clean PCM Audio</span>
+              <span class="new-pill">Instant Seek</span>
             </div>
           </article>
 
           <article class="new-card is-gold">
             <div class="new-card-head">
-              <span class="badge-gold">1.4.0 → 1.5.0</span>
-              <span class="mono" style="font-size:0.78rem;color:var(--ink-muted);">UX & Productivity</span>
+              <span class="badge-gold">New Identity</span>
+              <span class="mono" style="font-size:0.78rem;color:var(--ink-muted);">4 Themes · 10 Langs</span>
             </div>
-            <h3 data-i18n="n4Title">بحث شريط العنوان، المفضلة المتداخلة، والإحصائيات</h3>
-            <p data-i18n="n4Desc">مربع بحث فوري بإكمال تلقائي وسط شريط العنوان الزمردي، مجلدات وصفحات مفضلة متداخلة، نقر مباشر على الهاشتاج #، نسخ متعدد للتعليقات، وتقرير إحصائيات إنشائي شامل لقاعدة معرفتك.</p>
+            <h3 data-i18n="n4Title">هوية الطيف السبعة، 4 تنسيقات، وواجهة أوسع</h3>
+            <p data-i18n="n4Desc">الشعار الأصلي نفسه بخلفية بيضاء وألوان الطيف السبعة، 4 تنسيقات فقط لراحة العين (الأبيض، الأحمر الدافئ، البني ورق قديم، الأسود)، إبراز أزرار الإضافة وتقليص قائمة التبويبات الجانبية لأيقونات فقط بسطح المكتب، وتوافق كامل مع Huawei AppGallery.</p>
             <div class="new-pills">
-              <span class="new-pill">Titlebar Search</span>
-              <span class="new-pill">Nested Favorites</span>
-              <span class="new-pill">#Hashtags</span>
+              <span class="new-pill">White · Red · Brown · Black</span>
+              <span class="new-pill">Icons-Only Tabs</span>
+              <span class="new-pill">Huawei AppGallery</span>
             </div>
           </article>
+        </div>
+
+        <!-- Desktop vs Mobile Hub Flow -->
+        <div class="platforms-grid">
+          <div class="platform-box">
+            <span class="badge-emerald mono">Desktop 1.8.5 Gold</span>
+            <h3 data-i18n="pDeskTitle">ترتيب المحاور في برنامج سطح المكتب</h3>
+            <p data-i18n="pDeskDesc">تركيز كامل على الإنتاجية والكتابة، مع أزرار إضافة بارزة، قائمة تبويبات جانبية بأيقونات فقط، وإزالة الملاحظة الصوتية السريعة من الشريط العلوي.</p>
+            <div class="hub-flow">
+              <span class="hub-step is-primary" data-i18n="hubNotes">1. الملاحظات المكتوبة</span>
+              <span>→</span>
+              <span class="hub-step" data-i18n="hubPhotos">2. الصور والمستندات</span>
+              <span>→</span>
+              <span class="hub-step" data-i18n="hubVideos">3. الفيديوهات (8s)</span>
+              <span>→</span>
+              <span class="hub-step" data-i18n="hubRadio">4. الراديو</span>
+            </div>
+          </div>
+
+          <div class="platform-box">
+            <span class="badge-gold mono">Mobile 1.2.0 · AppGallery</span>
+            <h3 data-i18n="pMobTitle">ترتيب التبويبات الخمسة في تطبيق الموبايل</h3>
+            <p data-i18n="pMobDesc">يفتح مباشرةً على مقاطع الريلز (8 ثوانٍ)، وتتوسط الملاحظات الكتابية الأيقونات الخمس كأساس للبرنامج، مع مزامنة محلية USB وWi-Fi ودعم Zero GMS لهواوي.</p>
+            <div class="hub-flow">
+              <span class="hub-step" data-i18n="mobReels">1. الريلز (8s)</span>
+              <span>→</span>
+              <span class="hub-step" data-i18n="mobPhotos">2. الصور</span>
+              <span>→</span>
+              <span class="hub-step is-primary" data-i18n="mobNotes">3. الكتابية ★</span>
+              <span>→</span>
+              <span class="hub-step" data-i18n="mobRadio">4. الراديو</span>
+              <span>→</span>
+              <span class="hub-step" data-i18n="mobTools">5. الأدوات</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- All 7 Real Screenshots Gallery -->
+    <!-- Screenshots Gallery -->
     <section id="screenshots" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow" data-i18n="shotsEyebrow">لقطات حقيقية من الإصدار 1.5.0 Gold</span>
+          <span class="eyebrow" data-i18n="shotsEyebrow">معرض اللقطات والهوية البصرية</span>
           <h2 class="section-title" data-i18n="shotsTitle">شاهد البرنامج من الداخل</h2>
-          <p class="section-sub" data-i18n="shotsSub">لقطات فعلية من قاعدة بيانات تحتوي على أكثر من 200,000 ملاحظة. اضغط على أي لقطة لاستعراضها بالحجم الكامل.</p>
+          <p class="section-sub" data-i18n="shotsSub">شاشة الترحيب بالهوية البصرية الجديدة ولقطات حقيقية من قاعدة بيانات تحتوي على أكثر من 200,000 ملاحظة. اضغط على أي لقطة للتكبير.</p>
         </div>
         <div id="shots-grid" class="shots-grid"></div>
       </div>
@@ -643,7 +839,7 @@
           <div>
             <span class="eyebrow" data-i18n="perfEyebrow">أداء حقيقي على البيانات الضخمة</span>
             <h2 class="section-title" data-i18n="perfTitle">مصمّم لمئات الآلاف وملايين الملاحظات دون بطء</h2>
-            <p class="section-sub" data-i18n="perfSub">بفضل وضع SQLite WAL، و31 فهرساً مخصصاً، والترقيم والتصفية والعدّ المباشر داخل SQL، تحوّلت أوقات الاستجابة على 200,000 ملاحظة من عشرات الثواني إلى أجزاء من الثانية.</p>
+            <p class="section-sub" data-i18n="perfSub">بفضل وضع SQLite WAL، و31 فهرساً مخصصاً، والترقيم والتصفية والعدّ المباشر داخل SQL، تحوّلت أوقات الاستجابة على 200,000 ملاحظة من عشرات الثواني إلى أجزاء من الثانية مع نفس المخطط على الموبايل وسطح المكتب.</p>
             <div style="margin-top:18px;">
               <a class="btn btn-secondary btn-sm" href="/notebook/docs/#performance" data-i18n="perfDocsLink">اقرأ تفاصيل الأداء والفهارس في المستندات</a>
             </div>
@@ -672,8 +868,8 @@
         <div class="section-head-row">
           <div class="section-head">
             <span class="eyebrow" data-i18n="featEyebrow">قدرات متكاملة في تطبيق واحد</span>
-            <h2 class="section-title" data-i18n="featTitle">13 نوعاً متخصصاً من الملاحظات</h2>
-            <p class="section-sub" data-i18n="featSub">من التنظيم اليومي والمواعيد والخرائط إلى التحاليل البيئية والتجارب الحيوية والكروكي الهندسي والمقارنات متعددة العملات.</p>
+            <h2 class="section-title" data-i18n="featTitle">13 نوعاً متخصصاً من الملاحظات الكتابية</h2>
+            <p class="section-sub" data-i18n="featSub">إلى جانب الريلز وألبوم الصور والمستندات والراديو، يضم قلب البرنامج 13 نوعاً متخصصاً من التنظيم اليومي والمواعيد والخرائط إلى البيئة والتجارب الحيوية والكروكي الهندسي.</p>
           </div>
           <div id="note-filters" class="filter-bar">
             <button type="button" class="filter-tab is-active" data-filter="all" data-i18n="fAll">الكل (13)</button>
@@ -684,12 +880,12 @@
         <div id="notes-grid" class="notes-grid"></div>
         <div class="tools-strip">
           <strong style="font-size:0.86rem;" data-i18n="toolsTitle">أدوات مدمجة:</strong>
-          <span class="tool-chip" data-i18n="t0">التعليقات الصوتية والراديو</span>
-          <span class="tool-chip" data-i18n="t1">لوحة الأوامر Ctrl+K</span>
-          <span class="tool-chip" data-i18n="t2">محرك عملات (مرجع USD)</span>
-          <span class="tool-chip" data-i18n="t3">محوّل وحدات شامل</span>
-          <span class="tool-chip" data-i18n="t4">تصدير متدفق JSON / CSV</span>
-          <span class="tool-chip" data-i18n="t5">بحث النص والصور</span>
+          <span class="tool-chip" data-i18n="t0">ريلز 8 ثوانٍ وماسح مستندات</span>
+          <span class="tool-chip" data-i18n="t1">راديو بعلامات ثوانٍ</span>
+          <span class="tool-chip" data-i18n="t2">مزامنة USB وWi-Fi</span>
+          <span class="tool-chip" data-i18n="t3">لوحة الأوامر Ctrl+K</span>
+          <span class="tool-chip" data-i18n="t4">محرك عملات ومحوّل وحدات</span>
+          <span class="tool-chip" data-i18n="t5">تصدير JSON / CSV</span>
         </div>
       </div>
     </section>
@@ -700,14 +896,15 @@
         <div class="section-head">
           <span class="eyebrow" data-i18n="dlEyebrow">حزم رسمية مجانية 100%</span>
           <h2 class="section-title" data-i18n="dlTitle">تحميل MOUSSAHAMDI Notebook</h2>
-          <p class="section-sub" data-i18n="dlSub">تتزامن روابط التحميل وأحجام الملفات تلقائياً مع أحدث إصدار منشور على GitHub Releases فور صدوره.</p>
+          <p class="section-sub" data-i18n="dlSub">حزم سطح المكتب (Windows / Linux / macOS) متزامنة مع GitHub Releases، بالإضافة إلى إصدار الموبايل 1.2.0 المتوافق مع Android وHuawei AppGallery.</p>
         </div>
 
         <div class="downloads-panel">
           <div class="downloads-meta">
             <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
-              <span><strong data-i18n="dlVerLabel">أحدث حزمة جاهزة للتحميل:</strong> <span id="dl-ver" class="badge-gold mono">1.3.0 Gold</span></span>
-              <span><strong data-i18n="dlDateLabel">تاريخ النشر:</strong> <span id="dl-date" class="mono">2026-12-09</span></span>
+              <span><strong data-i18n="dlVerLabel">إصدار سطح المكتب:</strong> <span id="dl-ver" class="badge-gold mono">1.8.5 Gold</span></span>
+              <span><strong data-i18n="dlMobLabel">إصدار الموبايل:</strong> <span class="badge-emerald mono">1.2.0 · AppGallery</span></span>
+              <span><strong data-i18n="dlDateLabel">التحديث:</strong> <span id="dl-date" class="mono">2026-12-18</span></span>
             </div>
             <span id="dl-sync" style="color:var(--emerald);font-weight:700;font-size:0.82rem;"></span>
           </div>
@@ -715,18 +912,22 @@
             <button type="button" class="os-tab is-active" data-os="windows">Windows (x64)</button>
             <button type="button" class="os-tab" data-os="linux">Linux</button>
             <button type="button" class="os-tab" data-os="macos">macOS</button>
+            <button type="button" class="os-tab" data-os="android">Android / Huawei</button>
           </div>
           <div id="dl-list" class="downloads-list"></div>
           <div class="dl-foot">
-            <button id="open-sha" type="button" class="btn btn-secondary btn-sm" data-i18n="shaBtn">التحقق الأمني SHA-256</button>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button id="open-sha" type="button" class="btn btn-secondary btn-sm" data-i18n="shaBtn">التحقق الأمني SHA-256</button>
+              <a class="btn btn-secondary btn-sm" href="/privacy-policy.html" data-i18n="privacyBtn">سياسة الخصوصية (AppGallery)</a>
+            </div>
             <a class="btn btn-ghost btn-sm" href="https://github.com/moussahamdi/moussahamdi-notebook/releases" target="_blank" rel="noopener" data-i18n="allRel">كل الإصدارات على GitHub ↗</a>
           </div>
         </div>
 
         <div class="docs-callout">
           <div>
-            <h3 data-i18n="docsCtaTitle">تحتاج دليلاً مفصّلاً للتثبيت، الاختصارات، أو خيارات سطر الأوامر؟</h3>
-            <p data-i18n="docsCtaDesc">تصفّح مركز المستندات الرسمي الكامل: شرح خطوة بخطوة للتثبيت، الصوت والراديو، الأنواع الـ 13، فحص SHA-256، والنسخ الاحتياطي.</p>
+            <h3 data-i18n="docsCtaTitle">تحتاج دليلاً مفصّلاً للتثبيت، الريلز، المزامنة، أو خيارات سطر الأوامر؟</h3>
+            <p data-i18n="docsCtaDesc">تصفّح مركز المستندات الرسمي الكامل: شرح خطوة بخطوة لسطح المكتب 1.8.5 Gold والموبايل 1.2.0، التنسيقات الأربعة، الراديو بعلامات الثواني، المزامنة عبر USB/Wi-Fi، والنسخ الاحتياطي.</p>
           </div>
           <a class="btn btn-primary" href="/notebook/docs/" data-i18n="docsCtaBtn">فتح مركز المستندات ←</a>
         </div>
@@ -740,6 +941,7 @@
       <div class="footer-links">
         <a href="/" data-i18n="navHome">الرئيسية</a>
         <a href="/notebook/docs/" data-i18n="navDocs">المستندات</a>
+        <a href="/privacy-policy.html" data-i18n="navPrivacy">سياسة الخصوصية</a>
         <a href="https://forest.moussahamdi.com" target="_blank" rel="noopener" data-i18n="footForest">الأشجار والغابات</a>
         <a href="https://blog.moussahamdi.com" target="_blank" rel="noopener" data-i18n="footBlog">المدونة</a>
         <a href="https://www.tiktok.com/@moussa.h.elsheikh" target="_blank" rel="noopener">TikTok</a>
@@ -758,7 +960,7 @@
       </div>
       <div id="sha-list" class="modal-body"></div>
       <div class="modal-foot">
-        <a id="sha-raw" class="btn btn-secondary btn-sm" href="https://github.com/moussahamdi/moussahamdi-notebook/releases/download/v1.3.0-gold/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt ↗</a>
+        <a id="sha-raw" class="btn btn-secondary btn-sm" href="https://github.com/moussahamdi/moussahamdi-notebook/releases" target="_blank" rel="noopener">SHA256SUMS.txt ↗</a>
         <button id="close-sha-2" type="button" class="btn btn-primary btn-sm" data-i18n="close">إغلاق</button>
       </div>
     </div>
@@ -788,29 +990,29 @@
 
     const SHOTS = [
       {
-        src: `${RAW_SHOTS}/01_splash_screen.jpg`,
-        title: { ar: "شاشة الترحيب الرسمية — 1.5.0 Gold", en: "Official Splash Screen — 1.5.0 Gold", fr: "Écran d'accueil — 1.5.0 Gold", es: "Pantalla de inicio — 1.5.0 Gold", de: "Startbildschirm — 1.5.0 Gold", it: "Schermata iniziale — 1.5.0 Gold" },
-        desc: { ar: "هوية الزمردي والذهبي عالية الدقة لشاشة الإقلاع السريع في الإصدار 1.5.0 Gold.", en: "High-resolution emerald & gold splash screen introducing the 1.5.0 Gold launch.", fr: "Écran de démarrage émeraude et or haute résolution de la version 1.5.0 Gold.", es: "Pantalla de arranque en esmeralda y oro de la edición 1.5.0 Gold.", de: "Hochauflösender Startbildschirm in Smaragd & Gold für Version 1.5.0 Gold.", it: "Schermata di avvio ad alta risoluzione in smeraldo e oro per la 1.5.0 Gold." }
+        src: "/notebook/assets/splash_cover.png",
+        title: { ar: "الهوية البصرية الجديدة — 1.8.5 Gold & Mobile 1.2.0", en: "New Visual Identity — 1.8.5 Gold & Mobile 1.2.0", fr: "Nouvelle identité visuelle — 1.8.5 Gold & Mobile 1.2.0", es: "Nueva identidad visual — 1.8.5 Gold y Mobile 1.2.0", de: "Neue visuelle Identität — 1.8.5 Gold & Mobile 1.2.0", it: "Nuova identità visiva — 1.8.5 Gold e Mobile 1.2.0" },
+        desc: { ar: "الشعار الأصلي بخلفية بيضاء ناصعة وألوان الطيف السبعة مع 4 تنسيقات مريحة للعين (الأبيض، الأحمر الدافئ، البني ورق قديم، الأسود).", en: "The original emblem recolored on pure white with the 7 spectrum colors alongside 4 eye-comfort themes (White, Warm Red, Antique Paper Brown, Black).", fr: "L'emblème d'origine sur fond blanc pur aux 7 couleurs du spectre avec 4 thèmes reposants.", es: "El emblema original sobre blanco puro con los 7 colores del espectro y 4 temas cómodos para la vista.", de: "Das Original-Emblem auf reinem Weiß in den 7 Spektralfarben mit 4 augenschonenden Themes.", it: "L'emblema originale su bianco puro nei 7 colori dello spettro con 4 temi riposanti." }
       },
       {
         src: `${RAW_SHOTS}/02_home_collapsible_sections.png`,
         title: { ar: "الواجهة الرئيسية، الأقسام القابلة للطي، والتبويبات الجانبية", en: "Home View, Multi-Collapsible Sections & Persistent Tabs", fr: "Accueil, sections pliables & onglets persistants", es: "Inicio, secciones plegables y pestañas permanentes", de: "Startansicht, einklappbare Bereiche & dauerhafte Tabs", it: "Home, sezioni richiudibili e schede persistenti" },
-        desc: { ar: "طيّ مستقل لعدة أقسام في آنٍ واحد مع حفظ التبويبات المفتوحة تلقائياً وبحث فوري في شريط العنوان.", en: "Collapse multiple categories independently with browser-style vertical tabs saved automatically across restarts.", fr: "Repliez plusieurs sections indépendamment avec onglets verticaux sauvegardés automatiquement.", es: "Pliega varias categorías con pestañas verticales guardadas automáticamente al reiniciar.", de: "Mehrere Kategorien unabhängig einklappen mit automatisch gespeicherten vertikalen Tabs.", it: "Comprimi più categorie con schede verticali salvate automaticamente tra le sessioni." }
+        desc: { ar: "في الإصدار 1.8.5 Gold تم تقليص قائمة التبويبات الجانبية لأيقونات فقط مع إبراز أزرار الإضافة وشريط المحاور الأربعة (المكتوبة ← الصور ← الفيديوهات ← الراديو).", en: "In 1.8.5 Gold, the tabs sidebar is compacted to icons-only with prominent Add actions and the 4-hub bar (Notes → Photos → Videos → Radio).", fr: "En 1.8.5 Gold, la barre d'onglets passe en icônes seules avec boutons d'ajout mis en avant et barre des 4 pôles.", es: "En 1.8.5 Gold la barra lateral usa solo iconos, botones de añadir destacados y barra de 4 módulos.", de: "In 1.8.5 Gold ist die Tab-Leiste kompakt als reine Symbolleiste gestaltet mit 4-Hub-Navigation.", it: "In 1.8.5 Gold la barra laterale è compatta a sole icone con barra dei 4 hub principali." }
       },
       {
         src: `${RAW_SHOTS}/03_titlebar_favorites_tabs.png`,
-        title: { ar: "شريط العنوان المميز وقوائم المفضلة المتداخلة", en: "Branded Title Bar & Nested Favorites", fr: "Barre de titre & favoris imbriqués", es: "Barra de título y favoritos anidados", de: "Titelleiste & verschachtelte Favoriten", it: "Barra del titolo e preferiti nidificati" },
-        desc: { ar: "إنشاء مجلدات وصفحات مفضلة متداخلة والوصول السريع للراديو والتقويم والملاحظة الجديدة من الشريط العلوي.", en: "Create nested favorite folders and pages with one-click access to radio, calendar, and new notes.", fr: "Créez des dossiers et pages de favoris avec accès rapide à la radio et au calendrier.", es: "Crea carpetas y páginas favoritas con acceso directo a radio, calendario y notas.", de: "Erstellen Sie verschachtelte Favoritenordner mit Schnellzugriff auf Radio und Kalender.", it: "Crea cartelle e pagine preferite con accesso rapido a radio, calendario e nuove note." }
+        title: { ar: "شريط العنوان وقوائم المفضلة المتداخلة", en: "Branded Title Bar & Nested Favorites", fr: "Barre de titre & favoris imbriqués", es: "Barra de título y favoritos anidados", de: "Titelleiste & verschachtelte Favoriten", it: "Barra del titolo e preferiti nidificati" },
+        desc: { ar: "مجلدات وصفحات مفضلة متداخلة والوصول السريع للتقويم والبحث الفوري وتبديل التنسيقات الأربعة مباشرة من الواجهة.", en: "Nested favorite folders & pages with quick access to calendar, instant search, and live 4-theme switching.", fr: "Dossiers favoris imbriqués, accès rapide au calendrier, recherche instantanée et 4 thèmes.", es: "Carpetas favoritas anidadas, calendario, búsqueda instantánea y selector de 4 temas.", de: "Verschachtelte Favoritenordner, Kalender, Sofortsuche und direkter 4-Theme-Wechsel.", it: "Cartelle preferite nidificate, calendario, ricerca istantanea e selettore 4 temi." }
       },
       {
         src: `${RAW_SHOTS}/04_search_engine_200k.png`,
         title: { ar: "محرك البحث الفوري عبر 200,000+ ملاحظة", en: "Instant SQL Search across 200,000+ Notes", fr: "Moteur de recherche SQL sur 200 000+ notes", es: "Buscador SQL instantáneo en 200.000+ notas", de: "Sofortsuche über 200.000+ Notizen", it: "Ricerca SQL istantanea su 200.000+ note" },
-        desc: { ar: "استرجاع 15,384 نتيجة خلال أجزاء من الثانية بفضل الفهارس الـ 31 مع تبديل مباشر بين البحث النصي وبحث الصور.", en: "Returns 15,384 matches in fractions of a second via 31 SQLite indexes, with text and image search tabs.", fr: "15 384 résultats en une fraction de seconde grâce aux 31 index SQLite (texte et images).", es: "15.384 coincidencias en fracciones de segundo gracias a los 31 índices SQLite.", de: "15.384 Treffer in Sekundenbruchteilen dank 31 SQLite-Indizes (Text- & Bildsuche).", it: "15.384 risultati in frazioni di secondo grazie ai 31 indici SQLite (testo e immagini)." }
+        desc: { ar: "استرجاع آلاف النتائج خلال أجزاء من الثانية بفضل 31 فهرساً، مع البحث في الخصائص البصرية للصور والفيديوهات وجهات الاتصال.", en: "Sub-second results via 31 SQLite indexes, now supporting visual properties on photos/reels and linked contacts.", fr: "Résultats en une fraction de seconde grâce aux 31 index SQLite (texte, photos et vidéos).", es: "Resultados en fracciones de segundo mediante 31 índices SQLite (texto, fotos y reels).", de: "Ergebnisse in Sekundenbruchteilen über 31 SQLite-Indizes (Text, Fotos & Reels).", it: "Risultati in frazioni di secondo con 31 indici SQLite (testo, foto e reels)." }
       },
       {
         src: `${RAW_SHOTS}/05_calendar_month_view.png`,
         title: { ar: "التقويم والمواعيد — العرض الشهري (RTL)", en: "6-View Calendar — Month View (RTL)", fr: "Calendrier 6 vues — Vue mois", es: "Calendario 6 vistas — Vista mensual", de: "6-Ansichten-Kalender — Monatsansicht", it: "Calendario 6 viste — Vista mensile" },
-        desc: { ar: "عرض شهري واضح مع عدّاد المواعيد اليومي ودعم كامل لاتجاه اللغة العربية والتنقل الفوري.", en: "Clean monthly overview showing daily event counters and full native RTL/LTR calendar direction.", fr: "Vue mensuelle claire avec compteur quotidien d'événements et support RTL/LTR.", es: "Vista mensual clara con contador diario de citas y dirección RTL/LTR nativa.", de: "Klare Monatsübersicht mit täglichem Terminzähler und nativer RTL/LTR-Ausrichtung.", it: "Vista mensile chiara con contatore giornaliero e supporto nativo RTL/LTR." }
+        desc: { ar: "عرض شهري واضح مع عدّاد المواعيد اليومي ودعم أصيل لـ 10 لغات بين RTL وLTR.", en: "Clean monthly overview with daily counters and native RTL/LTR support across 10 languages.", fr: "Vue mensuelle claire avec compteur quotidien et support natif de 10 langues.", es: "Vista mensual con contador diario y soporte nativo RTL/LTR en 10 idiomas.", de: "Klare Monatsübersicht mit Terminzähler und nativer Unterstützung für 10 Sprachen.", it: "Vista mensile chiara con contatore giornaliero e supporto nativo per 10 lingue." }
       },
       {
         src: `${RAW_SHOTS}/06_calendar_twoweek_view.png`,
@@ -833,31 +1035,53 @@
       { code: "it", label: "Italiano", dir: "ltr" },
     ];
 
+    const MOBILE_ASSETS = [
+      {
+        k: "andHuawei",
+        name: "MOUSSAHAMDI-Notebook-Mobile-1.2.0-AppGallery.aab / Universal.apk",
+        mb: 64.0,
+        badge: "Huawei AppGallery · Zero GMS",
+        rec: true,
+        url: "https://github.com/moussahamdi/moussahamdi-notebook-mobile/releases",
+        sha: null
+      },
+      {
+        k: "andApk",
+        name: "MOUSSAHAMDI-Notebook-Mobile-1.2.0-Universal.apk (arm64-v8a / armeabi-v7a / x86_64)",
+        mb: 64.0,
+        badge: "Android APK · API 36",
+        rec: false,
+        url: "https://github.com/moussahamdi/moussahamdi-notebook-mobile/releases",
+        sha: null
+      }
+    ];
+
     const FALLBACK = {
-      version: "1.3.0 Gold",
-      date: "2026-12-09",
-      sumsUrl: "https://github.com/moussahamdi/moussahamdi-notebook/releases/download/v1.3.0-gold/SHA256SUMS.txt",
+      version: "1.8.5 Gold",
+      date: "2026-12-18",
+      sumsUrl: "https://github.com/moussahamdi/moussahamdi-notebook/releases",
       assets: {
         windows: [
-          { k:"winSetup", name:"MOUSSAHAMDI-Notebook-1.3.0-Gold-Setup-Windows-x64.exe", mb:37.5, badge:"EXE", rec:true, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases/download/v1.3.0-gold/MOUSSAHAMDI-Notebook-1.3.0-Gold-Setup-Windows-x64.exe", sha:"bf7a2bbbbe7f0dd028593133c1ad0ee720159254a482d248e65d473f6e783d42" },
-          { k:"winPort", name:"MOUSSAHAMDI-Notebook-1.3.0-Gold-Windows-x64-Portable.zip", mb:50.7, badge:"ZIP", rec:false, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases/download/v1.3.0-gold/MOUSSAHAMDI-Notebook-1.3.0-Gold-Windows-x64-Portable.zip", sha:"21b9d3d91ef4fc6e93a987f08cb854dbe94dafedb8231446f8cd9288b6b191a1" }
+          { k:"winSetup", name:"MOUSSAHAMDI-Notebook-1.8.5-Gold-Setup-Windows-x64.exe", mb:41.0, badge:"EXE", rec:true, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases", sha:null },
+          { k:"winPort", name:"MOUSSAHAMDI-Notebook-1.8.5-Gold-Windows-x64-Portable.zip", mb:54.0, badge:"ZIP", rec:false, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases", sha:null }
         ],
         linux: [
-          { k:"linApp", name:"MOUSSAHAMDI-Notebook-1.3.0-Gold-Linux-x86_64.AppImage", mb:87.3, badge:"AppImage", rec:true, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases/download/v1.3.0-gold/MOUSSAHAMDI-Notebook-1.3.0-Gold-Linux-x86_64.AppImage", sha:"2cb7b9ed1ff8a12be15b93ca91fcbc42e0b9889a79e03ec1c6692f567b612b02" },
-          { k:"linDeb", name:"MOUSSAHAMDI-Notebook-1.3.0-Gold-Linux-amd64.deb", mb:67.6, badge:"DEB", rec:false, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases/download/v1.3.0-gold/MOUSSAHAMDI-Notebook-1.3.0-Gold-Linux-amd64.deb", sha:"5cd7baf82acc26f5a85d7d7e3916cbc382b49921ed40c2475affad2838fca00f" },
-          { k:"linRpm", name:"MOUSSAHAMDI-Notebook-1.3.0-Gold-Linux-x86_64.rpm", mb:72.3, badge:"RPM", rec:false, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases/download/v1.3.0-gold/MOUSSAHAMDI-Notebook-1.3.0-Gold-Linux-x86_64.rpm", sha:"05d9ad1472a7b18aa219cb221a3be52aec6da252f03fc4032c7b7fdd82388cf6" },
-          { k:"linTar", name:"MOUSSAHAMDI-Notebook-1.3.0-Gold-Linux-x86_64.tar.gz", mb:86.9, badge:"TAR.GZ", rec:false, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases/download/v1.3.0-gold/MOUSSAHAMDI-Notebook-1.3.0-Gold-Linux-x86_64.tar.gz", sha:"79e043fa99219759ab4fc28be9206b2eb8c9965a43ba1f704fe29e76cb98b087" }
+          { k:"linApp", name:"MOUSSAHAMDI-Notebook-1.8.5-Gold-Linux-x86_64.AppImage", mb:88.0, badge:"AppImage", rec:true, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases", sha:null },
+          { k:"linDeb", name:"MOUSSAHAMDI-Notebook-1.8.5-Gold-Linux-amd64.deb", mb:68.0, badge:"DEB", rec:false, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases", sha:null },
+          { k:"linRpm", name:"MOUSSAHAMDI-Notebook-1.8.5-Gold-Linux-x86_64.rpm", mb:73.0, badge:"RPM", rec:false, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases", sha:null },
+          { k:"linTar", name:"MOUSSAHAMDI-Notebook-1.8.5-Gold-Linux-x86_64.tar.gz", mb:87.0, badge:"TAR.GZ", rec:false, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases", sha:null }
         ],
         macos: [
-          { k:"macArm", name:"MOUSSAHAMDI-Notebook-1.3.0-Gold-macOS-arm64.dmg", mb:48.1, badge:"Apple Silicon", rec:true, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases/download/v1.3.0-gold/MOUSSAHAMDI-Notebook-1.3.0-Gold-macOS-arm64.dmg", sha:"a39f0b6e0afe9b74d592733d990f7ce4b503d62758aa9612507ba129c1eb02db" },
-          { k:"macInt", name:"MOUSSAHAMDI-Notebook-1.3.0-Gold-macOS-x86_64.dmg", mb:52.2, badge:"Intel x64", rec:false, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases/download/v1.3.0-gold/MOUSSAHAMDI-Notebook-1.3.0-Gold-macOS-x86_64.dmg", sha:"1dc851120ea40881a15e628bc8d021ae2cf4193933fed76831898ef9ca73dee8" }
-        ]
+          { k:"macArm", name:"MOUSSAHAMDI-Notebook-1.8.5-Gold-macOS-arm64.dmg", mb:49.0, badge:"Apple Silicon", rec:true, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases", sha:null },
+          { k:"macInt", name:"MOUSSAHAMDI-Notebook-1.8.5-Gold-macOS-x86_64.dmg", mb:53.0, badge:"Intel x64", rec:false, url:"https://github.com/moussahamdi/moussahamdi-notebook/releases", sha:null }
+        ],
+        android: MOBILE_ASSETS
       }
     };
 
     const NOTES = [
       { g:"core", t:{ar:"الملاحظات البسيطة",en:"Simple Notes",fr:"Notes simples",es:"Notas simples",de:"Einfache Notizen",it:"Note semplici"}, d:{ar:"موضوعات منظمة بأسلوب المنتديات مع تعليقات نصية وصوتية ومرفقات صور ووسوم #.",en:"Forum-style topics with text & voice comments, images, and #hashtags.",fr:"Sujets façon forum avec commentaires texte/audio, images et #hashtags.",es:"Temas estilo foro con comentarios de texto y voz, imágenes y #hashtags.",de:"Forenthemen mit Text- & Sprachkommentaren, Bildern und #Hashtags.",it:"Argomenti in stile forum con commenti testo/voce, immagini e #hashtag."} },
-      { g:"core", t:{ar:"جهات الاتصال",en:"Contacts",fr:"Contacts",es:"Contactos",de:"Kontakte",it:"Contatti"}, d:{ar:"هواتف متعددة، عناوين، روابط ومواقع مرتبطة بكل شخص أو جهة عمل.",en:"Multiple phones, addresses, links, and locations per contact.",fr:"Numéros multiples, adresses, liens et lieux par contact.",es:"Múltiples teléfonos, direcciones y ubicaciones por contacto.",de:"Mehrere Nummern, Adressen und Standorte pro Kontakt.",it:"Numeri multipli, indirizzi e posizioni per contatto."} },
+      { g:"core", t:{ar:"جهات الاتصال والذكريات",en:"Contacts & Memories",fr:"Contacts & Souvenirs",es:"Contactos y Recuerdos",de:"Kontakte & Erinnerungen",it:"Contatti e Ricordi"}, d:{ar:"هواتف متعددة، عناوين، مواقع، مع ربط الأشخاص بالصور ومقاطع الريلز كذكريات قابلة للبحث.",en:"Multiple phones, addresses, and locations — now linkable directly to photos & 8s video reels.",fr:"Numéros, adresses et lieux — désormais reliés aux photos et reels 8s.",es:"Teléfonos, direcciones y lugares — ahora vinculables a fotos y reels de 8s.",de:"Nummern, Adressen und Orte — jetzt direkt mit Fotos & 8s-Reels verknüpfbar.",it:"Numeri, indirizzi e luoghi — ora collegabili a foto e reels di 8s."} },
       { g:"core", t:{ar:"المواقع والخرائط التفاعلية",en:"Locations & Maps",fr:"Lieux & Cartes",es:"Ubicaciones y Mapas",de:"Standorte & Karten",it:"Posizioni e Mappe"}, d:{ar:"رسم نقاط ومسارات ومضلعات على الخريطة مع حساب المساحات والمسافات بدقة.",en:"Plot points, paths, and polygons with distance and area calculations.",fr:"Tracez points, trajets et polygones avec calcul de surfaces.",es:"Puntos, rutas y polígonos con cálculo de distancias y áreas.",de:"Punkte, Pfade und Polygone mit Flächenberechnung.",it:"Punti, percorsi e poligoni con calcolo di distanze e aree."} },
       { g:"core", t:{ar:"الروابط المرجعية",en:"Bookmarks",fr:"Signets",es:"Marcadores",de:"Lesezeichen",it:"Segnalibri"}, d:{ar:"أرشفة الروابط المهمة بتصنيفات واضحة وبحث فوري دون تشتت المتصفح.",en:"Archive web resources with clear categories and fast filtering.",fr:"Archivez vos liens clés par catégories.",es:"Archiva enlaces clave con filtros rápidos.",de:"Wichtige Links sauber archivieren.",it:"Archivia risorse web con categorie e filtri."} },
       { g:"core", t:{ar:"الاقتباسات والمراجع",en:"Citations",fr:"Citations",es:"Citas y Referencias",de:"Zitate & Quellen",it:"Citazioni"}, d:{ar:"توثيق الكتب والأوراق البحثية والمؤلفين وأرقام الصفحات لمرجعية دقيقة.",en:"Document books, papers, authors, and page numbers.",fr:"Documentez livres, articles, auteurs et pages.",es:"Documenta libros, artículos, autores y páginas.",de:"Bücher, Artikel, Autoren und Seiten dokumentieren.",it:"Documenta libri, articoli, autori e pagine."} },
@@ -867,190 +1091,227 @@
       { g:"spec", t:{ar:"المنتجات وتاريخ الأسعار",en:"Products & Prices",fr:"Produits & Prix",es:"Productos y Precios",de:"Produkte & Preise",it:"Prodotti e Prezzi"}, d:{ar:"تتبع المواصفات والموردين ونسبة تغيّر الأسعار عبر الزمن.",en:"Track specs, suppliers, and historical price % changes.",fr:"Spécifications et évolution historique des prix.",es:"Especificaciones y variación histórica de precios.",de:"Spezifikationen und Preisverlauf in Prozent.",it:"Specifiche e andamento storico dei prezzi."} },
       { g:"spec", t:{ar:"المقارنات متعددة العملات",en:"Comparisons",fr:"Comparaisons",es:"Comparaciones",de:"Währungsvergleiche",it:"Confronti multivaluta"}, d:{ar:"مقارنة البدائل بعملات متعددة عبر مرجع USD لتحديد الخيار الأوفر.",en:"Compare options across currencies via USD reference engine.",fr:"Comparez plusieurs options en devises différentes.",es:"Compara opciones en distintas monedas sobre base USD.",de:"Optionen über Währungen hinweg vergleichen.",it:"Confronta opzioni in valute diverse su base USD."} },
       { g:"spec", t:{ar:"البيئة والطقس والتربة",en:"Environment",fr:"Environnement",es:"Ambiente y Clima",de:"Umwelt & Wetter",it:"Ambiente e Meteo"}, d:{ar:"جلب الطقس (Open-Meteo)، تحاليل مياه الري وتقييم صلاحيتها، وقياسات التربة.",en:"Open-Meteo weather, irrigation water rating, and soil analysis.",fr:"Météo Open-Meteo, eau d'irrigation et analyses de sol.",es:"Clima Open-Meteo, agua de riego y análisis de suelo.",de:"Open-Meteo-Wetter, Bewässerungs- und Bodenanalysen.",it:"Meteo Open-Meteo, acque irrigue e analisi del suolo."} },
-      { g:"spec", t:{ar:"التجارب الحيوية والقوالب",en:"Bio Experiments",fr:"Expériences bio",es:"Experimentos bio",de:"Bio-Experimente",it:"Esperimenti bio"}, d:{ar:"قوالب قياس قابلة للحفظ مع إحصاءات تلقائية (العدد، المتوسط، الأدنى، الأعلى).",en:"Reusable measurement templates with instant descriptive stats.",fr:"Modèles de mesures avec statistiques automatiques.",es:"Plantillas de medición con estadísticas automáticas.",de:"Messvorlagen mit automatischer Statistik.",it:"Modelli di misura con statistiche automatiche."} },
+      { g:"spec", t:{ar:"التجارب الحيوية والقوالب",en:"Bio Experiments",fr:"Expériences bio",es:"Experimentos bio",de:"Bio-Experimente",it:"Esperimenti bio"}, d:{ar:"قوالب قياس قابلة للحفظ مع إحصاءات تلقائية (العدد، المتوسط، الأدنى، الأعلى).",en:"Reusable measurement templates with instant descriptive stats.",fr:"Modèles de mesures avec statistiques automatiques.",es:"Plantillas de medición con estadísticas automatiques.",de:"Messvorlagen mit automatischer Statistik.",it:"Modelli di misura con statistiche automatiche."} },
       { g:"spec", t:{ar:"الكروكي الهندسي 2D/3D",en:"2D/3D Sketches",fr:"Croquis 2D/3D",es:"Bocetos 2D/3D",de:"2D/3D-Skizzen",it:"Schizzi 2D/3D"}, d:{ar:"لوحة رسم 2D بمقياس رسم وحساب المساحة والحجم للأشكال الهندسية 3D.",en:"Scaled 2D canvas with automatic area and 3D volume calculators.",fr:"Dessin 2D à l'échelle et calcul de volumes 3D.",es:"Dibujo 2D a escala y cálculo de áreas y volúmenes 3D.",de:"Maßstabsgetreue 2D-Fläche mit 3D-Volumenrechner.",it:"Disegno 2D in scala con calcolo aree e volumi 3D."} }
     ];
 
     const MSG = {
       ar: {
-        title: "MOUSSAHAMDI Notebook 1.5.0 Gold — التحميل الرسمي والمستندات | www.moussahamdi.com",
-        navHome:"الرئيسية", navNew:"الجديد في 1.5.0", navShots:"لقطات الشاشة", navFeatures:"الأنواع الـ 13", navDownloads:"التحميل", navDocs:"المستندات",
-        heroTitle:"مفكرتك الذكية بأسلوب المنتديات — الآن بالصوت النقي والراديو والتبويبات الدائمة",
-        heroLead:"الإصدار الذهبي 1.5.0 يجمع 13 نوع ملاحظات متخصصاً، تسجيل صوتي نقي PCM مع مشغّل راديو متسلسل، تبويبات جانبية تُحفظ تلقائياً، وبحث فوري على مئات الآلاف وملايين الملاحظات — مجاني ومحلي 100%.",
+        title: "MOUSSAHAMDI Notebook 1.8.5 Gold & Mobile 1.2.0 — التحميل الرسمي والمستندات | www.moussahamdi.com",
+        navHome:"الرئيسية", navNew:"الجديد في 1.8.5", navShots:"لقطات الشاشة", navFeatures:"الأنواع الـ 13", navDownloads:"التحميل", navDocs:"المستندات", navPrivacy:"سياسة الخصوصية",
+        heroTitle:"منظومة ملاحظات شاملة لسطح المكتب والموبايل — ريلز 8 ثوانٍ، ماسح مستندات، وراديو بعلامات ثوانٍ",
+        heroLead:"الإصدار 1.8.5 Gold لسطح المكتب و1.2.0 للموبايل (Android وHuawei AppGallery): هوية بصرية جديدة بخلفية بيضاء وألوان الطيف السبعة، 4 تنسيقات مريحة للعين، 10 لغات، 13 نوع ملاحظات، ومزامنة محلية عبر USB وWi-Fi — مجاني ومحلي 100%.",
         heroDlOS:"تحميل مجاني لنظام {os}", heroDlFallback:"تحميل مجاني الآن", heroDocsBtn:"دليل الاستخدام والمستندات", heroGithub:"المصدر على GitHub ↗",
-        trust1:"مجاني 100% — بلا اشتراكات أو إعلانات", trust2:"يعمل محلياً بالكامل (SQLite WAL)", trust3:"حزم موثّقة ببصمة SHA-256",
-        stHome:"الواجهة والتبويبات", stSplash:"شاشة الترحيب 1.5.0", stFav:"المفضلة والشريط", stSearch:"بحث 200K+ ملاحظة", stCal:"التقويم (6 عروض)", zoomBtn:"تكبير ⤢",
-        s0:"الإصدار الذهبي الأحدث", s1:"نوع ملاحظات متخصص", s4:"بحث على 200K–1M ملاحظة", s2:"لغات بدعم RTL/LTR", s3:"سمة متوافقة مع WCAG",
-        newEyebrow:"قفزة نوعية في 1.5.0 Gold", newTitle:"ما الجديد في الإصدار 1.5.0 Gold؟", newSub:"ترقية هندسية شاملة تركّز على نقاء الصوت الميداني، مشغّل الراديو الموثوق، حفظ جلسات التبويبات، ومساحة عمل أوسع وأكثر هدوءاً.",
-        n1Title:"تسجيل صوتي نقي خالٍ من الشوشرة", n1Desc:"التقاط PCM مباشر بالتردد الأصلي للجهاز مع مخزن مؤقت مضاد للتقطيع (250ms) ومعالجة تنقية مدمجة: إزالة DC، مرشح 85Hz لإزالة طنين المراوح والكهرباء، كبح تكيّفي ناعم للضوضاء، وتطبيع صوتي متوازن.",
-        n2Title:"مشغّل الراديو الصوتي المتسلسل", n2Desc:"شريط راديو متجاوب من سطرين يستعرض ملاحظاتك الصوتية من الأحدث للأقدم، مع قائمة تشغيل سريعة (📋)، شريط تقديم/ترجيع، إيقاف تلقائي عند بدء الكتابة، وتخطي تلقائي للملفات التالفة ودعم PipeWire.",
-        n3Title:"تبويبات جانبية دائمة وطيّ متعدد للأقسام", n3Desc:"يُحفظ كل تبويب مفتوح والتبويب النشط وفلاتر كل قسم تلقائياً في قاعدة البيانات وتُستعاد فور إعادة الفتح. كما يمكنك طيّ أو توسيع عدة أقسام بحرية مع مساحة عمل أوسع ومسار سفلي نظيف.",
-        n4Title:"بحث شريط العنوان، المفضلة المتداخلة، والإحصائيات", n4Desc:"مربع بحث فوري بإكمال تلقائي وسط شريط العنوان الزمردي، مجلدات وصفحات مفضلة متداخلة، نقر مباشر على الهاشتاج #، نسخ متعدد للتعليقات، وتقرير إحصائيات إنشائي شامل لقاعدة معرفتك.",
-        shotsEyebrow:"لقطات حقيقية من الإصدار 1.5.0 Gold", shotsTitle:"شاهد البرنامج من الداخل", shotsSub:"لقطات فعلية من قاعدة بيانات تحتوي على أكثر من 200,000 ملاحظة. اضغط على أي لقطة لاستعراضها بالحجم الكامل.",
-        perfEyebrow:"أداء حقيقي على البيانات الضخمة", perfTitle:"مصمّم لمئات الآلاف وملايين الملاحظات دون بطء", perfSub:"بفضل وضع SQLite WAL، و31 فهرساً مخصصاً، والترقيم والتصفية والعدّ المباشر داخل SQL، تحوّلت أوقات الاستجابة على 200,000 ملاحظة من عشرات الثواني إلى أجزاء من الثانية.",
+        trust1:"مجاني 100% — بلا إعلانات أو اشتراكات", trust2:"محلي بالكامل (SQLite WAL + Zero GMS)", trust3:"مزامنة USB وWi-Fi بين الهاتف والحاسوب",
+        stSplash:"الهوية الجديدة 1.8.5", stHome:"الواجهة والتبويبات", stFav:"المفضلة والشريط", stSearch:"بحث 200K+ ملاحظة", stCal:"التقويم (6 عروض)", zoomBtn:"تكبير ⤢",
+        s0:"سطح المكتب والموبايل", s1:"نوع ملاحظات متخصص", s4:"بحث على 200K–1M ملاحظة", s2:"لغات بدعم RTL/LTR", s3:"تنسيقات مريحة للعين",
+        newEyebrow:"تطوير شامل · Desktop 1.8.5 Gold & Mobile 1.2.0", newTitle:"ما الجديد في 1.8.5 Gold وMobile 1.2.0؟", newSub:"تحوّل متكامل يجمع الملاحظات الكتابية ومقاطع الريلز (8 ثوانٍ) وألبوم الصور وماسح المستندات والراديو الصوتي بعلامات الثواني في قاعدة SQLite واحدة متزامنة وهوية بصرية ناصعة بألوان الطيف السبعة.",
+        n1Title:"مقاطع ريلز 8 ثوانٍ كملاحظات فيديو ذكية", n1Desc:"تُفتح أولاً في تطبيق الموبايل بتجربة تمرير عمودي تشبه تيك توك، وتتوفر في تبويب الفيديوهات بسطح المكتب: إعجاب تراكمي بحد أقصى مرة واحدة يومياً، احتساب المشاهدة حتى 5 مرات في اليوم، خصائص بصرية (لون الحائط أو السجادة)، وربط جهات الاتصال.",
+        n2Title:"ألبوم الصور وماسح المستندات والملاحظات اليدوية", n2Desc:"حوّل صور الكاميرا إلى مستندات واضحة تفيد الطلاب أو وثّق ملاحظاتك المكتوبة باليد وصنّفها لسهولة الاسترجاع. كل صورة هي ملاحظة كاملة تدعم كتابة خصائص بصرية دقيقة (مثل لون الزهرة في النبات) وربط الأشخاص كذكريات.",
+        n3Title:"الراديو الصوتي مع علامات الثواني والتعليق الدقيق", n3Desc:"سجّل ملاحظاتك الصوتية بنقاء PCM واستمع إليها كراديو متسلسل، مع إمكانية وضع علامات زمنية داخل ثواني المقطع الصوتي وكتابة تعليق لكل ثانية والقفز إليها بنقرة واحدة في الموبايل وسطح المكتب.",
+        n4Title:"هوية الطيف السبعة، 4 تنسيقات، وواجهة أوسع", n4Desc:"الشعار الأصلي نفسه بخلفية بيضاء وألوان الطيف السبعة، 4 تنسيقات فقط لراحة العين (الأبيض، الأحمر الدافئ، البني ورق قديم، الأسود)، إبراز أزرار الإضافة وتقليص قائمة التبويبات الجانبية لأيقونات فقط بسطح المكتب، وتوافق كامل مع Huawei AppGallery.",
+        pDeskTitle:"ترتيب المحاور في برنامج سطح المكتب", pDeskDesc:"تركيز كامل على الإنتاجية والكتابة، مع أزرار إضافة بارزة، قائمة تبويبات جانبية بأيقونات فقط، وإزالة الملاحظة الصوتية السريعة من الشريط العلوي.",
+        hubNotes:"1. الملاحظات المكتوبة", hubPhotos:"2. الصور والمستندات", hubVideos:"3. الفيديوهات (8s)", hubRadio:"4. الراديو",
+        pMobTitle:"ترتيب التبويبات الخمسة في تطبيق الموبايل", pMobDesc:"يفتح مباشرةً على مقاطع الريلز (8 ثوانٍ)، وتتوسط الملاحظات الكتابية الأيقونات الخمس كأساس للبرنامج، مع مزامنة محلية USB وWi-Fi ودعم Zero GMS لهواوي.",
+        mobReels:"1. الريلز (8s)", mobPhotos:"2. الصور", mobNotes:"3. الكتابية ★", mobRadio:"4. الراديو", mobTools:"5. الأدوات",
+        shotsEyebrow:"معرض اللقطات والهوية البصرية", shotsTitle:"شاهد البرنامج من الداخل", shotsSub:"شاشة الترحيب بالهوية البصرية الجديدة ولقطات حقيقية من قاعدة بيانات تحتوي على أكثر من 200,000 ملاحظة. اضغط على أي لقطة للتكبير.",
+        perfEyebrow:"أداء حقيقي على البيانات الضخمة", perfTitle:"مصمّم لمئات الآلاف وملايين الملاحظات دون بطء", perfSub:"بفضل وضع SQLite WAL، و31 فهرساً مخصصاً، والترقيم والتصفية والعدّ المباشر داخل SQL، تحوّلت أوقات الاستجابة على 200,000 ملاحظة من عشرات الثواني إلى أجزاء من الثانية مع نفس المخطط على الموبايل وسطح المكتب.",
         perfDocsLink:"اقرأ تفاصيل الأداء والفهارس في المستندات", pb1:"فتح النافذة والصفحة الرئيسية (200K ملاحظة)", pb2:"البحث النصي عبر 200,000+ ملاحظة (15,384 نتيجة)", pb3:"قبل الفهارس الـ 31 (مسح كامل للجدول في الذاكرة)",
-        featEyebrow:"قدرات متكاملة في تطبيق واحد", featTitle:"13 نوعاً متخصصاً من الملاحظات", featSub:"من التنظيم اليومي والمواعيد والخرائط إلى التحاليل البيئية والتجارب الحيوية والكروكي الهندسي والمقارنات متعددة العملات.",
+        featEyebrow:"قدرات متكاملة في تطبيق واحد", featTitle:"13 نوعاً متخصصاً من الملاحظات الكتابية", featSub:"إلى جانب الريلز وألبوم الصور والمستندات والراديو، يضم قلب البرنامج 13 نوعاً متخصصاً من التنظيم اليومي والمواعيد والخرائط إلى البيئة والتجارب الحيوية والكروكي الهندسي.",
         fAll:"الكل (13)", fCore:"التنظيم والمعرفة (7)", fSpec:"الهندسة والعلوم والأسعار (6)",
-        toolsTitle:"أدوات مدمجة:", t0:"التعليقات الصوتية والراديو", t1:"لوحة الأوامر Ctrl+K", t2:"محرك عملات (مرجع USD)", t3:"محوّل وحدات شامل", t4:"تصدير متدفق JSON / CSV", t5:"بحث النص والصور",
-        dlEyebrow:"حزم رسمية مجانية 100%", dlTitle:"تحميل MOUSSAHAMDI Notebook", dlSub:"تتزامن روابط التحميل وأحجام الملفات تلقائياً مع أحدث إصدار منشور على GitHub Releases فور صدوره.",
-        dlVerLabel:"أحدث حزمة جاهزة للتحميل:", dlDateLabel:"تاريخ النشر:", dlLive:"مرتبط مباشرة بإصدارات GitHub", dlFb:"آخر حزمة رسمية جاهزة للتحميل",
-        rec:"موصى به", dlBtn:"تحميل", shaBtn:"التحقق الأمني SHA-256", allRel:"كل الإصدارات على GitHub ↗",
+        toolsTitle:"أدوات مدمجة:", t0:"ريلز 8 ثوانٍ وماسح مستندات", t1:"راديو بعلامات ثوانٍ", t2:"مزامنة USB وWi-Fi", t3:"لوحة الأوامر Ctrl+K", t4:"محرك عملات ومحوّل وحدات", t5:"تصدير JSON / CSV",
+        dlEyebrow:"حزم رسمية مجانية 100%", dlTitle:"تحميل MOUSSAHAMDI Notebook", dlSub:"حزم سطح المكتب (Windows / Linux / macOS) متزامنة مع GitHub Releases، بالإضافة إلى إصدار الموبايل 1.2.0 المتوافق مع Android وHuawei AppGallery.",
+        dlVerLabel:"إصدار سطح المكتب:", dlMobLabel:"إصدار الموبايل:", dlDateLabel:"التحديث:", dlLive:"مرتبط مباشرة بإصدارات GitHub", dlFb:"أحدث إصدارات سطح المكتب والموبايل",
+        rec:"موصى به", dlBtn:"تحميل", shaBtn:"التحقق الأمني SHA-256", privacyBtn:"سياسة الخصوصية (AppGallery)", allRel:"كل الإصدارات على GitHub ↗",
         winSetup:"معالج التثبيت الرسمي (Windows x64)", winPort:"النسخة المحمولة بدون تثبيت (Portable)",
         linApp:"حزمة AppImage الشاملة", linDeb:"حزمة DEB (Ubuntu / Debian)", linRpm:"حزمة RPM (Fedora / openSUSE)", linTar:"أرشيف محمول TAR.GZ",
         macArm:"Apple Silicon (M1 / M2 / M3 / M4)", macInt:"Intel Mac (x86_64)",
-        docsCtaTitle:"تحتاج دليلاً مفصّلاً للتثبيت، الاختصارات، أو خيارات سطر الأوامر؟", docsCtaDesc:"تصفّح مركز المستندات الرسمي الكامل: شرح خطوة بخطوة للتثبيت، الصوت والراديو، الأنواع الـ 13، فحص SHA-256، والنسخ الاحتياطي.", docsCtaBtn:"فتح مركز المستندات ←",
+        andHuawei:"تطبيق الموبايل 1.2.0 — متوافق مع Huawei AppGallery وHarmonyOS (Zero GMS)", andApk:"حزمة Android الشاملة (APK — تعمل على جميع الهواتف)",
+        docsCtaTitle:"تحتاج دليلاً مفصّلاً للتثبيت، الريلز، المزامنة، أو خيارات سطر الأوامر؟", docsCtaDesc:"تصفّح مركز المستندات الرسمي الكامل: شرح خطوة بخطوة لسطح المكتب 1.8.5 Gold والموبايل 1.2.0، التنسيقات الأربعة، الراديو بعلامات الثواني، المزامنة عبر USB/Wi-Fi، والنسخ الاحتياطي.", docsCtaBtn:"فتح مركز المستندات ←",
         footForest:"الأشجار والغابات", footBlog:"المدونة", lic:"الترخيص المجاني", shaTitle:"بصمات التحقق الأمني (SHA-256)", copy:"نسخ", copied:"تم النسخ", close:"إغلاق",
         copyright:"© 2026 موسى حمدي — www.moussahamdi.com"
       },
       en: {
-        title: "MOUSSAHAMDI Notebook 1.5.0 Gold — Official Download & Docs | www.moussahamdi.com",
-        navHome:"Home", navNew:"What's New", navShots:"Screenshots", navFeatures:"13 Note Types", navDownloads:"Download", navDocs:"Docs",
-        heroTitle:"Your Smart Forum-Style Desktop Notebook — Now with Clean PCM Voice, Radio & Persistent Tabs",
-        heroLead:"Release 1.5.0 Gold unites 13 specialized note types, studio-clean PCM voice notes with a sequential audio radio player, persistent browser-style vertical tabs, and sub-second search over 200K–1M+ notes — 100% free & offline.",
+        title: "MOUSSAHAMDI Notebook 1.8.5 Gold & Mobile 1.2.0 — Official Download & Docs | www.moussahamdi.com",
+        navHome:"Home", navNew:"What's New", navShots:"Screenshots", navFeatures:"13 Note Types", navDownloads:"Download", navDocs:"Docs", navPrivacy:"Privacy Policy",
+        heroTitle:"Unified Offline Knowledge & Media Ecosystem — 8s Reels, Document Scanner & Timestamped Radio",
+        heroLead:"Desktop 1.8.5 Gold & Mobile 1.2.0 (Android / Huawei AppGallery): pure white & 7-spectrum visual identity, 4 eye-comfort themes, 10 languages, 13 specialized note types, and offline USB/Wi-Fi sync — 100% free & local.",
         heroDlOS:"Free Download for {os}", heroDlFallback:"Download Free Now", heroDocsBtn:"Read Documentation", heroGithub:"View on GitHub ↗",
-        trust1:"100% Free — No subscriptions or ads", trust2:"Fully offline (SQLite WAL)", trust3:"SHA-256 verified installers",
-        stHome:"Home & Tabs", stSplash:"1.5.0 Splash", stFav:"Favorites & Bar", stSearch:"200K+ Search", stCal:"6-View Calendar", zoomBtn:"Zoom ⤢",
-        s0:"Latest Gold Release", s1:"Specialized note types", s4:"Query speed on 200K–1M notes", s2:"Languages (RTL & LTR)", s3:"WCAG-compliant themes",
-        newEyebrow:"Major Milestone · 1.5.0 Gold", newTitle:"What's New in 1.5.0 Gold?", newSub:"A focused engineering upgrade delivering crystal-clear voice capture, a rock-solid sequential radio bar, persistent tab sessions, and a cleaner workspace.",
-        n1Title:"Noise-Free PCM Voice Recording", n1Desc:"Direct native-rate PCM capture via QAudioSource with a 250ms anti-stutter buffer and built-in cleanup: DC offset removal, 85Hz high-pass filter for hum/fans, adaptive soft noise suppression, and smooth normalization.",
-        n2Title:"Sequential Audio Radio Player", n2Desc:"Responsive two-row radio bar playing your voice notes from newest to oldest with a quick playlist (📋), click-to-seek scrubber, auto-pause when typing, corrupt-file skipping, and PipeWire device tracking.",
-        n3Title:"Persistent Vertical Tabs & Multi-Collapsible Sections", n3Desc:"Every open tab, active tab, and per-section filter is saved in SQLite (open_tabs_session) and restored automatically. Collapse or expand multiple categories independently on a wider canvas.",
-        n4Title:"Titlebar Search, Nested Favorites & Narrative Stats", n4Desc:"Instant autocomplete search centered in the emerald titlebar, nested favorite folders & pages, clickable #hashtags, multi-comment bulk copy, and a narrative statistics report.",
-        shotsEyebrow:"Real 1.5.0 Gold Screenshots", shotsTitle:"Explore the Real Interface", shotsSub:"Captured directly on a live database containing 200,000+ notes. Click any screenshot to inspect it at full resolution.",
-        perfEyebrow:"Proven Large-Scale Performance", perfTitle:"Built for 200K to 1M+ Notes Without Lag", perfSub:"With SQLite WAL mode, 31 targeted indexes, and SQL-level filtering and pagination, response times on 200,000 notes dropped from tens of seconds to fractions of a second.",
+        trust1:"100% Free — Zero ads or subscriptions", trust2:"Fully offline (SQLite WAL + Zero GMS)", trust3:"Offline USB & Wi-Fi Desktop ↔ Mobile Sync",
+        stSplash:"1.8.5 Visual Identity", stHome:"Home & Tabs", stFav:"Favorites & Bar", stSearch:"200K+ Search", stCal:"6-View Calendar", zoomBtn:"Zoom ⤢",
+        s0:"Desktop & Mobile", s1:"Specialized note types", s4:"Query speed on 200K–1M notes", s2:"Languages (RTL & LTR)", s3:"Eye-comfort themes",
+        newEyebrow:"Major Ecosystem Upgrade · Desktop 1.8.5 Gold & Mobile 1.2.0", newTitle:"What's New in 1.8.5 Gold & Mobile 1.2.0?", newSub:"One offline SQLite schema uniting written notes, 8-second video reels, photo album & student document scanner, and second-by-second radio markers under a crisp white & 7-spectrum visual identity.",
+        n1Title:"8-Second Video Reels as Smart Video Notes", n1Desc:"Opens first on Mobile with TikTok-style vertical scrolling and lives in Desktop's Videos hub: cumulative likes capped at 1 per day, max 5 counted views per day, visual properties (wall/carpet color), and linked contacts.",
+        n2Title:"Photo Album, Student Document & Handwriting Scanner", n2Desc:"Convert camera captures into crisp documents for students or organize handwritten notes by category. Every photo is a searchable note supporting visual attributes (like plant flower color) and contact memory links.",
+        n3Title:"Sequential Radio with Second-by-Second Markers", n3Desc:"Capture clean PCM voice notes, play them sequentially, place exact timestamp markers on any second of an audio clip with written comments, and jump straight to any moment on Mobile or Desktop.",
+        n4Title:"7-Spectrum Identity, 4 Eye-Comfort Themes & Compact UI", n4Desc:"Exact original emblem on pure white with 7 spectrum colors, 4 themes only (White, Warm Red, Antique Paper Brown, Black), prominent Add buttons, icons-only tabs sidebar on Desktop, and Huawei AppGallery Zero-GMS readiness.",
+        pDeskTitle:"Desktop 1.8.5 Gold Hub Order", pDeskDesc:"Writing-first workspace with prominent Add buttons, compact icons-only tabs sidebar (56px), and Quick Voice Note removed cleanly from the top bar.",
+        hubNotes:"1. Written Notes", hubPhotos:"2. Photos & Docs", hubVideos:"3. Videos (8s)", hubRadio:"4. Radio",
+        pMobTitle:"Mobile 1.2.0 Five-Tab Super-App", pMobDesc:"Launches straight into 8-second Reels with Written Notes centered as the core middle tab, offline USB & Wi-Fi sync, and native Huawei AppGallery / HarmonyOS support.",
+        mobReels:"1. Reels (8s)", mobPhotos:"2. Photos", mobNotes:"3. Written ★", mobRadio:"4. Radio", mobTools:"5. Tools",
+        shotsEyebrow:"Visual Identity & Live Interface", shotsTitle:"Explore the Ecosystem", shotsSub:"The new white & 7-spectrum brand splash plus live screenshots captured on a 200,000+ note database. Click any image to inspect full size.",
+        perfEyebrow:"Proven Large-Scale Performance", perfTitle:"Built for 200K to 1M+ Notes Without Lag", perfSub:"With SQLite WAL mode, 31 targeted indexes, and SQL-level pagination, response times on 200,000 notes drop to fractions of a second across Desktop and Mobile.",
         perfDocsLink:"Read performance architecture in Docs", pb1:"Window & Home load (200K notes)", pb2:"Text search across 200K+ notes (15,384 hits)", pb3:"Before 31 indexes (full table scan)",
-        featEyebrow:"One Unified Workspace", featTitle:"13 Specialized Note Types", featSub:"From daily knowledge and 6-view calendars to interactive maps, water/soil analysis, bio experiments, and 2D/3D engineering sketches.",
+        featEyebrow:"Core Knowledge Engine", featTitle:"13 Specialized Written Note Types", featSub:"Alongside Reels, Photo Scanner, and Radio, the core workspace provides 13 structured note types from calendars & maps to environment, bio experiments, and 2D/3D sketches.",
         fAll:"All (13)", fCore:"Core & Knowledge (7)", fSpec:"Engineering, Science & Pricing (6)",
-        toolsTitle:"Built-in tools:", t0:"Voice Notes & Radio", t1:"Command Palette Ctrl+K", t2:"Currency Engine (USD)", t3:"Universal Unit Converter", t4:"Streaming JSON / CSV", t5:"Text & Image Search",
-        dlEyebrow:"100% Free Official Builds", dlTitle:"Download MOUSSAHAMDI Notebook", dlSub:"Download links and package sizes stay automatically synchronized with the latest published GitHub Release.",
-        dlVerLabel:"Latest ready release:", dlDateLabel:"Published:", dlLive:"Synced live with GitHub Releases", dlFb:"Latest verified release packages",
-        rec:"Recommended", dlBtn:"Download", shaBtn:"SHA-256 Checksums", allRel:"All Releases on GitHub ↗",
+        toolsTitle:"Built-in tools:", t0:"8s Reels & Doc Scanner", t1:"Timestamped Radio", t2:"USB & Wi-Fi Sync", t3:"Command Palette Ctrl+K", t4:"Currency & Unit Converters", t5:"Streaming JSON / CSV",
+        dlEyebrow:"100% Free Official Builds", dlTitle:"Download MOUSSAHAMDI Notebook", dlSub:"Desktop packages (Windows / Linux / macOS) sync automatically with GitHub Releases, alongside Mobile 1.2.0 for Android & Huawei AppGallery.",
+        dlVerLabel:"Desktop:", dlMobLabel:"Mobile:", dlDateLabel:"Updated:", dlLive:"Synced live with GitHub Releases", dlFb:"Latest official Desktop & Mobile builds",
+        rec:"Recommended", dlBtn:"Download", shaBtn:"SHA-256 Checksums", privacyBtn:"Privacy Policy (AppGallery)", allRel:"All Releases on GitHub ↗",
         winSetup:"Official Installer (Windows x64)", winPort:"Portable Edition (ZIP)",
         linApp:"Universal AppImage", linDeb:"DEB Package (Ubuntu / Debian)", linRpm:"RPM Package (Fedora / openSUSE)", linTar:"Portable TAR.GZ Archive",
         macArm:"Apple Silicon (M1 / M2 / M3 / M4)", macInt:"Intel Mac (x86_64)",
-        docsCtaTitle:"Need detailed guides for installation, voice radio, or CLI flags?", docsCtaDesc:"Explore the complete Documentation Portal covering setup, SHA-256 verification, all 13 note types, shortcuts, and SQLite backups.", docsCtaBtn:"Open Documentation →",
+        andHuawei:"Mobile 1.2.0 — Huawei AppGallery & HarmonyOS Ready (Zero GMS)", andApk:"Universal Android APK (arm64-v8a / armeabi-v7a / x86_64)",
+        docsCtaTitle:"Need detailed guides for setup, 8s Reels, offline sync, or CLI flags?", docsCtaDesc:"Explore the complete Documentation Portal covering Desktop 1.8.5 Gold, Mobile 1.2.0, the 4 eye-comfort themes, timestamped Radio, USB/Wi-Fi sync, and SQLite backups.", docsCtaBtn:"Open Documentation →",
         footForest:"Trees & Forests", footBlog:"Blog", lic:"Freeware License", shaTitle:"File Integrity Checksums (SHA-256)", copy:"Copy", copied:"Copied", close:"Close",
         copyright:"© 2026 Moussa Hamdi — www.moussahamdi.com"
       },
       fr: {
-        title:"MOUSSAHAMDI Notebook 1.5.0 Gold — Téléchargement & Docs",
-        navHome:"Accueil", navNew:"Nouveautés 1.5.0", navShots:"Captures", navFeatures:"13 types", navDownloads:"Télécharger", navDocs:"Docs",
-        heroTitle:"Votre carnet de bureau intelligent — Audio PCM pur, Radio & Onglets persistants",
-        heroLead:"La version 1.5.0 Gold réunit 13 types de notes, l'enregistrement vocal PCM nettoyé, un lecteur radio séquentiel, des onglets verticaux sauvegardés et une recherche SQLite ultra-rapide.",
-        heroDlOS:"Télécharger gratuitement ({os})", heroDlFallback:"Télécharger", heroDocsBtn:"Lire la documentation", heroGithub:"GitHub ↗",
-        trust1:"100 % Gratuit sans abonnement", trust2:"100 % hors ligne (SQLite WAL)", trust3:"Vérifié par SHA-256",
-        stHome:"Accueil & Onglets", stSplash:"Écran 1.5.0", stFav:"Favoris", stSearch:"Recherche 200K+", stCal:"Calendrier", zoomBtn:"Agrandir ⤢",
-        s0:"Version Gold actuelle", s1:"Types de notes", s4:"Recherche sur 200K–1M notes", s2:"Langues (RTL/LTR)", s3:"Thèmes WCAG",
-        newEyebrow:"Nouveautés 1.5.0 Gold", newTitle:"Quoi de neuf dans 1.5.0 Gold ?", newSub:"Audio PCM clair, lecteur radio fiable, onglets sauvegardés et espace de travail élargi.",
-        n1Title:"Enregistrement vocal PCM nettoyé", n1Desc:"Capture PCM native via QAudioSource avec tampon 250ms, filtre passe-haut 85Hz et réduction adaptative du bruit.",
-        n2Title:"Lecteur Radio audio séquentiel", n2Desc:"Barre radio responsive à 2 lignes, liste de lecture rapide, pause automatique à la saisie et support PipeWire.",
-        n3Title:"Onglets persistants & sections pliables", n3Desc:"Sauvegarde automatique des onglets ouverts et pliage indépendant de plusieurs catégories.",
-        n4Title:"Recherche instantanée & Favoris imbriqués", n4Desc:"Recherche dans la barre de titre, dossiers favoris, #hashtags cliquables et statistiques narratives.",
-        shotsEyebrow:"Captures réelles 1.5.0 Gold", shotsTitle:"Découvrez l'interface réelle", shotsSub:"Captures sur une base de 200 000+ notes. Cliquez pour agrandir.",
-        perfEyebrow:"Performances mesurées", perfTitle:"Conçu pour des centaines de milliers de notes", perfSub:"SQLite WAL et 31 index réduisent les temps de réponse de dizaines de secondes à moins de 0,6 s.",
+        title:"MOUSSAHAMDI Notebook 1.8.5 Gold & Mobile 1.2.0 — Téléchargement & Docs",
+        navHome:"Accueil", navNew:"Nouveautés 1.8.5", navShots:"Captures", navFeatures:"13 types", navDownloads:"Télécharger", navDocs:"Docs", navPrivacy:"Confidentialité",
+        heroTitle:"Écosystème hors ligne Bureau & Mobile — Reels 8s, Scanner de documents & Radio à marqueurs",
+        heroLead:"Bureau 1.8.5 Gold et Mobile 1.2.0 (Android / Huawei AppGallery) : nouvelle identité blanc & 7 couleurs du spectre, 4 thèmes reposants, 10 langues, 13 types de notes et synchro USB/Wi-Fi.",
+        heroDlOS:"Télécharger ({os})", heroDlFallback:"Télécharger", heroDocsBtn:"Documentation", heroGithub:"GitHub ↗",
+        trust1:"100 % Gratuit sans pub ni abonnement", trust2:"100 % hors ligne (SQLite WAL + Zero GMS)", trust3:"Synchro USB & Wi-Fi Bureau ↔ Mobile",
+        stSplash:"Identité 1.8.5", stHome:"Accueil & Onglets", stFav:"Favoris", stSearch:"Recherche 200K+", stCal:"Calendrier", zoomBtn:"Agrandir ⤢",
+        s0:"Bureau & Mobile", s1:"Types de notes", s4:"Recherche sur 200K–1M notes", s2:"Langues (RTL/LTR)", s3:"Thèmes confort visuel",
+        newEyebrow:"Évolution majeure · 1.8.5 Gold & Mobile 1.2.0", newTitle:"Quoi de neuf dans 1.8.5 Gold & Mobile 1.2.0 ?", newSub:"Reels vidéo 8s, scanner de documents étudiants, radio à marqueurs seconde par seconde et 4 thèmes confort.",
+        n1Title:"Reels vidéo 8 secondes (notes vidéo)", n1Desc:"Ouverture par défaut sur Mobile façon TikTok et pôle Vidéos sur Bureau : 1 j'aime max/jour cumulable, 5 vues comptées max/jour, propriétés visuelles et contacts liés.",
+        n2Title:"Album photo & Scanner de documents", n2Desc:"Transformez vos photos en documents nets pour étudiants ou notes manuscrites classées, avec propriétés visuelles et liens contacts.",
+        n3Title:"Radio audio à marqueurs temporels", n3Desc:"Enregistrement PCM propre, lecture séquentielle et marqueurs commentés à la seconde près sur Mobile et Bureau.",
+        n4Title:"Identité 7 couleurs, 4 thèmes & barre compacte", n4Desc:"Logo original sur fond blanc aux 7 couleurs du spectre, 4 thèmes (Blanc, Rouge doux, Papier ancien, Noir), barre d'onglets icônes seules et prêt pour Huawei AppGallery.",
+        pDeskTitle:"Ordre des 4 pôles — Bureau 1.8.5 Gold", pDeskDesc:"Priorité aux notes écrites avec boutons d'ajout mis en avant et barre d'onglets icônes seules.",
+        hubNotes:"1. Notes écrites", hubPhotos:"2. Photos & Docs", hubVideos:"3. Vidéos (8s)", hubRadio:"4. Radio",
+        pMobTitle:"5 onglets — Mobile 1.2.0 (AppGallery)", pMobDesc:"Démarre sur les Reels 8s, Notes écrites au centre, synchro USB/Wi-Fi et compatibilité native Zero GMS.",
+        mobReels:"1. Reels (8s)", mobPhotos:"2. Photos", mobNotes:"3. Écrites ★", mobRadio:"4. Radio", mobTools:"5. Outils",
+        shotsEyebrow:"Identité visuelle & Captures", shotsTitle:"Découvrez l'interface", shotsSub:"Nouvel écran de démarrage et captures sur 200 000+ notes. Cliquez pour agrandir.",
+        perfEyebrow:"Performances mesurées", perfTitle:"Conçu pour des centaines de milliers de notes", perfSub:"SQLite WAL et 31 index réduisent les temps de réponse sous 0,6 s sur Bureau et Mobile.",
         perfDocsLink:"Voir l'architecture dans la doc", pb1:"Chargement accueil (200K notes)", pb2:"Recherche sur 200K+ notes", pb3:"Avant les 31 index",
-        featEyebrow:"Tout-en-un", featTitle:"13 types de notes spécialisés", featSub:"Notes, contacts, cartes, calendrier 6 vues, environnement, bio et croquis 2D/3D.",
+        featEyebrow:"Cœur de connaissances", featTitle:"13 types de notes écrites spécialisés", featSub:"Notes, contacts, cartes, calendrier 6 vues, environnement, bio et croquis 2D/3D.",
         fAll:"Tous (13)", fCore:"Organisation (7)", fSpec:"Ingénierie & Sciences (6)",
-        toolsTitle:"Outils intégrés :", t0:"Audio & Radio", t1:"Palette Ctrl+K", t2:"Devises (USD)", t3:"Unités", t4:"Export JSON / CSV", t5:"Recherche texte/images",
-        dlEyebrow:"Téléchargements officiels", dlTitle:"Télécharger MOUSSAHAMDI Notebook", dlSub:"Liens synchronisés automatiquement avec la dernière release GitHub.",
-        dlVerLabel:"Version prête :", dlDateLabel:"Publié :", dlLive:"Synchronisé avec GitHub Releases", dlFb:"Paquets officiels",
-        rec:"Recommandé", dlBtn:"Télécharger", shaBtn:"Vérifier SHA-256", allRel:"Toutes les versions ↗",
+        toolsTitle:"Outils intégrés :", t0:"Reels 8s & Scanner", t1:"Radio à marqueurs", t2:"Synchro USB & Wi-Fi", t3:"Palette Ctrl+K", t4:"Devises & Unités", t5:"Export JSON / CSV",
+        dlEyebrow:"Téléchargements officiels", dlTitle:"Télécharger MOUSSAHAMDI Notebook", dlSub:"Paquets Bureau (Windows / Linux / macOS) et Mobile 1.2.0 (Android / Huawei AppGallery).",
+        dlVerLabel:"Bureau :", dlMobLabel:"Mobile :", dlDateLabel:"Mis à jour :", dlLive:"Synchronisé avec GitHub Releases", dlFb:"Dernières versions Bureau & Mobile",
+        rec:"Recommandé", dlBtn:"Télécharger", shaBtn:"Vérifier SHA-256", privacyBtn:"Confidentialité (AppGallery)", allRel:"Toutes les versions ↗",
         winSetup:"Installateur officiel (Windows x64)", winPort:"Portable (ZIP)", linApp:"AppImage universel", linDeb:"Paquet DEB", linRpm:"Paquet RPM", linTar:"Archive TAR.GZ", macArm:"Apple Silicon", macInt:"Mac Intel",
-        docsCtaTitle:"Besoin du guide complet d'installation ou des options CLI ?", docsCtaDesc:"Consultez le portail de documentation officiel pour tout maîtriser.", docsCtaBtn:"Ouvrir la documentation →",
+        andHuawei:"Mobile 1.2.0 — Huawei AppGallery & HarmonyOS (Zero GMS)", andApk:"APK Android universel",
+        docsCtaTitle:"Besoin du guide complet pour 1.8.5, Mobile 1.2.0 ou la synchro ?", docsCtaDesc:"Consultez le portail de documentation officiel.", docsCtaBtn:"Ouvrir la documentation →",
         footForest:"Arbres & Forêts", footBlog:"Blog", lic:"Licence Freeware", shaTitle:"Checksums SHA-256", copy:"Copier", copied:"Copié", close:"Fermer",
         copyright:"© 2026 Moussa Hamdi — www.moussahamdi.com"
       },
       es: {
-        title:"MOUSSAHAMDI Notebook 1.5.0 Gold — Descarga oficial y Docs",
-        navHome:"Inicio", navNew:"Novedades 1.5.0", navShots:"Capturas", navFeatures:"13 tipos", navDownloads:"Descargar", navDocs:"Docs",
-        heroTitle:"Tu cuaderno inteligente estilo foro — Ahora con voz PCM limpia, Radio y pestañas fijas",
-        heroLead:"La versión 1.5.0 Gold reúne 13 tipos de notas, grabación de voz PCM sin ruido, reproductor radio secuencial, pestañas verticales persistentes y búsqueda instantánea en 200K–1M+ notas.",
+        title:"MOUSSAHAMDI Notebook 1.8.5 Gold & Mobile 1.2.0 — Descarga oficial y Docs",
+        navHome:"Inicio", navNew:"Novedades 1.8.5", navShots:"Capturas", navFeatures:"13 tipos", navDownloads:"Descargar", navDocs:"Docs", navPrivacy:"Privacidad",
+        heroTitle:"Ecosistema offline Escritorio y Móvil — Reels 8s, Escáner y Radio con marcadores",
+        heroLead:"Escritorio 1.8.5 Gold y Móvil 1.2.0 (Android / Huawei AppGallery): identidad blanco y 7 colores del espectro, 4 temas cómodos, 10 idiomas, 13 tipos de notas y sincronización USB/Wi-Fi.",
         heroDlOS:"Descarga gratuita ({os})", heroDlFallback:"Descargar gratis", heroDocsBtn:"Ver documentación", heroGithub:"GitHub ↗",
-        trust1:"100 % Gratis sin suscripciones", trust2:"100 % local (SQLite WAL)", trust3:"Verificado con SHA-256",
-        stHome:"Inicio y Pestañas", stSplash:"Inicio 1.5.0", stFav:"Favoritos", stSearch:"Búsqueda 200K+", stCal:"Calendario", zoomBtn:"Ampliar ⤢",
-        s0:"Última edición Gold", s1:"Tipos de notas", s4:"Búsqueda en 200K–1M notas", s2:"Idiomas (RTL/LTR)", s3:"Temas WCAG",
-        newEyebrow:"Novedades 1.5.0 Gold", newTitle:"¿Qué trae de nuevo 1.5.0 Gold?", newSub:"Audio PCM cristalino, reproductor radio confiable, sesiones guardadas y mayor espacio de trabajo.",
-        n1Title:"Grabación de voz PCM sin ruido", n1Desc:"Captura PCM directa con búfer de 250ms, filtro paso alto de 85Hz y supresión adaptativa de ruido.",
-        n2Title:"Reproductor Radio secuencial", n2Desc:"Barra radio de dos líneas, lista rápida (📋), pausa automática al escribir y soporte PipeWire.",
-        n3Title:"Pestañas persistentes y secciones plegables", n3Desc:"Guarda pestañas y filtros automáticamente y pliega varias categorías de forma independiente.",
-        n4Title:"Búsqueda en barra y Favoritos anidados", n4Desc:"Autocompletado en la barra de título, carpetas favoritas, #hashtags y estadísticas narrativas.",
-        shotsEyebrow:"Capturas reales 1.5.0 Gold", shotsTitle:"Explora la interfaz real", shotsSub:"Capturas tomadas en una base con más de 200.000 notas. Haz clic para ampliar.",
-        perfEyebrow:"Rendimiento real", perfTitle:"Diseñado para cientos de miles de notas sin lentitud", perfSub:"SQLite WAL y 31 índices reducen las consultas de decenas de segundos a menos de 0,6 s.",
+        trust1:"100 % Gratis sin anuncios", trust2:"100 % local (SQLite WAL + Zero GMS)", trust3:"Sincronización USB y Wi-Fi",
+        stSplash:"Identidad 1.8.5", stHome:"Inicio y Pestañas", stFav:"Favoritos", stSearch:"Búsqueda 200K+", stCal:"Calendario", zoomBtn:"Ampliar ⤢",
+        s0:"Escritorio y Móvil", s1:"Tipos de notas", s4:"Búsqueda en 200K–1M notas", s2:"Idiomas (RTL/LTR)", s3:"Temas cómodos",
+        newEyebrow:"Gran actualización · 1.8.5 Gold & Mobile 1.2.0", newTitle:"¿Qué hay de nuevo en 1.8.5 Gold y Mobile 1.2.0?", newSub:"Reels de 8s, escáner de documentos, radio con marcadores por segundo y 4 temas de confort visual.",
+        n1Title:"Reels de 8 segundos como notas de video", n1Desc:"Abre primero en Móvil estilo TikTok y vive en Videos de Escritorio: máx. 1 me gusta/día acumulativo, máx. 5 vistas contadas/día, propiedades visuales y contactos.",
+        n2Title:"Álbum de fotos y Escáner de documentos", n2Desc:"Convierte fotos en documentos para estudiantes o notas manuscritas clasificadas con atributos visuales y recuerdos.",
+        n3Title:"Radio con marcadores segundo a segundo", n3Desc:"Audio PCM limpio, reproducción secuencial y marcadores con comentarios en cualquier segundo.",
+        n4Title:"Identidad 7 colores, 4 temas y barra compacta", n4Desc:"Logotipo original sobre blanco en 7 colores del espectro, 4 temas (Blanco, Rojo cálido, Papel antiguo, Negro), barra de pestañas solo iconos y listo para Huawei AppGallery.",
+        pDeskTitle:"Orden en Escritorio 1.8.5 Gold", pDeskDesc:"Enfoque en notas escritas, botones de añadir destacados y pestañas compactas solo iconos.",
+        hubNotes:"1. Notas escritas", hubPhotos:"2. Fotos y Docs", hubVideos:"3. Videos (8s)", hubRadio:"4. Radio",
+        pMobTitle:"5 pestañas en Móvil 1.2.0 (AppGallery)", pMobDesc:"Inicia en Reels 8s, Notas escritas en el centro, sincronización USB/Wi-Fi y Zero GMS.",
+        mobReels:"1. Reels (8s)", mobPhotos:"2. Fotos", mobNotes:"3. Escritas ★", mobRadio:"4. Radio", mobTools:"5. Herramientas",
+        shotsEyebrow:"Identidad visual y Capturas", shotsTitle:"Explora la interfaz", shotsSub:"Nueva pantalla de inicio y capturas sobre 200.000+ notas. Haz clic para ampliar.",
+        perfEyebrow:"Rendimiento real", perfTitle:"Diseñado para cientos de miles de notas", perfSub:"SQLite WAL y 31 índices mantienen las consultas por debajo de 0,6 s en Escritorio y Móvil.",
         perfDocsLink:"Leer arquitectura en Docs", pb1:"Carga inicial (200K notas)", pb2:"Búsqueda en 200K+ notas", pb3:"Antes de los 31 índices",
-        featEyebrow:"Todo en uno", featTitle:"13 tipos de notas especializados", featSub:"Notas, contactos, mapas, calendario de 6 vistas, ambiente, bio y bocetos 2D/3D.",
+        featEyebrow:"Núcleo de conocimiento", featTitle:"13 tipos de notas escritas especializados", featSub:"Notas, contactos, mapas, calendario de 6 vistas, ambiente, bio y bocetos 2D/3D.",
         fAll:"Todos (13)", fCore:"Organización (7)", fSpec:"Ingeniería y Ciencia (6)",
-        toolsTitle:"Herramientas:", t0:"Voz y Radio", t1:"Paleta Ctrl+K", t2:"Divisas (USD)", t3:"Unidades", t4:"Exportar JSON / CSV", t5:"Texto e Imágenes",
-        dlEyebrow:"Descargas oficiales", dlTitle:"Descarga MOUSSAHAMDI Notebook", dlSub:"Enlaces sincronizados automáticamente con la última release de GitHub.",
-        dlVerLabel:"Versión lista:", dlDateLabel:"Publicado:", dlLive:"Sincronizado con GitHub Releases", dlFb:"Paquetes oficiales",
-        rec:"Recomendado", dlBtn:"Descargar", shaBtn:"Verificar SHA-256", allRel:"Todas las versiones ↗",
+        toolsTitle:"Herramientas:", t0:"Reels 8s y Escáner", t1:"Radio con marcadores", t2:"Sincro USB y Wi-Fi", t3:"Paleta Ctrl+K", t4:"Divisas y Unidades", t5:"Exportar JSON / CSV",
+        dlEyebrow:"Descargas oficiales", dlTitle:"Descarga MOUSSAHAMDI Notebook", dlSub:"Paquetes de Escritorio (Windows / Linux / macOS) y Móvil 1.2.0 (Android / Huawei AppGallery).",
+        dlVerLabel:"Escritorio:", dlMobLabel:"Móvil:", dlDateLabel:"Actualizado:", dlLive:"Sincronizado con GitHub Releases", dlFb:"Últimas versiones Escritorio y Móvil",
+        rec:"Recomendado", dlBtn:"Descargar", shaBtn:"Verificar SHA-256", privacyBtn:"Privacidad (AppGallery)", allRel:"Todas las versiones ↗",
         winSetup:"Instalador oficial (Windows x64)", winPort:"Portátil (ZIP)", linApp:"AppImage universal", linDeb:"Paquete DEB", linRpm:"Paquete RPM", linTar:"Archivo TAR.GZ", macArm:"Apple Silicon", macInt:"Mac Intel",
-        docsCtaTitle:"¿Necesitas la guía completa de instalación o comandos CLI?", docsCtaDesc:"Explora el portal de documentación oficial con guías paso a paso.", docsCtaBtn:"Abrir documentación →",
+        andHuawei:"Móvil 1.2.0 — Huawei AppGallery y HarmonyOS (Zero GMS)", andApk:"APK Android universal",
+        docsCtaTitle:"¿Necesitas la guía completa de 1.8.5, Móvil 1.2.0 o sincronización?", docsCtaDesc:"Explora el portal de documentación oficial.", docsCtaBtn:"Abrir documentación →",
         footForest:"Árboles y Bosques", footBlog:"Blog", lic:"Licencia Freeware", shaTitle:"Checksums SHA-256", copy:"Copiar", copied:"Copiado", close:"Cerrar",
         copyright:"© 2026 Moussa Hamdi — www.moussahamdi.com"
       },
       de: {
-        title:"MOUSSAHAMDI Notebook 1.5.0 Gold — Download & Dokumentation",
-        navHome:"Start", navNew:"Neu in 1.5.0", navShots:"Screenshots", navFeatures:"13 Typen", navDownloads:"Download", navDocs:"Doku",
-        heroTitle:"Intelligentes Desktop-Notizbuch — Jetzt mit klarem PCM-Audio, Radio & dauerhaften Tabs",
-        heroLead:"Version 1.5.0 Gold vereint 13 Notiztypen, rauschfreie PCM-Sprachnotizen, sequenzielles Audio-Radio, gespeicherte vertikale Tabs und Sofortsuche über 200K–1M+ Notizen.",
+        title:"MOUSSAHAMDI Notebook 1.8.5 Gold & Mobile 1.2.0 — Download & Doku",
+        navHome:"Start", navNew:"Neu in 1.8.5", navShots:"Screenshots", navFeatures:"13 Typen", navDownloads:"Download", navDocs:"Doku", navPrivacy:"Datenschutz",
+        heroTitle:"Offline-Ökosystem für Desktop & Mobil — 8s-Reels, Dokumentenscanner & Zeitmarken-Radio",
+        heroLead:"Desktop 1.8.5 Gold & Mobil 1.2.0 (Android / Huawei AppGallery): weißes 7-Farben-Logo, 4 augenschonende Themes, 10 Sprachen, 13 Notiztypen und Offline-USB/Wi-Fi-Sync.",
         heroDlOS:"Kostenlos laden ({os})", heroDlFallback:"Kostenlos laden", heroDocsBtn:"Dokumentation lesen", heroGithub:"GitHub ↗",
-        trust1:"100 % Kostenlos ohne Abo", trust2:"Vollständig offline (SQLite WAL)", trust3:"SHA-256 geprüft",
-        stHome:"Start & Tabs", stSplash:"1.5.0 Splash", stFav:"Favoriten", stSearch:"200K+ Suche", stCal:"Kalender", zoomBtn:"Vollbild ⤢",
-        s0:"Aktuelle Gold-Version", s1:"Notiztypen", s4:"Suche bei 200K–1M Notizen", s2:"Sprachen (RTL/LTR)", s3:"WCAG-Themes",
-        newEyebrow:"Neu in 1.5.0 Gold", newTitle:"Was ist neu in 1.5.0 Gold?", newSub:"Kristallklares PCM-Audio, zuverlässiges Radio, gespeicherte Tabs und mehr Arbeitsfläche.",
-        n1Title:"Rauschfreie PCM-Sprachaufnahme", n1Desc:"Direkte PCM-Aufnahme mit 250ms-Puffer, 85Hz-Hochpassfilter und adaptiver Rauschunterdrückung.",
-        n2Title:"Sequenzieller Audio-Radio-Player", n2Desc:"Zweizeilige Radioleiste mit Schnell-Playlist (📋), Auto-Pause beim Tippen und PipeWire-Support.",
-        n3Title:"Dauerhafte Tabs & einklappbare Bereiche", n3Desc:"Offene Tabs und Filter werden automatisch in SQLite gespeichert und beim Neustart wiederhergestellt.",
-        n4Title:"Titelleisten-Suche & verschachtelte Favoriten", n4Desc:"Sofortsuche in der Titelleiste, Favoritenordner, klickbare #Hashtags und Statistikbericht.",
-        shotsEyebrow:"Echte 1.5.0 Gold Screenshots", shotsTitle:"Einblick in die Oberfläche", shotsSub:"Direkt aus einer Datenbank mit über 200.000 Notizen. Zum Vergrößern klicken.",
-        perfEyebrow:"Messbare Leistung", perfTitle:"Entwickelt für Hunderttausende Notizen", perfSub:"SQLite WAL und 31 Indizes senken Abfragen auf 200.000 Notizen unter 0,6 Sekunden.",
+        trust1:"100 % Kostenlos & werbefrei", trust2:"100 % offline (SQLite WAL + Zero GMS)", trust3:"Offline USB- & Wi-Fi-Sync",
+        stSplash:"Identität 1.8.5", stHome:"Start & Tabs", stFav:"Favoriten", stSearch:"200K+ Suche", stCal:"Kalender", zoomBtn:"Vollbild ⤢",
+        s0:"Desktop & Mobil", s1:"Notiztypen", s4:"Suche bei 200K–1M Notizen", s2:"Sprachen (RTL/LTR)", s3:"Augenschonende Themes",
+        newEyebrow:"Großes Update · 1.8.5 Gold & Mobile 1.2.0", newTitle:"Was ist neu in 1.8.5 Gold & Mobile 1.2.0?", newSub:"8s-Video-Reels, Dokumenten- & Handschrift-Scanner, Radio mit Sekundemarkern und 4 ruhige Themes.",
+        n1Title:"8-Sekunden-Video-Reels als Videonotizen", n1Desc:"Startet mobil im TikTok-Stil und am Desktop im Video-Hub: max. 1 Like/Tag kumulativ, max. 5 gezählte Aufrufe/Tag, visuelle Eigenschaften & Kontakte.",
+        n2Title:"Fotoalbum & Dokumentenscanner", n2Desc:"Kamerafotos offline in klare Dokumente oder kategorisierte Handschrift-Notizen verwandeln — mit visuellen Merkmalen und Kontakten.",
+        n3Title:"Radio mit sekundengenauen Markierungen", n3Desc:"Klares PCM-Audio mit sequentiellem Radio und kommentierten Zeitmarken für jede Sekunde.",
+        n4Title:"7-Spektrum-Identität, 4 Themes & kompakte Tabs", n4Desc:"Original-Logo auf Weiß in 7 Spektralfarben, 4 Themes (Weiß, Warmes Rot, Altes Papier, Schwarz), Symbol-Tab-Leiste am Desktop & bereit für Huawei AppGallery.",
+        pDeskTitle:"4-Hub-Reihenfolge — Desktop 1.8.5 Gold", pDeskDesc:"Fokus auf Textnotizen mit hervorgehobenen Plus-Buttons und kompakter Symbol-Tab-Leiste.",
+        hubNotes:"1. Textnotizen", hubPhotos:"2. Fotos & Docs", hubVideos:"3. Videos (8s)", hubRadio:"4. Radio",
+        pMobTitle:"5 Tabs — Mobile 1.2.0 (AppGallery)", pMobDesc:"Startet mit 8s-Reels, Textnotizen in der Mitte, USB/Wi-Fi-Sync und Zero-GMS-Kompatibilität.",
+        mobReels:"1. Reels (8s)", mobPhotos:"2. Fotos", mobNotes:"3. Text ★", mobRadio:"4. Radio", mobTools:"5. Tools",
+        shotsEyebrow:"Visuelle Identität & Screenshots", shotsTitle:"Einblick in die Oberfläche", shotsSub:"Neuer Startbildschirm und echte Screenshots aus 200.000+ Notizen.",
+        perfEyebrow:"Messbare Leistung", perfTitle:"Entwickelt für Hunderttausende Notizen", perfSub:"SQLite WAL und 31 Indizes halten Abfragen auf Desktop & Mobil unter 0,6 Sekunden.",
         perfDocsLink:"Performance-Details in der Doku", pb1:"Startansicht (200K Notizen)", pb2:"Suche über 200K+ Notizen", pb3:"Ohne die 31 Indizes",
-        featEyebrow:"Alles in einer App", featTitle:"13 spezialisierte Notiztypen", featSub:"Von Notizen, Kontakten und Kalender bis zu Karten, Umwelt, Bio und 2D/3D-Skizzen.",
+        featEyebrow:"Wissens-Kern", featTitle:"13 spezialisierte Textnotiz-Typen", featSub:"Notizen, Kontakte, Karten, 6-Ansichten-Kalender, Umwelt, Bio & 2D/3D-Skizzen.",
         fAll:"Alle (13)", fCore:"Organisation (7)", fSpec:"Technik & Wissenschaft (6)",
-        toolsTitle:"Integriert:", t0:"Sprache & Radio", t1:"Palette Strg+K", t2:"Währungen (USD)", t3:"Einheiten", t4:"JSON / CSV Export", t5:"Text & Bilder",
-        dlEyebrow:"Offizielle Downloads", dlTitle:"MOUSSAHAMDI Notebook laden", dlSub:"Links bleiben automatisch mit dem neuesten GitHub Release synchron.",
-        dlVerLabel:"Bereite Version:", dlDateLabel:"Stand:", dlLive:"Live mit GitHub Releases synchronisiert", dlFb:"Offizielle Pakete",
-        rec:"Empfohlen", dlBtn:"Laden", shaBtn:"SHA-256 prüfen", allRel:"Alle Releases ↗",
+        toolsTitle:"Integriert:", t0:"8s-Reels & Scanner", t1:"Zeitmarken-Radio", t2:"USB & Wi-Fi Sync", t3:"Palette Strg+K", t4:"Währungen & Einheiten", t5:"JSON / CSV Export",
+        dlEyebrow:"Offizielle Downloads", dlTitle:"MOUSSAHAMDI Notebook laden", dlSub:"Desktop-Pakete (Windows / Linux / macOS) sowie Mobile 1.2.0 für Android & Huawei AppGallery.",
+        dlVerLabel:"Desktop:", dlMobLabel:"Mobil:", dlDateLabel:"Stand:", dlLive:"Live mit GitHub Releases synchronisiert", dlFb:"Aktuelle Desktop- & Mobil-Pakete",
+        rec:"Empfohlen", dlBtn:"Laden", shaBtn:"SHA-256 prüfen", privacyBtn:"Datenschutz (AppGallery)", allRel:"Alle Releases ↗",
         winSetup:"Installer (Windows x64)", winPort:"Portable (ZIP)", linApp:"AppImage", linDeb:"DEB-Paket", linRpm:"RPM-Paket", linTar:"TAR.GZ-Archiv", macArm:"Apple Silicon", macInt:"Intel Mac",
-        docsCtaTitle:"Brauchen Sie Anleitungen zu Installation, Radio oder CLI-Optionen?", docsCtaDesc:"Öffnen Sie das komplette Dokumentationsportal mit allen Details.", docsCtaBtn:"Dokumentation öffnen →",
+        andHuawei:"Mobile 1.2.0 — Huawei AppGallery & HarmonyOS (Zero GMS)", andApk:"Universelle Android-APK",
+        docsCtaTitle:"Anleitungen zu 1.8.5, Mobile 1.2.0, Sync oder CLI-Optionen?", docsCtaDesc:"Öffnen Sie das komplette Dokumentationsportal.", docsCtaBtn:"Dokumentation öffnen →",
         footForest:"Bäume & Wälder", footBlog:"Blog", lic:"Freeware-Lizenz", shaTitle:"SHA-256 Prüfsummen", copy:"Kopieren", copied:"Kopiert", close:"Schließen",
         copyright:"© 2026 Moussa Hamdi — www.moussahamdi.com"
       },
       it: {
-        title:"MOUSSAHAMDI Notebook 1.5.0 Gold — Download ufficiale e Docs",
-        navHome:"Home", navNew:"Novità 1.5.0", navShots:"Screenshot", navFeatures:"13 tipi", navDownloads:"Download", navDocs:"Docs",
-        heroTitle:"Il tuo quaderno desktop in stile forum — Ora con voce PCM pulita, Radio e schede fisse",
-        heroLead:"La versione 1.5.0 Gold unisce 13 tipi di note, registrazione vocale PCM pulita, lettore radio sequenziale, schede verticali salvate e ricerca istantanea su 200K–1M+ note.",
-        heroDlOS:"Download gratuito ({os})", heroDlFallback:"Scarica gratis", heroDocsBtn:"Leggi la documentazione", heroGithub:"GitHub ↗",
-        trust1:"100% Gratis senza abbonamenti", trust2:"100% offline (SQLite WAL)", trust3:"Verificato con SHA-256",
-        stHome:"Home e Schede", stSplash:"Avvio 1.5.0", stFav:"Preferiti", stSearch:"Ricerca 200K+", stCal:"Calendario", zoomBtn:"Ingrandisci ⤢",
-        s0:"Ultima versione Gold", s1:"Tipi di note", s4:"Ricerca su 200K–1M note", s2:"Lingue (RTL/LTR)", s3:"Temi WCAG",
-        newEyebrow:"Novità 1.5.0 Gold", newTitle:"Cosa c'è di nuovo in 1.5.0 Gold?", newSub:"Audio PCM cristallino, radio affidabile, schede persistenti e spazio di lavoro più ampio.",
-        n1Title:"Registrazione vocale PCM pulita", n1Desc:"Acquisizione PCM diretta con buffer 250ms, filtro passa-alto 85Hz e riduzione adattiva del rumore.",
-        n2Title:"Lettore Radio audio sequenziale", n2Desc:"Barra radio a due righe con playlist rapida (📋), pausa automatica mentre scrivi e supporto PipeWire.",
-        n3Title:"Schede persistenti e sezioni richiudibili", n3Desc:"Salvataggio automatico delle schede aperte e compressione indipendente di più categorie.",
-        n4Title:"Ricerca nella barra e Preferiti nidificati", n4Desc:"Ricerca con completamento automatico, cartelle preferite, #hashtag cliccabili e statistiche.",
-        shotsEyebrow:"Screenshot reali 1.5.0 Gold", shotsTitle:"Esplora l'interfaccia reale", shotsSub:"Acquisiti su un database da 200.000+ note. Clicca per ingrandire.",
-        perfEyebrow:"Prestazioni misurate", perfTitle:"Progettato per centinaia di migliaia di note", perfSub:"SQLite WAL e 31 indici riducono i tempi su 200.000 note sotto gli 0,6 secondi.",
+        title:"MOUSSAHAMDI Notebook 1.8.5 Gold & Mobile 1.2.0 — Download e Docs",
+        navHome:"Home", navNew:"Novità 1.8.5", navShots:"Screenshot", navFeatures:"13 tipi", navDownloads:"Download", navDocs:"Docs", navPrivacy:"Privacy",
+        heroTitle:"Ecosistema offline Desktop e Mobile — Reels 8s, Scanner documenti e Radio con marker",
+        heroLead:"Desktop 1.8.5 Gold e Mobile 1.2.0 (Android / Huawei AppGallery): nuova identità bianco e 7 colori dello spettro, 4 temi riposanti, 10 lingue, 13 tipi di note e sync USB/Wi-Fi.",
+        heroDlOS:"Download gratuito ({os})", heroDlFallback:"Scarica gratis", heroDocsBtn:"Documentazione", heroGithub:"GitHub ↗",
+        trust1:"100% Gratis senza pubblicità", trust2:"100% offline (SQLite WAL + Zero GMS)", trust3:"Sincronizzazione USB e Wi-Fi",
+        stSplash:"Identità 1.8.5", stHome:"Home e Schede", stFav:"Preferiti", stSearch:"Ricerca 200K+", stCal:"Calendario", zoomBtn:"Ingrandisci ⤢",
+        s0:"Desktop e Mobile", s1:"Tipi di note", s4:"Ricerca su 200K–1M note", s2:"Lingue (RTL/LTR)", s3:"Temi riposanti",
+        newEyebrow:"Grande aggiornamento · 1.8.5 Gold & Mobile 1.2.0", newTitle:"Novità in 1.8.5 Gold e Mobile 1.2.0", newSub:"Reels video di 8s, scanner documenti studenti, radio con marker al secondo e 4 temi confortevoli.",
+        n1Title:"Reels video 8 secondi come note video", n1Desc:"Si apre subito su Mobile in stile TikTok e su Desktop nell'hub Video: max 1 like/giorno cumulativo, max 5 visualizzazioni contate/giorno, proprietà visive e contatti.",
+        n2Title:"Album foto e Scanner documenti", n2Desc:"Trasforma foto della fotocamera in documenti nitidi o appunti manoscritti classificati con proprietà visive e ricordi.",
+        n3Title:"Radio sequenziale con marker al secondo", n3Desc:"Audio PCM pulito e marker temporali commentati su ogni secondo di registrazione.",
+        n4Title:"Identità 7 colori, 4 temi e barra compatta", n4Desc:"Logo originale su bianco nei 7 colori dello spettro, 4 temi (Bianco, Rosso caldo, Carta antica, Nero), barra schede a sole icone su Desktop e pronto per Huawei AppGallery.",
+        pDeskTitle:"Ordine 4 hub — Desktop 1.8.5 Gold", pDeskDesc:"Priorità alle note scritte con pulsanti di aggiunta evidenti e barra schede a sole icone.",
+        hubNotes:"1. Note scritte", hubPhotos:"2. Foto e Docs", hubVideos:"3. Video (8s)", hubRadio:"4. Radio",
+        pMobTitle:"5 schede — Mobile 1.2.0 (AppGallery)", pMobDesc:"Parte dai Reels 8s, Note scritte al centro, sync USB/Wi-Fi e Zero GMS nativo.",
+        mobReels:"1. Reels (8s)", mobPhotos:"2. Foto", mobNotes:"3. Scritte ★", mobRadio:"4. Radio", mobTools:"5. Strumenti",
+        shotsEyebrow:"Identità visiva e Screenshot", shotsTitle:"Esplora l'interfaccia", shotsSub:"Nuova schermata iniziale e screenshot reali su 200.000+ note.",
+        perfEyebrow:"Prestazioni misurate", perfTitle:"Progettato per centinaia di migliaia di note", perfSub:"SQLite WAL e 31 indici garantiscono risposte sotto gli 0,6 s su Desktop e Mobile.",
         perfDocsLink:"Dettagli prestazioni nei Docs", pb1:"Caricamento home (200K note)", pb2:"Ricerca su 200K+ note", pb3:"Prima dei 31 indici",
-        featEyebrow:"Tutto in uno", featTitle:"13 tipi di note specializzati", featSub:"Note, contatti, mappe, calendario 6 viste, ambiente, bio e schizzi 2D/3D.",
+        featEyebrow:"Motore di conoscenza", featTitle:"13 tipi di note scritte specializzati", featSub:"Note, contatti, mappe, calendario 6 viste, ambiente, bio e schizzi 2D/3D.",
         fAll:"Tutti (13)", fCore:"Organizzazione (7)", fSpec:"Ingegneria e Scienze (6)",
-        toolsTitle:"Strumenti inclusi:", t0:"Voce e Radio", t1:"Palette Ctrl+K", t2:"Valute (USD)", t3:"Unità", t4:"Export JSON / CSV", t5:"Testo e Immagini",
-        dlEyebrow:"Download ufficiali", dlTitle:"Scarica MOUSSAHAMDI Notebook", dlSub:"Link sincronizzati automaticamente con l'ultima release su GitHub.",
-        dlVerLabel:"Versione pronta:", dlDateLabel:"Pubblicato:", dlLive:"Sincronizzato con GitHub Releases", dlFb:"Pacchetti ufficiali",
-        rec:"Consigliato", dlBtn:"Scarica", shaBtn:"Verifica SHA-256", allRel:"Tutte le release ↗",
+        toolsTitle:"Strumenti inclusi:", t0:"Reels 8s e Scanner", t1:"Radio con marker", t2:"Sync USB e Wi-Fi", t3:"Palette Ctrl+K", t4:"Valute e Unità", t5:"Export JSON / CSV",
+        dlEyebrow:"Download ufficiali", dlTitle:"Scarica MOUSSAHAMDI Notebook", dlSub:"Pacchetti Desktop (Windows / Linux / macOS) e Mobile 1.2.0 per Android e Huawei AppGallery.",
+        dlVerLabel:"Desktop:", dlMobLabel:"Mobile:", dlDateLabel:"Aggiornato:", dlLive:"Sincronizzato con GitHub Releases", dlFb:"Ultime versioni Desktop e Mobile",
+        rec:"Consigliato", dlBtn:"Scarica", shaBtn:"Verifica SHA-256", privacyBtn:"Privacy (AppGallery)", allRel:"Tutte le release ↗",
         winSetup:"Installer ufficiale (Windows x64)", winPort:"Portatile (ZIP)", linApp:"AppImage universale", linDeb:"Pacchetto DEB", linRpm:"Pacchetto RPM", linTar:"Archivio TAR.GZ", macArm:"Apple Silicon", macInt:"Mac Intel",
-        docsCtaTitle:"Cerchi la guida completa a installazione, radio o opzioni CLI?", docsCtaDesc:"Apri il portale di documentazione ufficiale con guide passo passo.", docsCtaBtn:"Apri documentazione →",
+        andHuawei:"Mobile 1.2.0 — Huawei AppGallery e HarmonyOS (Zero GMS)", andApk:"APK Android universale",
+        docsCtaTitle:"Cerchi la guida per 1.8.5, Mobile 1.2.0 o sincronizzazione?", docsCtaDesc:"Apri il portale di documentazione ufficiale.", docsCtaBtn:"Apri documentazione →",
         footForest:"Alberi e Foreste", footBlog:"Blog", lic:"Licenza Freeware", shaTitle:"Checksum SHA-256", copy:"Copia", copied:"Copiato", close:"Chiudi",
         copyright:"© 2026 Moussa Hamdi — www.moussahamdi.com"
       }
     };
 
+    function normalizeTheme(val) {
+      if (val === "white" || val === "red" || val === "brown" || val === "black") return val;
+      if (val === "dark") return "black";
+      return "white";
+    }
+
+    const savedTheme = localStorage.getItem("mh_nb_theme") || localStorage.getItem("mh_theme");
     const st = {
       lang: new URLSearchParams(location.search).get("lang") || localStorage.getItem("mh_lang") || "ar",
-      theme: localStorage.getItem("mh_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
-      os: /mac/i.test(navigator.userAgent) ? "macos" : (/linux/i.test(navigator.userAgent) && !/android/i.test(navigator.userAgent)) ? "linux" : "windows",
-      stageIdx: 1,
+      theme: normalizeTheme(savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "black" : "white")),
+      os: /android/i.test(navigator.userAgent) ? "android" : /mac/i.test(navigator.userAgent) ? "macos" : /linux/i.test(navigator.userAgent) ? "linux" : "windows",
+      stageIdx: 0,
       lbIdx: -1,
       filter: "all",
       rel: structuredClone(FALLBACK),
@@ -1058,18 +1319,19 @@
     };
 
     const t = (k) => (MSG[st.lang] && MSG[st.lang][k]) || MSG.en[k] || k;
-    const osLabel = (o) => o === "macos" ? "macOS" : o === "linux" ? "Linux" : "Windows";
+    const osLabel = (o) => o === "android" ? "Android / Huawei" : o === "macos" ? "macOS" : o === "linux" ? "Linux" : "Windows";
 
     function setTheme(theme) {
-      st.theme = theme;
-      document.documentElement.setAttribute("data-theme", theme);
-      localStorage.setItem("mh_theme", theme);
-      document.getElementById("icon-sun").style.display = theme === "dark" ? "block" : "none";
-      document.getElementById("icon-moon").style.display = theme === "dark" ? "none" : "block";
+      st.theme = normalizeTheme(theme);
+      document.documentElement.setAttribute("data-theme", st.theme);
+      localStorage.setItem("mh_nb_theme", st.theme);
+      document.querySelectorAll("[data-set-theme]").forEach(btn => {
+        btn.classList.toggle("is-active", btn.dataset.setTheme === st.theme);
+      });
     }
 
     function renderStage() {
-      const s = SHOTS[st.stageIdx] || SHOTS[1];
+      const s = SHOTS[st.stageIdx] || SHOTS[0];
       document.getElementById("stage-img").src = s.src;
       document.getElementById("stage-img").alt = s.title[st.lang] || s.title.en;
       document.getElementById("stage-caption").textContent = `${s.title[st.lang] || s.title.en} — ${s.desc[st.lang] || s.desc.en}`;
@@ -1123,7 +1385,7 @@
       const primary = items.find(a => a.rec) || items[0];
       const hBtn = document.getElementById("hero-dl-btn");
       const hTxt = document.getElementById("hero-dl-text");
-      if (primary) { hBtn.href = primary.url; hTxt.textContent = t("heroDlOS").replace("{os}", osLabel(st.os)); }
+      if (primary) { hBtn.href = "#downloads"; hTxt.textContent = t("heroDlOS").replace("{os}", osLabel(st.os)); }
       else { hBtn.href = "#downloads"; hTxt.textContent = t("heroDlFallback"); }
 
       document.getElementById("dl-list").innerHTML = items.map(a => `
@@ -1138,7 +1400,7 @@
           </div>
           <div style="display:flex;align-items:center;gap:12px;">
             <span class="mono" style="font-size:0.82rem;color:var(--ink-muted);">${a.mb.toFixed(1)} MB</span>
-            <a class="btn ${a.rec ? "btn-primary" : "btn-secondary"} btn-sm" href="${a.url}">${t("dlBtn")}</a>
+            <a class="btn ${a.rec ? "btn-primary" : "btn-secondary"} btn-sm" href="${a.url}" target="_blank" rel="noopener">${t("dlBtn")}</a>
           </div>
         </div>`).join("");
     }
@@ -1148,7 +1410,7 @@
       const all = [...(st.rel.assets.windows || []), ...(st.rel.assets.linux || []), ...(st.rel.assets.macos || [])].filter(a => a.sha);
       document.getElementById("sha-list").innerHTML = all.length
         ? all.map(a => `<div class="sha-row"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong class="mono" style="font-size:0.81rem;word-break:break-all;">${a.name}</strong><button type="button" class="btn btn-secondary btn-sm copy-btn" data-h="${a.sha}">${t("copy")}</button></div><p class="sha-hash mono">${a.sha}</p></div>`).join("")
-        : `<p style="margin:0;color:var(--ink-secondary);">SHA256SUMS.txt</p>`;
+        : `<p style="margin:0;color:var(--ink-secondary);">SHA256SUMS.txt — <a href="${st.rel.sumsUrl}" target="_blank" rel="noopener" style="color:var(--emerald);text-decoration:underline;">GitHub Releases ↗</a></p>`;
       document.querySelectorAll(".copy-btn").forEach(btn => btn.addEventListener("click", () => {
         navigator.clipboard?.writeText(btn.dataset.h || "").catch(() => {});
         btn.textContent = t("copied");
@@ -1177,20 +1439,17 @@
         if (!d || !Array.isArray(d.assets) || !d.assets.length) return;
         const find = (fn) => d.assets.find(a => fn(a.name || ""));
         const mb = (b) => Math.round(((b || 0) / 1048576) * 10) / 10;
-        const pack = (a, k, badge, rec, os) => {
-          if (!a) return null;
-          const fb = (FALLBACK.assets[os] || []).find(x => x.name === a.name);
-          return { k, name: a.name, mb: mb(a.size), badge, rec, url: a.browser_download_url, sha: fb ? fb.sha : null };
-        };
+        const pack = (a, k, badge, rec) => a ? { k, name: a.name, mb: mb(a.size), badge, rec, url: a.browser_download_url, sha: null } : null;
         const sums = find(n => n.toUpperCase().includes("SHA256"));
         st.rel = {
           version: (d.name || "").replace(/^MOUSSAHAMDI\s+Notebook\s+/i, "") || d.tag_name,
           date: (d.published_at || FALLBACK.date).slice(0, 10),
           sumsUrl: sums ? sums.browser_download_url : FALLBACK.sumsUrl,
           assets: {
-            windows: [pack(find(n => n.endsWith(".exe")), "winSetup", "EXE", true, "windows"), pack(find(n => n.endsWith(".zip")), "winPort", "ZIP", false, "windows")].filter(Boolean),
-            linux: [pack(find(n => n.endsWith(".AppImage")), "linApp", "AppImage", true, "linux"), pack(find(n => n.endsWith(".deb")), "linDeb", "DEB", false, "linux"), pack(find(n => n.endsWith(".rpm")), "linRpm", "RPM", false, "linux"), pack(find(n => n.endsWith(".tar.gz")), "linTar", "TAR.GZ", false, "linux")].filter(Boolean),
-            macos: [pack(find(n => n.includes("arm64") && n.endsWith(".dmg")), "macArm", "Apple Silicon", true, "macos"), pack(find(n => n.includes("x86_64") && n.endsWith(".dmg")), "macInt", "Intel x64", false, "macos")].filter(Boolean)
+            windows: [pack(find(n => n.endsWith(".exe")), "winSetup", "EXE", true), pack(find(n => n.endsWith(".zip")), "winPort", "ZIP", false)].filter(Boolean),
+            linux: [pack(find(n => n.endsWith(".AppImage")), "linApp", "AppImage", true), pack(find(n => n.endsWith(".deb")), "linDeb", "DEB", false), pack(find(n => n.endsWith(".rpm")), "linRpm", "RPM", false), pack(find(n => n.endsWith(".tar.gz")), "linTar", "TAR.GZ", false)].filter(Boolean),
+            macos: [pack(find(n => n.includes("arm64") && n.endsWith(".dmg")), "macArm", "Apple Silicon", true), pack(find(n => n.includes("x86_64") && n.endsWith(".dmg")), "macInt", "Intel x64", false)].filter(Boolean),
+            android: MOBILE_ASSETS
           }
         };
         st.live = true;
@@ -1201,7 +1460,7 @@
     const sel = document.getElementById("lang-select");
     sel.innerHTML = LANGS.map(l => `<option value="${l.code}">${l.label}</option>`).join("");
     sel.addEventListener("change", e => setLang(e.target.value));
-    document.getElementById("theme-toggle").addEventListener("click", () => setTheme(st.theme === "dark" ? "light" : "dark"));
+    document.querySelectorAll("[data-set-theme]").forEach(btn => btn.addEventListener("click", () => setTheme(btn.dataset.setTheme)));
     document.getElementById("mobile-btn").addEventListener("click", () => document.getElementById("mobile-drawer").classList.toggle("is-open"));
     document.querySelectorAll("#mobile-drawer a").forEach(a => a.addEventListener("click", () => document.getElementById("mobile-drawer").classList.remove("is-open")));
 
