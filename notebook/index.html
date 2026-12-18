@@ -494,8 +494,10 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .shot-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--emerald); }
-    .shot-thumb { background: #101520; height: 210px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .shot-thumb { background: #101520; height: 225px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .shot-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.35s ease; }
+    .shot-card.is-mobile .shot-thumb { background: var(--bg-subtle); height: 320px; padding: 10px; }
+    .shot-card.is-mobile .shot-thumb img { width: auto; height: 100%; max-width: 100%; object-fit: contain; border-radius: 12px; box-shadow: var(--shadow-sm); }
     .shot-card:hover .shot-thumb img { transform: scale(1.03); }
     .shot-info { padding: 16px 18px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
     .shot-info h3 { margin: 0; font-size: 0.96rem; font-weight: 800; }
@@ -687,10 +689,11 @@
             </div>
             <div id="stage-tabs" class="stage-tabs">
               <button type="button" class="stage-tab is-active" data-shot="0" data-i18n="stSplash">الهوية الجديدة 1.8.5</button>
-              <button type="button" class="stage-tab" data-shot="1" data-i18n="stHome">الواجهة والتبويبات</button>
-              <button type="button" class="stage-tab" data-shot="2" data-i18n="stFav">المفضلة والشريط</button>
-              <button type="button" class="stage-tab" data-shot="3" data-i18n="stSearch">بحث 200K+ ملاحظة</button>
-              <button type="button" class="stage-tab" data-shot="4" data-i18n="stCal">التقويم (6 عروض)</button>
+              <button type="button" class="stage-tab" data-shot="1" data-i18n="stHome">الملاحظات المكتوبة</button>
+              <button type="button" class="stage-tab" data-shot="2" data-i18n="stPhotos">الصور والمستندات</button>
+              <button type="button" class="stage-tab" data-shot="3" data-i18n="stVideos">ريلز 8 ثوانٍ</button>
+              <button type="button" class="stage-tab" data-shot="4" data-i18n="stRadio">الراديو والعلامات</button>
+              <button type="button" class="stage-tab" data-shot="6" data-i18n="stMobReels">الموبايل (الريلز)</button>
             </div>
             <button id="stage-zoom-btn" type="button" class="btn btn-secondary btn-sm" data-i18n="zoomBtn">تكبير ⤢</button>
           </div>
@@ -820,13 +823,20 @@
       </div>
     </section>
 
-    <!-- Screenshots Gallery -->
+    <!-- Screenshots Gallery (All 10 Languages — Desktop 1.8.5 & Mobile 1.2.0) -->
     <section id="screenshots" class="section section-alt">
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="shotsEyebrow">معرض اللقطات والهوية البصرية</span>
-          <h2 class="section-title" data-i18n="shotsTitle">شاهد البرنامج من الداخل</h2>
-          <p class="section-sub" data-i18n="shotsSub">شاشة الترحيب بالهوية البصرية الجديدة ولقطات حقيقية من قاعدة بيانات تحتوي على أكثر من 200,000 ملاحظة. اضغط على أي لقطة للتكبير.</p>
+        <div class="section-head-row">
+          <div class="section-head">
+            <span class="eyebrow" data-i18n="shotsEyebrow">معرض اللقطات بكل اللغات الـ 10</span>
+            <h2 class="section-title" data-i18n="shotsTitle">شاهد سطح المكتب 1.8.5 والموبايل 1.2.0 بلغتك</h2>
+            <p class="section-sub" data-i18n="shotsSub">تتغيّر جميع لقطات الشاشة تلقائياً عند تبديل اللغة أعلى الصفحة (10 لغات كاملة) مع استعراض التنسيقات الأربعة لراحة العين. اضغط على أي لقطة للتكبير.</p>
+          </div>
+          <div id="shot-filters" class="filter-bar">
+            <button type="button" class="filter-tab is-active" data-sfilter="all" data-i18n="sfAll">الكل (11)</button>
+            <button type="button" class="filter-tab" data-sfilter="desktop" data-i18n="sfDesk">سطح المكتب 1.8.5</button>
+            <button type="button" class="filter-tab" data-sfilter="mobile" data-i18n="sfMob">الموبايل 1.2.0</button>
+          </div>
         </div>
         <div id="shots-grid" class="shots-grid"></div>
       </div>
@@ -986,43 +996,75 @@
   </div>
 
   <script>
-    const RAW_SHOTS = "https://raw.githubusercontent.com/moussahamdi/moussahamdi-notebook/main/docs/screenshots";
+    const RAW_DESK = "https://raw.githubusercontent.com/moussahamdi/moussahamdi-notebook/main/docs/screenshots";
+    const RAW_MOB = "https://raw.githubusercontent.com/moussahamdi/moussahamdi-notebook-mobile/main/docs/screenshots";
 
     const SHOTS = [
       {
-        src: "/notebook/assets/splash_cover.png",
-        title: { ar: "الهوية البصرية الجديدة — 1.8.5 Gold & Mobile 1.2.0", en: "New Visual Identity — 1.8.5 Gold & Mobile 1.2.0", fr: "Nouvelle identité visuelle — 1.8.5 Gold & Mobile 1.2.0", es: "Nueva identidad visual — 1.8.5 Gold y Mobile 1.2.0", de: "Neue visuelle Identität — 1.8.5 Gold & Mobile 1.2.0", it: "Nuova identità visiva — 1.8.5 Gold e Mobile 1.2.0" },
-        desc: { ar: "الشعار الأصلي بخلفية بيضاء ناصعة وألوان الطيف السبعة مع 4 تنسيقات مريحة للعين (الأبيض، الأحمر الدافئ، البني ورق قديم، الأسود).", en: "The original emblem recolored on pure white with the 7 spectrum colors alongside 4 eye-comfort themes (White, Warm Red, Antique Paper Brown, Black).", fr: "L'emblème d'origine sur fond blanc pur aux 7 couleurs du spectre avec 4 thèmes reposants.", es: "El emblema original sobre blanco puro con los 7 colores del espectro y 4 temas cómodos para la vista.", de: "Das Original-Emblem auf reinem Weiß in den 7 Spektralfarben mit 4 augenschonenden Themes.", it: "L'emblema originale su bianco puro nei 7 colori dello spettro con 4 temi riposanti." }
+        platform: "desktop",
+        srcFn: () => "/notebook/assets/splash_cover.png",
+        title: { ar: "الهوية البصرية الجديدة — 1.8.5 Gold & Mobile 1.2.0", en: "New Visual Identity — 1.8.5 Gold & Mobile 1.2.0", fr: "Nouvelle identité visuelle — 1.8.5 Gold & Mobile 1.2.0", es: "Nueva identidad visual — 1.8.5 Gold y Mobile 1.2.0", de: "Neue visuelle Identität — 1.8.5 Gold & Mobile 1.2.0", it: "Nuova identità visiva — 1.8.5 Gold e Mobile 1.2.0", zh: "全新视觉标识 — 1.8.5 Gold & Mobile 1.2.0", ja: "新しいビジュアルアイデンティティ — 1.8.5 & 1.2.0", ru: "Новый фирменный стиль — 1.8.5 Gold и Mobile 1.2.0", tr: "Yeni Görsel Kimlik — 1.8.5 Gold & Mobile 1.2.0" },
+        desc: { ar: "الشعار الأصلي بخلفية بيضاء ناصعة وألوان الطيف السبعة مع 4 تنسيقات مريحة للعين (الأبيض، الأحمر الدافئ، البني ورق قديم، الأسود).", en: "The original emblem recolored on pure white with the 7 spectrum colors alongside 4 eye-comfort themes (White, Warm Red, Antique Paper Brown, Black).", fr: "L'emblème d'origine sur fond blanc pur aux 7 couleurs du spectre avec 4 thèmes reposants.", es: "El emblema original sobre blanco puro con los 7 colores del espectro y 4 temas cómodos.", de: "Das Original-Emblem auf reinem Weiß in den 7 Spektralfarben mit 4 augenschonenden Themes.", it: "L'emblema originale su bianco puro nei 7 colori dello spettro con 4 temi riposanti.", zh: "纯白底色与七彩虹原版徽标，搭配 4 种护眼主题（纯白、暖红、复古纸页、暗黑）。", ja: "純白背景に7色スペクトルのロゴと4つの目に優しいテーマ。", ru: "Оригинальная эмблема в 7 цветах спектра на белом фоне и 4 комфортные темы.", tr: "Saf beyaz arka planda 7 tayf rengi logo ve 4 göz yormayan tema." }
       },
       {
-        src: `${RAW_SHOTS}/02_home_collapsible_sections.png`,
-        title: { ar: "الواجهة الرئيسية، الأقسام القابلة للطي، والتبويبات الجانبية", en: "Home View, Multi-Collapsible Sections & Persistent Tabs", fr: "Accueil, sections pliables & onglets persistants", es: "Inicio, secciones plegables y pestañas permanentes", de: "Startansicht, einklappbare Bereiche & dauerhafte Tabs", it: "Home, sezioni richiudibili e schede persistenti" },
-        desc: { ar: "في الإصدار 1.8.5 Gold تم تقليص قائمة التبويبات الجانبية لأيقونات فقط مع إبراز أزرار الإضافة وشريط المحاور الأربعة (المكتوبة ← الصور ← الفيديوهات ← الراديو).", en: "In 1.8.5 Gold, the tabs sidebar is compacted to icons-only with prominent Add actions and the 4-hub bar (Notes → Photos → Videos → Radio).", fr: "En 1.8.5 Gold, la barre d'onglets passe en icônes seules avec boutons d'ajout mis en avant et barre des 4 pôles.", es: "En 1.8.5 Gold la barra lateral usa solo iconos, botones de añadir destacados y barra de 4 módulos.", de: "In 1.8.5 Gold ist die Tab-Leiste kompakt als reine Symbolleiste gestaltet mit 4-Hub-Navigation.", it: "In 1.8.5 Gold la barra laterale è compatta a sole icone con barra dei 4 hub principali." }
+        platform: "desktop",
+        srcFn: (l) => `${RAW_DESK}/langs/${l}/01_home_notes.jpg`,
+        title: { ar: "سطح المكتب 1.8.5 — الملاحظات المكتوبة (التنسيق الأبيض)", en: "Desktop 1.8.5 — Written Notes Hub (White Theme)", fr: "Bureau 1.8.5 — Notes écrites (Thème Blanc)", es: "Escritorio 1.8.5 — Notas escritas (Tema Blanco)", de: "Desktop 1.8.5 — Textnotizen (Weißes Theme)", it: "Desktop 1.8.5 — Note scritte (Tema Bianco)", zh: "桌面版 1.8.5 — 文字笔记中心（纯白主题）", ja: "デスクトップ 1.8.5 — テキストノート（ホワイト）", ru: "ПК 1.8.5 — Письменные заметки (Белая тема)", tr: "Masaüstü 1.8.5 — Yazılı Notlar (Beyaz Tema)" },
+        desc: { ar: "شريط المحاور الأربعة (المكتوبة ← الصور ← الفيديوهات ← الراديو)، أزرار إضافة بارزة، وقائمة تبويبات جانبية بأيقونات فقط.", en: "4-hub navigation bar (Notes → Photos → Videos → Radio), prominent Add buttons, and compact icons-only tabs sidebar.", fr: "Barre des 4 pôles, boutons d'ajout mis en avant et barre d'onglets compacte en icônes.", es: "Barra de 4 módulos, botones de añadir destacados y barra lateral compacta solo iconos.", de: "4-Hub-Leiste, hervorgehobene Plus-Buttons und kompakte Symbol-Tab-Leiste.", it: "Barra 4 hub, pulsanti di aggiunta evidenti e barra laterale compatta a sole icone.", zh: "四大中心导航栏、醒目添加按钮与紧凑图标侧边栏。", ja: "4ハブナビゲーション、目立つ追加ボタン、アイコンのみのサイドバー。", ru: "Панель 4 разделов, заметные кнопки добавления и компактные вкладки-иконки.", tr: "4 merkez çubuğu, belirgin Ekle düğmeleri ve yalnızca simgeli sekme çubuğu." }
       },
       {
-        src: `${RAW_SHOTS}/03_titlebar_favorites_tabs.png`,
-        title: { ar: "شريط العنوان وقوائم المفضلة المتداخلة", en: "Branded Title Bar & Nested Favorites", fr: "Barre de titre & favoris imbriqués", es: "Barra de título y favoritos anidados", de: "Titelleiste & verschachtelte Favoriten", it: "Barra del titolo e preferiti nidificati" },
-        desc: { ar: "مجلدات وصفحات مفضلة متداخلة والوصول السريع للتقويم والبحث الفوري وتبديل التنسيقات الأربعة مباشرة من الواجهة.", en: "Nested favorite folders & pages with quick access to calendar, instant search, and live 4-theme switching.", fr: "Dossiers favoris imbriqués, accès rapide au calendrier, recherche instantanée et 4 thèmes.", es: "Carpetas favoritas anidadas, calendario, búsqueda instantánea y selector de 4 temas.", de: "Verschachtelte Favoritenordner, Kalender, Sofortsuche und direkter 4-Theme-Wechsel.", it: "Cartelle preferite nidificate, calendario, ricerca istantanea e selettore 4 temi." }
+        platform: "desktop",
+        srcFn: (l) => `${RAW_DESK}/langs/${l}/02_photos_scanner.jpg`,
+        title: { ar: "سطح المكتب 1.8.5 — الصور وماسح المستندات (البني ورق قديم)", en: "Desktop 1.8.5 — Photos & Student Doc Scanner (Antique Brown)", fr: "Bureau 1.8.5 — Photos & Scanner (Papier ancien)", es: "Escritorio 1.8.5 — Fotos y Escáner (Papel antiguo)", de: "Desktop 1.8.5 — Fotos & Scanner (Altes Papier)", it: "Desktop 1.8.5 — Foto e Scanner (Carta antica)", zh: "桌面版 1.8.5 — 相册与文档扫描（复古纸页主题）", ja: "デスクトップ 1.8.5 — 写真・書類スキャナー（古紙ブラウン）", ru: "ПК 1.8.5 — Фото и сканер документов (Старая бумага)", tr: "Masaüstü 1.8.5 — Fotoğraf ve Belge Tarayıcı (Eski Kağıt)" },
+        desc: { ar: "تحويل الصور لمستندات وملاحظات يدوية مصنّفة مع الخصائص البصرية (مثل لون الزهرة) وربط جهات الاتصال كذكريات.", en: "Convert photos into clean student documents and handwritten notes with visual properties (e.g. flower color) and contact links.", fr: "Documents étudiants, notes manuscrites, propriétés visuelles et contacts liés.", es: "Documentos estudiantiles, notas manuscritas, atributos visuales y contactos.", de: "Dokumentenscanner, Handschrift-Notizen, visuelle Eigenschaften und Kontakte.", it: "Scanner documenti, note manoscritte, proprietà visive e contatti collegati.", zh: "学生文档扫描、手写笔记分类、视觉属性与联系人关联。", ja: "学生向け書類スキャン、手書きノート分類、視覚プロパティと連絡先連携。", ru: "Сканирование документов, рукописные заметки, визуальные свойства и контакты.", tr: "Öğrenci belge tarayıcı, el yazısı notlar, görsel özellikler ve kişi bağlantıları." }
       },
       {
-        src: `${RAW_SHOTS}/04_search_engine_200k.png`,
-        title: { ar: "محرك البحث الفوري عبر 200,000+ ملاحظة", en: "Instant SQL Search across 200,000+ Notes", fr: "Moteur de recherche SQL sur 200 000+ notes", es: "Buscador SQL instantáneo en 200.000+ notas", de: "Sofortsuche über 200.000+ Notizen", it: "Ricerca SQL istantanea su 200.000+ note" },
-        desc: { ar: "استرجاع آلاف النتائج خلال أجزاء من الثانية بفضل 31 فهرساً، مع البحث في الخصائص البصرية للصور والفيديوهات وجهات الاتصال.", en: "Sub-second results via 31 SQLite indexes, now supporting visual properties on photos/reels and linked contacts.", fr: "Résultats en une fraction de seconde grâce aux 31 index SQLite (texte, photos et vidéos).", es: "Resultados en fracciones de segundo mediante 31 índices SQLite (texto, fotos y reels).", de: "Ergebnisse in Sekundenbruchteilen über 31 SQLite-Indizes (Text, Fotos & Reels).", it: "Risultati in frazioni di secondo con 31 indici SQLite (testo, foto e reels)." }
+        platform: "desktop",
+        srcFn: (l) => `${RAW_DESK}/langs/${l}/03_videos_reels.jpg`,
+        title: { ar: "سطح المكتب 1.8.5 — الفيديوهات وريلز 8 ثوانٍ (الأحمر الدافئ)", en: "Desktop 1.8.5 — 8s Video Reels Hub (Warm Red)", fr: "Bureau 1.8.5 — Reels vidéo 8s (Rouge doux)", es: "Escritorio 1.8.5 — Reels de 8s (Rojo cálido)", de: "Desktop 1.8.5 — 8s-Video-Reels (Warmes Rot)", it: "Desktop 1.8.5 — Reels 8s (Rosso caldo)", zh: "桌面版 1.8.5 — 8秒短视频笔记（暖红护眼主题）", ja: "デスクトップ 1.8.5 — 8秒動画リール（ウォームレッド）", ru: "ПК 1.8.5 — 8-сек видео-рилсы (Тёплый красный)", tr: "Masaüstü 1.8.5 — 8sn Video Reels (Sıcak Kırmızı)" },
+        desc: { ar: "مقاطع فيديو 8 ثوانٍ بقاعدة الإعجاب اليومي (1/يوم تراكمي) والمشاهدات اليومية (حد أقصى 5/يوم) وخصائص اللون والذكريات.", en: "8-second video notes with cumulative daily likes (max 1/day), daily views (max 5/day), color properties & linked contacts.", fr: "Notes vidéo 8s : 1 j'aime max/jour, 5 vues comptées max/jour, propriétés visuelles.", es: "Notas de video 8s: máx. 1 me gusta/día, máx. 5 vistas/día y propiedades visuales.", de: "8s-Videonotizen: max. 1 Like/Tag, max. 5 Aufrufe/Tag und visuelle Merkmale.", it: "Note video 8s: max 1 like/giorno, max 5 visualizzazioni/giorno e proprietà visive.", zh: "8秒视频笔记：每日限赞1次（累计）、每日最多计5次观看及视觉属性。", ja: "8秒動画ノート：1日1いいね上限・1日5回視聴カウント・視覚プロパティ。", ru: "8-секундные видеозаметки: 1 лайк/день, до 5 просмотров/день и свойства.", tr: "8sn video notlar: günde maks 1 beğeni, maks 5 izlenme ve görsel özellikler." }
       },
       {
-        src: `${RAW_SHOTS}/05_calendar_month_view.png`,
-        title: { ar: "التقويم والمواعيد — العرض الشهري (RTL)", en: "6-View Calendar — Month View (RTL)", fr: "Calendrier 6 vues — Vue mois", es: "Calendario 6 vistas — Vista mensual", de: "6-Ansichten-Kalender — Monatsansicht", it: "Calendario 6 viste — Vista mensile" },
-        desc: { ar: "عرض شهري واضح مع عدّاد المواعيد اليومي ودعم أصيل لـ 10 لغات بين RTL وLTR.", en: "Clean monthly overview with daily counters and native RTL/LTR support across 10 languages.", fr: "Vue mensuelle claire avec compteur quotidien et support natif de 10 langues.", es: "Vista mensual con contador diario y soporte nativo RTL/LTR en 10 idiomas.", de: "Klare Monatsübersicht mit Terminzähler und nativer Unterstützung für 10 Sprachen.", it: "Vista mensile chiara con contatore giornaliero e supporto nativo per 10 lingue." }
+        platform: "desktop",
+        srcFn: (l) => `${RAW_DESK}/langs/${l}/04_radio_markers.jpg`,
+        title: { ar: "سطح المكتب 1.8.5 — الراديو وعلامات الثواني (التنسيق الأسود)", en: "Desktop 1.8.5 — Radio & Timestamp Markers (Black Theme)", fr: "Bureau 1.8.5 — Radio à marqueurs (Thème Noir)", es: "Escritorio 1.8.5 — Radio con marcadores (Tema Negro)", de: "Desktop 1.8.5 — Radio mit Zeitmarken (Schwarz)", it: "Desktop 1.8.5 — Radio con marker (Tema Nero)", zh: "桌面版 1.8.5 — 语音电台与秒级标记（暗黑主题）", ja: "デスクトップ 1.8.5 — ラジオと秒単位マーカー（ブラック）", ru: "ПК 1.8.5 — Радио и метки по секундам (Чёрная тема)", tr: "Masaüstü 1.8.5 — Radyo ve Saniye İşaretleri (Siyah Tema)" },
+        desc: { ar: "تشغيل متسلسل للملاحظات الصوتية النقية PCM مع وضع علامات وتعليقات على ثواني المقطع والقفز إليها بنقرة واحدة.", en: "Sequential clean PCM audio radio with second-by-second timestamp markers, comments, and 1-click seek.", fr: "Radio audio PCM séquentielle avec marqueurs commentés à la seconde près.", es: "Radio PCM secuencial con marcadores comentados segundo a segundo.", de: "Sequentielles PCM-Radio mit kommentierten Sekunden-Zeitmarken.", it: "Radio PCM sequenziale con marker commentati al secondo.", zh: "顺序播放纯净PCM语音笔记，支持按秒添加文字标记并一键跳转。", ja: "PCM音声ノートの連続再生と秒単位コメントマーカー・ワンクリック移動。", ru: "Последовательное PCM-радио с комментариями к каждой секунде записи.", tr: "Temiz PCM ses radyosu ve saniye bazlı yorum işaretleriyle tek tıkla atlama." }
       },
       {
-        src: `${RAW_SHOTS}/06_calendar_twoweek_view.png`,
-        title: { ar: "التقويم والمواعيد — عرض الأسبوعين", en: "6-View Calendar — Two-Week View", fr: "Calendrier — Vue quinzaine", es: "Calendario — Vista quincenal", de: "Kalender — 2-Wochen-Ansicht", it: "Calendario — Vista bisettimanale" },
-        desc: { ar: "متابعة تفصيلية لمواعيد أسبوعين متتاليين مع التوقيت الدقيق وشارة «طوال اليوم».", en: "Detailed 14-day schedule displaying exact time ranges and all-day badges.", fr: "Planning détaillé sur 14 jours avec plages horaires précises.", es: "Agenda detallada de 14 días con horarios exactos y eventos de todo el día.", de: "Detaillierter 14-Tage-Plan mit genauen Zeitfenstern und Ganztages-Markierung.", it: "Pianificazione dettagliata su 14 giorni con fasce orarie ed eventi giornalieri." }
+        platform: "desktop",
+        srcFn: (l) => `${RAW_DESK}/langs/${l}/05_calendar.jpg`,
+        title: { ar: "سطح المكتب 1.8.5 — تقويم الـ 6 عروض (RTL / LTR)", en: "Desktop 1.8.5 — 6-View Calendar (RTL & LTR)", fr: "Bureau 1.8.5 — Calendrier 6 vues", es: "Escritorio 1.8.5 — Calendario 6 vistas", de: "Desktop 1.8.5 — 6-Ansichten-Kalender", it: "Desktop 1.8.5 — Calendario 6 viste", zh: "桌面版 1.8.5 — 六视图日历", ja: "デスクトップ 1.8.5 — 6ビューカレンダー", ru: "ПК 1.8.5 — Календарь (6 видов)", tr: "Masaüstü 1.8.5 — 6 Görünümlü Takvim" },
+        desc: { ar: "جدولة المواعيد بـ 6 طرق عرض (سنة، شهر، أسبوعين، أسبوع، يوم، ساعات) بدعم أصيل لجميع اللغات الـ 10.", en: "Schedule events across 6 views (year, month, 2-week, week, day, hours) with native support across all 10 languages.", fr: "6 vues calendrier avec support natif des 10 langues.", es: "6 vistas de calendario con soporte nativo en los 10 idiomas.", de: "6 Kalenderansichten mit nativer Unterstützung für alle 10 Sprachen.", it: "6 viste calendario con supporto nativo in tutte le 10 lingue.", zh: "支持年/月/双周/周/日/小时六种视图，完整适配 10 种语言。", ja: "年・月・2週間・週・日・時間の6ビューを10言語でサポート。", ru: "6 режимов календаря с полной поддержкой всех 10 языков.", tr: "10 dilde yerel destekle 6 farklı takvim görünümü." }
       },
       {
-        src: `${RAW_SHOTS}/07_calendar_day_view.png`,
-        title: { ar: "التقويم والمواعيد — العرض اليومي", en: "6-View Calendar — Day View", fr: "Calendrier — Vue jour", es: "Calendario — Vista diaria", de: "Kalender — Tagesansicht", it: "Calendario — Vista giornaliera" },
-        desc: { ar: "قائمة مواعيد اليوم مرتّبة بالقسم والموقع مع زر «فتح الملاحظة» المباشر لكل موعد.", en: "Focused daily agenda displaying section, location, and one-click Open Note action.", fr: "Agenda du jour avec section, lieu et ouverture directe de la note.", es: "Agenda diaria con sección, ubicación y apertura directa de la nota.", de: "Tagesagenda mit Bereich, Ort und direktem Öffnen der zugehörigen Notiz.", it: "Agenda giornaliera con sezione, luogo e apertura diretta della nota." }
+        platform: "mobile",
+        srcFn: (l) => `${RAW_MOB}/langs/${l}/01_reels.jpg`,
+        title: { ar: "الموبايل 1.2.0 — 1. مقاطع الريلز 8 ثوانٍ (الشاشة الأولى)", en: "Mobile 1.2.0 — 1. 8s Video Reels (Launch Screen)", fr: "Mobile 1.2.0 — 1. Reels 8s (Accueil)", es: "Móvil 1.2.0 — 1. Reels 8s (Inicio)", de: "Mobil 1.2.0 — 1. 8s-Reels (Start)", it: "Mobile 1.2.0 — 1. Reels 8s (Avvio)", zh: "手机版 1.2.0 — 1. 8秒短视频（默认首页）", ja: "モバイル 1.2.0 — 1. 8秒リール（起動画面）", ru: "Мобильный 1.2.0 — 1. 8-сек Рилсы (Старт)", tr: "Mobil 1.2.0 — 1. 8sn Reels (Açılış Ekranı)" },
+        desc: { ar: "تُفتح أولاً عند تشغيل التطبيق بتمرير عمودي شبيه بتيك توك، مع إعجاب يومي (1/يوم)، مشاهدات (5/يوم)، وخصائص وجهات اتصال.", en: "Opens immediately on launch with TikTok-style vertical scrolling, daily like (1/day), counted views (5/day), properties & contacts.", fr: "S'ouvre dès le lancement façon TikTok avec j'aime/jour, 5 vues/jour et propriétés.", es: "Abre al instante estilo TikTok con me gusta/día, 5 vistas/día y propiedades.", de: "Startet sofort im TikTok-Stil mit 1 Like/Tag, 5 Aufrufen/Tag & Kontakten.", it: "Si apre subito in stile TikTok con 1 like/giorno, 5 viste/giorno e proprietà.", zh: "启动即进入抖音式竖屏8秒视频笔记，支持每日限赞、限5次浏览与属性标记。", ja: "起動直後に8秒縦型動画ノートを表示。1日1いいね・5回視聴・連絡先連携。", ru: "Открывается сразу в стиле TikTok: 1 лайк/день, 5 просмотров/день и свойства.", tr: "Açılışta doğrudan TikTok tarzı 8sn video notlar, günlük beğeni ve izlenme." }
+      },
+      {
+        platform: "mobile",
+        srcFn: (l) => `${RAW_MOB}/langs/${l}/02_photos.jpg`,
+        title: { ar: "الموبايل 1.2.0 — 2. ألبوم الصور وماسح المستندات (البني)", en: "Mobile 1.2.0 — 2. Photo Album & Doc Scanner (Brown)", fr: "Mobile 1.2.0 — 2. Album photo & Scanner (Papier)", es: "Móvil 1.2.0 — 2. Álbum y Escáner (Papel)", de: "Mobil 1.2.0 — 2. Fotoalbum & Scanner (Papier)", it: "Mobile 1.2.0 — 2. Album e Scanner (Carta)", zh: "手机版 1.2.0 — 2. 相册与文档扫描（复古纸页）", ja: "モバイル 1.2.0 — 2. 写真・書類スキャナー（古紙）", ru: "Мобильный 1.2.0 — 2. Фото и сканер (Старая бумага)", tr: "Mobil 1.2.0 — 2. Albüm ve Belge Tarayıcı (Eski Kağıt)" },
+        desc: { ar: "تحويل صور الكاميرا لمستندات للطلاب وتصنيف الملاحظات المكتوبة باليد مع الخصائص البصرية وربط الأشخاص.", en: "Turn camera shots into crisp student documents or categorized handwritten notes with visual properties & contact memories.", fr: "Transformez vos photos en documents nets ou notes manuscrites classées.", es: "Convierte fotos en documentos para estudiantes o notas manuscritas.", de: "Kamerafotos in Dokumente oder kategorisierte Handschrift-Notizen umwandeln.", it: "Trasforma foto in documenti nitidi o appunti manoscritti classificati.", zh: "离线将相机照片转为清晰学习文档或手写笔记，支持视觉属性与人物关联。", ja: "カメラ写真をオフラインで書類や手書きノートに変換・分類。", ru: "Офлайн-сканер документов и рукописных заметок со свойствами и контактами.", tr: "Kamera fotoğraflarını çevrimdışı belge ve el yazısı notlara dönüştürün." }
+      },
+      {
+        platform: "mobile",
+        srcFn: (l) => `${RAW_MOB}/langs/${l}/03_notes.jpg`,
+        title: { ar: "الموبايل 1.2.0 — 3. الملاحظات الكتابية (الأيقونة الوسطى ★)", en: "Mobile 1.2.0 — 3. Written Notes (Center Tab ★)", fr: "Mobile 1.2.0 — 3. Notes écrites (Onglet central ★)", es: "Móvil 1.2.0 — 3. Notas escritas (Pestaña central ★)", de: "Mobil 1.2.0 — 3. Textnotizen (Mitte ★)", it: "Mobile 1.2.0 — 3. Note scritte (Centro ★)", zh: "手机版 1.2.0 — 3. 文字笔记（底部正中图标 ★）", ja: "モバイル 1.2.0 — 3. テキストノート（中央タブ ★）", ru: "Мобильный 1.2.0 — 3. Текстовые заметки (Центр ★)", tr: "Mobil 1.2.0 — 3. Yazılı Notlar (Orta Sekme ★)" },
+        desc: { ar: "أساس البرنامج في منتصف الأيقونات الخمس بـ 13 نوع ملاحظات متخصصاً وتطابق كامل مع قاعدة بيانات سطح المكتب.", en: "The core app centered in the 5-tab bar with all 13 note types, sections, calendar, favorites, and 100% Desktop SQLite parity.", fr: "Le cœur de l'application au centre des 5 onglets avec les 13 types de notes.", es: "El núcleo de la app en el centro con los 13 tipos de notas y paridad SQLite.", de: "Der Kern in der Mitte mit allen 13 Notiztypen und voller Desktop-Parität.", it: "Il cuore dell'app al centro con tutti i 13 tipi di note e parità SQLite.", zh: "位于底部5图标正中，包含全部13种专业笔记类型并与桌面端完全同步。", ja: "5タブの中央に配置された中核機能。13種類の専門ノートとPC完全互換。", ru: "Основа приложения в центре 5 вкладок: 13 типов заметок и полная синхронизация.", tr: "5 sekmenin ortasında temel uygulama: 13 not türü ve masaüstü tam uyumu." }
+      },
+      {
+        platform: "mobile",
+        srcFn: (l) => `${RAW_MOB}/langs/${l}/04_radio.jpg`,
+        title: { ar: "الموبايل 1.2.0 — 4. الراديو وعلامات الثواني (الأسود)", en: "Mobile 1.2.0 — 4. Radio & Timestamp Markers (Black)", fr: "Mobile 1.2.0 — 4. Radio & Marqueurs (Noir)", es: "Móvil 1.2.0 — 4. Radio y Marcadores (Negro)", de: "Mobil 1.2.0 — 4. Radio & Zeitmarken (Schwarz)", it: "Mobile 1.2.0 — 4. Radio e Marker (Nero)", zh: "手机版 1.2.0 — 4. 语音电台与秒级标记（暗黑）", ja: "モバイル 1.2.0 — 4. ラジオと秒マーカー（ブラック）", ru: "Мобильный 1.2.0 — 4. Радио и метки (Чёрная тема)", tr: "Mobil 1.2.0 — 4. Radyo ve Saniye İşaretleri (Siyah)" },
+        desc: { ar: "ملاحظات صوتية متسلسلة مع وضع علامات داخل ثواني التسجيل وكتابة تعليق لكل ثانية والقفز الفوري إليها.", en: "Sequential voice notes with second-by-second timestamp markers, comments, and instant jump.", fr: "Notes vocales séquentielles avec marqueurs temporels commentés.", es: "Notas de voz secuenciales con marcadores comentados por segundo.", de: "Sequentielle Sprachnotizen mit sekundengenauen Kommentar-Markierungen.", it: "Note vocali sequenziali con marker temporali commentati.", zh: "连续播放语音笔记，在任意秒数添加评论标记并一键定位。", ja: "音声ノートの連続再生と秒ごとのコメントマーカー機能。", ru: "Голосовые заметки с комментариями к конкретным секундам записи.", tr: "Sesli notlara saniye bazlı yorum işaretleri ekleyin ve anında atlayın." }
+      },
+      {
+        platform: "mobile",
+        srcFn: (l) => `${RAW_MOB}/langs/${l}/05_tools.jpg`,
+        title: { ar: "الموبايل 1.2.0 — 5. الأدوات، 4 تنسيقات و10 لغات (الأحمر الدافئ)", en: "Mobile 1.2.0 — 5. Tools, 4 Themes & 10 Languages (Warm Red)", fr: "Mobile 1.2.0 — 5. Outils, 4 thèmes & 10 langues", es: "Móvil 1.2.0 — 5. Herramientas, 4 temas y 10 idiomas", de: "Mobil 1.2.0 — 5. Tools, 4 Themes & 10 Sprachen", it: "Mobile 1.2.0 — 5. Strumenti, 4 temi e 10 lingue", zh: "手机版 1.2.0 — 5. 工具、4种主题与10种语言（暖红）", ja: "モバイル 1.2.0 — 5. ツール・4テーマ・10言語（ウォームレッド）", ru: "Мобильный 1.2.0 — 5. Инструменты, 4 темы и 10 языков", tr: "Mobil 1.2.0 — 5. Araçlar, 4 Tema ve 10 Dil (Sıcak Kırmızı)" },
+        desc: { ar: "التبديل الفوري بين التنسيقات الأربعة واللغات الـ 10، والمزامنة عبر USB وWi-Fi، والبحث البصري، ومحرك العملات والوحدات.", en: "Instant switching across all 4 eye-comfort themes & 10 languages, USB/Wi-Fi sync, visual property search, and converters.", fr: "Changement rapide des 4 thèmes et 10 langues, synchro USB/Wi-Fi et recherche visuelle.", es: "Selector de 4 temas y 10 idiomas, sincro USB/Wi-Fi y búsqueda visual.", de: "Schnellwechsel für 4 Themes & 10 Sprachen, USB/Wi-Fi-Sync & visuelle Suche.", it: "Selezione immediata di 4 temi e 10 lingue, sync USB/Wi-Fi e ricerca visiva.", zh: "一键切换4种护眼主题与10种语言，内置USB/Wi-Fi同步、视觉搜索及换算工具。", ja: "4テーマ・10言語の即時切替、USB/Wi-Fi同期、視覚検索、換算ツール。", ru: "Быстрое переключение 4 тем и 10 языков, USB/Wi-Fi синхронизация и поиск.", tr: "4 göz yormayan tema, 10 dil, USB/Wi-Fi senkronizasyon ve görsel arama." }
       }
     ];
 
@@ -1033,6 +1075,10 @@
       { code: "es", label: "Español", dir: "ltr" },
       { code: "de", label: "Deutsch", dir: "ltr" },
       { code: "it", label: "Italiano", dir: "ltr" },
+      { code: "zh", label: "中文", dir: "ltr" },
+      { code: "ja", label: "日本語", dir: "ltr" },
+      { code: "ru", label: "Русский", dir: "ltr" },
+      { code: "tr", label: "Türkçe", dir: "ltr" },
     ];
 
     const MOBILE_ASSETS = [
@@ -1103,7 +1149,8 @@
         heroLead:"الإصدار 1.8.5 Gold لسطح المكتب و1.2.0 للموبايل (Android وHuawei AppGallery): هوية بصرية جديدة بخلفية بيضاء وألوان الطيف السبعة، 4 تنسيقات مريحة للعين، 10 لغات، 13 نوع ملاحظات، ومزامنة محلية عبر USB وWi-Fi — مجاني ومحلي 100%.",
         heroDlOS:"تحميل مجاني لنظام {os}", heroDlFallback:"تحميل مجاني الآن", heroDocsBtn:"دليل الاستخدام والمستندات", heroGithub:"المصدر على GitHub ↗",
         trust1:"مجاني 100% — بلا إعلانات أو اشتراكات", trust2:"محلي بالكامل (SQLite WAL + Zero GMS)", trust3:"مزامنة USB وWi-Fi بين الهاتف والحاسوب",
-        stSplash:"الهوية الجديدة 1.8.5", stHome:"الواجهة والتبويبات", stFav:"المفضلة والشريط", stSearch:"بحث 200K+ ملاحظة", stCal:"التقويم (6 عروض)", zoomBtn:"تكبير ⤢",
+        stSplash:"الهوية الجديدة 1.8.5", stHome:"الملاحظات المكتوبة", stPhotos:"الصور والمستندات", stVideos:"ريلز 8 ثوانٍ", stRadio:"الراديو والعلامات", stMobReels:"الموبايل (الريلز)", zoomBtn:"تكبير ⤢",
+        sfAll:"الكل (11)", sfDesk:"سطح المكتب 1.8.5", sfMob:"الموبايل 1.2.0",
         s0:"سطح المكتب والموبايل", s1:"نوع ملاحظات متخصص", s4:"بحث على 200K–1M ملاحظة", s2:"لغات بدعم RTL/LTR", s3:"تنسيقات مريحة للعين",
         newEyebrow:"تطوير شامل · Desktop 1.8.5 Gold & Mobile 1.2.0", newTitle:"ما الجديد في 1.8.5 Gold وMobile 1.2.0؟", newSub:"تحوّل متكامل يجمع الملاحظات الكتابية ومقاطع الريلز (8 ثوانٍ) وألبوم الصور وماسح المستندات والراديو الصوتي بعلامات الثواني في قاعدة SQLite واحدة متزامنة وهوية بصرية ناصعة بألوان الطيف السبعة.",
         n1Title:"مقاطع ريلز 8 ثوانٍ كملاحظات فيديو ذكية", n1Desc:"تُفتح أولاً في تطبيق الموبايل بتجربة تمرير عمودي تشبه تيك توك، وتتوفر في تبويب الفيديوهات بسطح المكتب: إعجاب تراكمي بحد أقصى مرة واحدة يومياً، احتساب المشاهدة حتى 5 مرات في اليوم، خصائص بصرية (لون الحائط أو السجادة)، وربط جهات الاتصال.",
@@ -1138,7 +1185,8 @@
         heroLead:"Desktop 1.8.5 Gold & Mobile 1.2.0 (Android / Huawei AppGallery): pure white & 7-spectrum visual identity, 4 eye-comfort themes, 10 languages, 13 specialized note types, and offline USB/Wi-Fi sync — 100% free & local.",
         heroDlOS:"Free Download for {os}", heroDlFallback:"Download Free Now", heroDocsBtn:"Read Documentation", heroGithub:"View on GitHub ↗",
         trust1:"100% Free — Zero ads or subscriptions", trust2:"Fully offline (SQLite WAL + Zero GMS)", trust3:"Offline USB & Wi-Fi Desktop ↔ Mobile Sync",
-        stSplash:"1.8.5 Visual Identity", stHome:"Home & Tabs", stFav:"Favorites & Bar", stSearch:"200K+ Search", stCal:"6-View Calendar", zoomBtn:"Zoom ⤢",
+        stSplash:"1.8.5 Identity", stHome:"Written Notes", stPhotos:"Photos & Docs", stVideos:"8s Reels", stRadio:"Radio & Markers", stMobReels:"Mobile Reels", zoomBtn:"Zoom ⤢",
+        sfAll:"All (11)", sfDesk:"Desktop 1.8.5", sfMob:"Mobile 1.2.0",
         s0:"Desktop & Mobile", s1:"Specialized note types", s4:"Query speed on 200K–1M notes", s2:"Languages (RTL & LTR)", s3:"Eye-comfort themes",
         newEyebrow:"Major Ecosystem Upgrade · Desktop 1.8.5 Gold & Mobile 1.2.0", newTitle:"What's New in 1.8.5 Gold & Mobile 1.2.0?", newSub:"One offline SQLite schema uniting written notes, 8-second video reels, photo album & student document scanner, and second-by-second radio markers under a crisp white & 7-spectrum visual identity.",
         n1Title:"8-Second Video Reels as Smart Video Notes", n1Desc:"Opens first on Mobile with TikTok-style vertical scrolling and lives in Desktop's Videos hub: cumulative likes capped at 1 per day, max 5 counted views per day, visual properties (wall/carpet color), and linked contacts.",
@@ -1173,7 +1221,8 @@
         heroLead:"Bureau 1.8.5 Gold et Mobile 1.2.0 (Android / Huawei AppGallery) : nouvelle identité blanc & 7 couleurs du spectre, 4 thèmes reposants, 10 langues, 13 types de notes et synchro USB/Wi-Fi.",
         heroDlOS:"Télécharger ({os})", heroDlFallback:"Télécharger", heroDocsBtn:"Documentation", heroGithub:"GitHub ↗",
         trust1:"100 % Gratuit sans pub ni abonnement", trust2:"100 % hors ligne (SQLite WAL + Zero GMS)", trust3:"Synchro USB & Wi-Fi Bureau ↔ Mobile",
-        stSplash:"Identité 1.8.5", stHome:"Accueil & Onglets", stFav:"Favoris", stSearch:"Recherche 200K+", stCal:"Calendrier", zoomBtn:"Agrandir ⤢",
+        stSplash:"Identité 1.8.5", stHome:"Notes écrites", stPhotos:"Photos & Docs", stVideos:"Reels 8s", stRadio:"Radio & Marqueurs", stMobReels:"Mobile Reels", zoomBtn:"Agrandir ⤢",
+        sfAll:"Tous (11)", sfDesk:"Bureau 1.8.5", sfMob:"Mobile 1.2.0",
         s0:"Bureau & Mobile", s1:"Types de notes", s4:"Recherche sur 200K–1M notes", s2:"Langues (RTL/LTR)", s3:"Thèmes confort visuel",
         newEyebrow:"Évolution majeure · 1.8.5 Gold & Mobile 1.2.0", newTitle:"Quoi de neuf dans 1.8.5 Gold & Mobile 1.2.0 ?", newSub:"Reels vidéo 8s, scanner de documents étudiants, radio à marqueurs seconde par seconde et 4 thèmes confort.",
         n1Title:"Reels vidéo 8 secondes (notes vidéo)", n1Desc:"Ouverture par défaut sur Mobile façon TikTok et pôle Vidéos sur Bureau : 1 j'aime max/jour cumulable, 5 vues comptées max/jour, propriétés visuelles et contacts liés.",
@@ -1206,7 +1255,8 @@
         heroLead:"Escritorio 1.8.5 Gold y Móvil 1.2.0 (Android / Huawei AppGallery): identidad blanco y 7 colores del espectro, 4 temas cómodos, 10 idiomas, 13 tipos de notas y sincronización USB/Wi-Fi.",
         heroDlOS:"Descarga gratuita ({os})", heroDlFallback:"Descargar gratis", heroDocsBtn:"Ver documentación", heroGithub:"GitHub ↗",
         trust1:"100 % Gratis sin anuncios", trust2:"100 % local (SQLite WAL + Zero GMS)", trust3:"Sincronización USB y Wi-Fi",
-        stSplash:"Identidad 1.8.5", stHome:"Inicio y Pestañas", stFav:"Favoritos", stSearch:"Búsqueda 200K+", stCal:"Calendario", zoomBtn:"Ampliar ⤢",
+        stSplash:"Identidad 1.8.5", stHome:"Notas escritas", stPhotos:"Fotos y Docs", stVideos:"Reels 8s", stRadio:"Radio y Marcadores", stMobReels:"Móvil Reels", zoomBtn:"Ampliar ⤢",
+        sfAll:"Todos (11)", sfDesk:"Escritorio 1.8.5", sfMob:"Móvil 1.2.0",
         s0:"Escritorio y Móvil", s1:"Tipos de notas", s4:"Búsqueda en 200K–1M notas", s2:"Idiomas (RTL/LTR)", s3:"Temas cómodos",
         newEyebrow:"Gran actualización · 1.8.5 Gold & Mobile 1.2.0", newTitle:"¿Qué hay de nuevo en 1.8.5 Gold y Mobile 1.2.0?", newSub:"Reels de 8s, escáner de documentos, radio con marcadores por segundo y 4 temas de confort visual.",
         n1Title:"Reels de 8 segundos como notas de video", n1Desc:"Abre primero en Móvil estilo TikTok y vive en Videos de Escritorio: máx. 1 me gusta/día acumulativo, máx. 5 vistas contadas/día, propiedades visuales y contactos.",
@@ -1239,7 +1289,8 @@
         heroLead:"Desktop 1.8.5 Gold & Mobil 1.2.0 (Android / Huawei AppGallery): weißes 7-Farben-Logo, 4 augenschonende Themes, 10 Sprachen, 13 Notiztypen und Offline-USB/Wi-Fi-Sync.",
         heroDlOS:"Kostenlos laden ({os})", heroDlFallback:"Kostenlos laden", heroDocsBtn:"Dokumentation lesen", heroGithub:"GitHub ↗",
         trust1:"100 % Kostenlos & werbefrei", trust2:"100 % offline (SQLite WAL + Zero GMS)", trust3:"Offline USB- & Wi-Fi-Sync",
-        stSplash:"Identität 1.8.5", stHome:"Start & Tabs", stFav:"Favoriten", stSearch:"200K+ Suche", stCal:"Kalender", zoomBtn:"Vollbild ⤢",
+        stSplash:"Identität 1.8.5", stHome:"Textnotizen", stPhotos:"Fotos & Docs", stVideos:"8s-Reels", stRadio:"Radio & Marken", stMobReels:"Mobil Reels", zoomBtn:"Vollbild ⤢",
+        sfAll:"Alle (11)", sfDesk:"Desktop 1.8.5", sfMob:"Mobil 1.2.0",
         s0:"Desktop & Mobil", s1:"Notiztypen", s4:"Suche bei 200K–1M Notizen", s2:"Sprachen (RTL/LTR)", s3:"Augenschonende Themes",
         newEyebrow:"Großes Update · 1.8.5 Gold & Mobile 1.2.0", newTitle:"Was ist neu in 1.8.5 Gold & Mobile 1.2.0?", newSub:"8s-Video-Reels, Dokumenten- & Handschrift-Scanner, Radio mit Sekundemarkern und 4 ruhige Themes.",
         n1Title:"8-Sekunden-Video-Reels als Videonotizen", n1Desc:"Startet mobil im TikTok-Stil und am Desktop im Video-Hub: max. 1 Like/Tag kumulativ, max. 5 gezählte Aufrufe/Tag, visuelle Eigenschaften & Kontakte.",
@@ -1272,7 +1323,8 @@
         heroLead:"Desktop 1.8.5 Gold e Mobile 1.2.0 (Android / Huawei AppGallery): nuova identità bianco e 7 colori dello spettro, 4 temi riposanti, 10 lingue, 13 tipi di note e sync USB/Wi-Fi.",
         heroDlOS:"Download gratuito ({os})", heroDlFallback:"Scarica gratis", heroDocsBtn:"Documentazione", heroGithub:"GitHub ↗",
         trust1:"100% Gratis senza pubblicità", trust2:"100% offline (SQLite WAL + Zero GMS)", trust3:"Sincronizzazione USB e Wi-Fi",
-        stSplash:"Identità 1.8.5", stHome:"Home e Schede", stFav:"Preferiti", stSearch:"Ricerca 200K+", stCal:"Calendario", zoomBtn:"Ingrandisci ⤢",
+        stSplash:"Identità 1.8.5", stHome:"Note scritte", stPhotos:"Foto e Docs", stVideos:"Reels 8s", stRadio:"Radio e Marker", stMobReels:"Mobile Reels", zoomBtn:"Ingrandisci ⤢",
+        sfAll:"Tutti (11)", sfDesk:"Desktop 1.8.5", sfMob:"Mobile 1.2.0",
         s0:"Desktop e Mobile", s1:"Tipi di note", s4:"Ricerca su 200K–1M note", s2:"Lingue (RTL/LTR)", s3:"Temi riposanti",
         newEyebrow:"Grande aggiornamento · 1.8.5 Gold & Mobile 1.2.0", newTitle:"Novità in 1.8.5 Gold e Mobile 1.2.0", newSub:"Reels video di 8s, scanner documenti studenti, radio con marker al secondo e 4 temi confortevoli.",
         n1Title:"Reels video 8 secondi come note video", n1Desc:"Si apre subito su Mobile in stile TikTok e su Desktop nell'hub Video: max 1 like/giorno cumulativo, max 5 visualizzazioni contate/giorno, proprietà visive e contatti.",
@@ -1297,6 +1349,62 @@
         docsCtaTitle:"Cerchi la guida per 1.8.5, Mobile 1.2.0 o sincronizzazione?", docsCtaDesc:"Apri il portale di documentazione ufficiale.", docsCtaBtn:"Apri documentazione →",
         footForest:"Alberi e Foreste", footBlog:"Blog", lic:"Licenza Freeware", shaTitle:"Checksum SHA-256", copy:"Copia", copied:"Copiato", close:"Chiudi",
         copyright:"© 2026 Moussa Hamdi — www.moussahamdi.com"
+      },
+      zh: {
+        title:"MOUSSAHAMDI Notebook 1.8.5 Gold & Mobile 1.2.0 — 官方下载与文档",
+        navHome:"首页", navNew:"1.8.5 新特性", navShots:"多语言截图", navFeatures:"13种笔记", navDownloads:"下载", navDocs:"文档", navPrivacy:"隐私政策",
+        heroTitle:"跨平台离线知识与媒体笔记 — 8秒短视频、文档扫描与秒级语音电台",
+        heroLead:"桌面版 1.8.5 Gold 与手机版 1.2.0（Android / 华为 AppGallery）：纯白七彩新标识、4种护眼主题、10种语言、13种专业笔记、USB与Wi-Fi离线双向同步。",
+        heroDlOS:"免费下载 ({os})", heroDlFallback:"立即免费下载", heroDocsBtn:"使用文档", heroGithub:"GitHub ↗",
+        trust1:"100% 免费无广告", trust2:"完全离线 (SQLite WAL + Zero GMS)", trust3:"桌面 ↔ 手机 USB/Wi-Fi 同步",
+        stSplash:"1.8.5 新标识", stHome:"文字笔记", stPhotos:"相册与文档", stVideos:"8秒短视频", stRadio:"语音电台", stMobReels:"手机短视频", zoomBtn:"放大 ⤢",
+        sfAll:"全部 (11)", sfDesk:"桌面版 1.8.5", sfMob:"手机版 1.2.0",
+        s0:"桌面版与手机版", s1:"种专业笔记类型", s4:"20万-100万笔记查询", s2:"种完整语言", s3:"种护眼主题",
+        shotsEyebrow:"全部 10 种语言实时截图", shotsTitle:"切换语言即时预览桌面与手机界面", shotsSub:"在页面顶部切换任意语言，所有桌面版 1.8.5 与手机版 1.2.0 截图将自动切换为对应语言。",
+        dlEyebrow:"100% 免费官方安装包", dlTitle:"下载 MOUSSAHAMDI Notebook", dlBtn:"下载", rec:"推荐", privacyBtn:"隐私政策 (AppGallery)",
+        copyright:"© 2026 Moussa Hamdi — www.moussahamdi.com"
+      },
+      ja: {
+        title:"MOUSSAHAMDI Notebook 1.8.5 Gold & Mobile 1.2.0 — 公式ダウンロード",
+        navHome:"ホーム", navNew:"1.8.5 新機能", navShots:"スクリーンショット", navFeatures:"13種類", navDownloads:"ダウンロード", navDocs:"ドキュメント", navPrivacy:"プライバシー",
+        heroTitle:"オフライン統合ノート＆メディア — 8秒リール・書類スキャン・秒マーカーラジオ",
+        heroLead:"デスクトップ 1.8.5 Gold & モバイル 1.2.0（Android / Huawei AppGallery）：純白＆7色ロゴ、4つの目に優しいテーマ、10言語、13種類のノート、USB/Wi-Fiオフライン同期。",
+        heroDlOS:"無料ダウンロード ({os})", heroDlFallback:"無料ダウンロード", heroDocsBtn:"ドキュメント", heroGithub:"GitHub ↗",
+        trust1:"100% 無料・広告なし", trust2:"完全オフライン (SQLite WAL + Zero GMS)", trust3:"USB & Wi-Fi オフライン同期",
+        stSplash:"1.8.5 デザイン", stHome:"テキストノート", stPhotos:"写真・書類", stVideos:"8秒リール", stRadio:"ラジオ", stMobReels:"モバイルリール", zoomBtn:"拡大 ⤢",
+        sfAll:"すべて (11)", sfDesk:"デスクトップ 1.8.5", sfMob:"モバイル 1.2.0",
+        s0:"PC & モバイル", s1:"種類の専門ノート", s4:"20万〜100万件の高速検索", s2:"言語対応", s3:"目に優しいテーマ",
+        shotsEyebrow:"10言語対応スクリーンショット", shotsTitle:"デスクトップ 1.8.5 とモバイル 1.2.0 の実画面", shotsSub:"上部の言語メニューを切り替えると、すべてのスクリーンショットが選択言語に自動切替します。",
+        dlEyebrow:"公式無料パッケージ", dlTitle:"MOUSSAHAMDI Notebook をダウンロード", dlBtn:"ダウンロード", rec:"推奨", privacyBtn:"プライバシーポリシー",
+        copyright:"© 2026 Moussa Hamdi — www.moussahamdi.com"
+      },
+      ru: {
+        title:"MOUSSAHAMDI Notebook 1.8.5 Gold & Mobile 1.2.0 — Скачать",
+        navHome:"Главная", navNew:"Новое в 1.8.5", navShots:"Скриншоты", navFeatures:"13 типов", navDownloads:"Скачать", navDocs:"Документация", navPrivacy:"Конфиденциальность",
+        heroTitle:"Офлайн-экосистема заметок и медиа — 8-сек рилсы, сканер документов и радио с метками",
+        heroLead:"ПК 1.8.5 Gold и Мобильный 1.2.0 (Android / Huawei AppGallery): белый 7-цветный логотип, 4 комфортные темы, 10 языков, 13 типов заметок и офлайн USB/Wi-Fi синхронизация.",
+        heroDlOS:"Скачать бесплатно ({os})", heroDlFallback:"Скачать бесплатно", heroDocsBtn:"Документация", heroGithub:"GitHub ↗",
+        trust1:"100% бесплатно и без рекламы", trust2:"Полностью офлайн (SQLite WAL + Zero GMS)", trust3:"Офлайн синхронизация USB и Wi-Fi",
+        stSplash:"Стиль 1.8.5", stHome:"Заметки", stPhotos:"Фото и сканер", stVideos:"8с Рилсы", stRadio:"Радио и метки", stMobReels:"Моб. рилсы", zoomBtn:"Увеличить ⤢",
+        sfAll:"Все (11)", sfDesk:"ПК 1.8.5", sfMob:"Мобильный 1.2.0",
+        s0:"ПК и Мобильный", s1:"типов заметок", s4:"поиск по 200K–1M заметок", s2:"языков (RTL/LTR)", s3:"комфортные темы",
+        shotsEyebrow:"Скриншоты на всех 10 языках", shotsTitle:"Интерфейс ПК 1.8.5 и Мобильный 1.2.0", shotsSub:"При переключении языка сверху все скриншоты автоматически обновляются на выбранный язык.",
+        dlEyebrow:"Официальные бесплатные сборки", dlTitle:"Скачать MOUSSAHAMDI Notebook", dlBtn:"Скачать", rec:"Рекомендуем", privacyBtn:"Политика конфиденциальности",
+        copyright:"© 2026 Moussa Hamdi — www.moussahamdi.com"
+      },
+      tr: {
+        title:"MOUSSAHAMDI Notebook 1.8.5 Gold & Mobile 1.2.0 — Resmi İndirme",
+        navHome:"Ana Sayfa", navNew:"1.8.5 Yenilikler", navShots:"Ekran Görüntüleri", navFeatures:"13 Not Türü", navDownloads:"İndir", navDocs:"Belgeler", navPrivacy:"Gizlilik",
+        heroTitle:"Çevrimdışı Not ve Medya Ekosistemi — 8sn Reels, Belge Tarayıcı ve İşaretli Radyo",
+        heroLead:"Masaüstü 1.8.5 Gold ve Mobil 1.2.0 (Android / Huawei AppGallery): beyaz & 7 tayf rengi logo, 4 göz yormayan tema, 10 dil, 13 not türü ve çevrimdışı USB/Wi-Fi senkronizasyonu.",
+        heroDlOS:"Ücretsiz İndir ({os})", heroDlFallback:"Ücretsiz İndir", heroDocsBtn:"Belgeleri Oku", heroGithub:"GitHub ↗",
+        trust1:"%100 Ücretsiz ve Reklamsız", trust2:"Tamamen Çevrimdışı (SQLite WAL + Zero GMS)", trust3:"Çevrimdışı USB ve Wi-Fi Senkronizasyonu",
+        stSplash:"1.8.5 Kimlik", stHome:"Yazılı Notlar", stPhotos:"Foto ve Belge", stVideos:"8sn Reels", stRadio:"Radyo İşaretleri", stMobReels:"Mobil Reels", zoomBtn:"Büyüt ⤢",
+        sfAll:"Tümü (11)", sfDesk:"Masaüstü 1.8.5", sfMob:"Mobil 1.2.0",
+        s0:"Masaüstü ve Mobil", s1:"uzman not türü", s4:"200K–1M notta hızlı arama", s2:"dil desteği", s3:"göz yormayan tema",
+        shotsEyebrow:"10 Dilin Tamamında Ekran Görüntüleri", shotsTitle:"Masaüstü 1.8.5 ve Mobil 1.2.0 Arayüzü", shotsSub:"Yukarıdan dil değiştirdiğinizde tüm masaüstü ve mobil ekran görüntüleri otomatik olarak seçtiğiniz dilde görünür.",
+        dlEyebrow:"Resmi Ücretsiz Paketler", dlTitle:"MOUSSAHAMDI Notebook İndir", dlBtn:"İndir", rec:"Önerilen", privacyBtn:"Gizlilik Politikası",
+        copyright:"© 2026 Moussa Hamdi — www.moussahamdi.com"
       }
     };
 
@@ -1311,14 +1419,16 @@
       lang: new URLSearchParams(location.search).get("lang") || localStorage.getItem("mh_lang") || "ar",
       theme: normalizeTheme(savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "black" : "white")),
       os: /android/i.test(navigator.userAgent) ? "android" : /mac/i.test(navigator.userAgent) ? "macos" : /linux/i.test(navigator.userAgent) ? "linux" : "windows",
-      stageIdx: 0,
+      stageIdx: 1,
       lbIdx: -1,
       filter: "all",
+      shotFilter: "all",
       rel: structuredClone(FALLBACK),
       live: false
     };
 
     const t = (k) => (MSG[st.lang] && MSG[st.lang][k]) || MSG.en[k] || k;
+    const shotSrc = (s) => s.srcFn(st.lang);
     const osLabel = (o) => o === "android" ? "Android / Huawei" : o === "macos" ? "macOS" : o === "linux" ? "Linux" : "Windows";
 
     function setTheme(theme) {
@@ -1331,8 +1441,8 @@
     }
 
     function renderStage() {
-      const s = SHOTS[st.stageIdx] || SHOTS[0];
-      document.getElementById("stage-img").src = s.src;
+      const s = SHOTS[st.stageIdx] || SHOTS[1];
+      document.getElementById("stage-img").src = shotSrc(s);
       document.getElementById("stage-img").alt = s.title[st.lang] || s.title.en;
       document.getElementById("stage-caption").textContent = `${s.title[st.lang] || s.title.en} — ${s.desc[st.lang] || s.desc.en}`;
       document.querySelectorAll(".stage-tab").forEach(b => b.classList.toggle("is-active", Number(b.dataset.shot) === st.stageIdx));
@@ -1340,9 +1450,12 @@
 
     function renderShots() {
       const grid = document.getElementById("shots-grid");
-      grid.innerHTML = SHOTS.map((s, idx) => `
-        <article class="shot-card" data-open="${idx}">
-          <div class="shot-thumb"><img src="${s.src}" alt="${s.title[st.lang] || s.title.en}" loading="lazy" /></div>
+      grid.innerHTML = SHOTS
+        .map((s, idx) => ({ s, idx }))
+        .filter(({ s }) => st.shotFilter === "all" || s.platform === st.shotFilter)
+        .map(({ s, idx }) => `
+        <article class="shot-card ${s.platform === "mobile" ? "is-mobile" : ""}" data-open="${idx}">
+          <div class="shot-thumb"><img src="${shotSrc(s)}" alt="${s.title[st.lang] || s.title.en}" loading="lazy" /></div>
           <div class="shot-info">
             <h3>${s.title[st.lang] || s.title.en}</h3>
             <p>${s.desc[st.lang] || s.desc.en}</p>
@@ -1354,7 +1467,7 @@
     function openLB(idx) {
       st.lbIdx = (idx + SHOTS.length) % SHOTS.length;
       const s = SHOTS[st.lbIdx];
-      document.getElementById("lb-img").src = s.src;
+      document.getElementById("lb-img").src = shotSrc(s);
       document.getElementById("lb-title").textContent = s.title[st.lang] || s.title.en;
       document.getElementById("lb-desc").textContent = s.desc[st.lang] || s.desc.en;
       document.getElementById("lb-counter").textContent = `${st.lbIdx + 1} / ${SHOTS.length}`;
@@ -1426,7 +1539,7 @@
       localStorage.setItem("mh_lang", l.code);
       document.getElementById("lang-select").value = l.code;
       document.title = t("title");
-      document.querySelectorAll("[data-i18n]").forEach(el => { if (MSG[st.lang]?.[el.dataset.i18n]) el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
       renderStage(); renderShots(); renderNotes(); renderDownloads(); renderSha();
       if (st.lbIdx >= 0) openLB(st.lbIdx);
     }
@@ -1468,6 +1581,11 @@
     document.getElementById("stage-viewport").addEventListener("click", () => openLB(st.stageIdx));
     document.getElementById("stage-zoom-btn").addEventListener("click", () => openLB(st.stageIdx));
 
+    document.querySelectorAll("#shot-filters .filter-tab").forEach(b => b.addEventListener("click", () => {
+      st.shotFilter = b.dataset.sfilter;
+      document.querySelectorAll("#shot-filters .filter-tab").forEach(x => x.classList.toggle("is-active", x === b));
+      renderShots();
+    }));
     document.querySelectorAll("#note-filters .filter-tab").forEach(b => b.addEventListener("click", () => {
       st.filter = b.dataset.filter;
       document.querySelectorAll("#note-filters .filter-tab").forEach(x => x.classList.toggle("is-active", x === b));
